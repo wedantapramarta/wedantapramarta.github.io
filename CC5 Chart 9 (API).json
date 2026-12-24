@@ -1,0 +1,308 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Live interactive chart: hover over any Southeast Asian country to compare its life expectancy with Indonesia's.",
+  "title": {
+    "text": "How does Indonesia compare with its neighbours?",
+    "subtitle": [
+      "Life expectancy at birth, in years. Hover over a line to compare it with Indonesia.",
+      "Source: World Bank API"
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#666",
+    "offset": 14
+  },
+  "data": {
+    "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM/indicator/SP.DYN.LE00.IN?format=json&per_page=1000",
+    "format": {
+      "type": "json",
+      "property": "[1]",
+      "parse": {
+        "date": "date:'%Y'"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.value != null"
+    },
+    {
+      "calculate": "year(datum.date)",
+      "as": "yr"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "yr",
+          "as": "last"
+        }
+      ],
+      "groupby": [
+        "countryiso3code"
+      ]
+    }
+  ],
+  "width": 560,
+  "height": 380,
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "temporal",
+      "title": null,
+      "axis": {
+        "grid": false,
+        "format": "%Y",
+        "tickCount": 7,
+        "domainColor": "#999",
+        "tickColor": "#999"
+      }
+    },
+    "y": {
+      "field": "value",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "zero": false
+      },
+      "axis": {
+        "gridColor": "#eee",
+        "domain": false,
+        "ticks": false
+      }
+    },
+    "detail": {
+      "field": "countryiso3code",
+      "type": "nominal"
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "start": "1975",
+            "end": "1979",
+            "label": "Khmer Rouge"
+          },
+          {
+            "start": "2020",
+            "end": "2022",
+            "label": "Covid-19"
+          }
+        ],
+        "format": {
+          "parse": {
+            "start": "date:'%Y'",
+            "end": "date:'%Y'"
+          }
+        }
+      },
+      "mark": {
+        "type": "rect",
+        "color": "#f3e9d8",
+        "opacity": 0.8
+      },
+      "encoding": {
+        "x": {
+          "field": "start",
+          "type": "temporal"
+        },
+        "x2": {
+          "field": "end"
+        },
+        "y": {
+          "value": 0
+        },
+        "y2": {
+          "value": 380
+        },
+        "detail": null
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "start": "1975",
+            "label": "Khmer Rouge"
+          },
+          {
+            "start": "2020",
+            "label": "Covid-19"
+          }
+        ],
+        "format": {
+          "parse": {
+            "start": "date:'%Y'"
+          }
+        }
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "fontSize": 11,
+        "color": "#8a6d3b",
+        "dx": 3
+      },
+      "encoding": {
+        "x": {
+          "field": "start",
+          "type": "temporal"
+        },
+        "y": {
+          "value": 376
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        },
+        "detail": null
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#d0d4d9",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "pick"
+          }
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#1f77b4",
+        "strokeWidth": 3
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.countryiso3code == 'IDN'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "crimson",
+        "strokeWidth": 3.5
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.countryiso3code == 'IDN' && datum.yr == datum.last"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "color": "crimson",
+        "fontSize": 13,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {
+          "value": "Indonesia"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "pick"
+          }
+        },
+        {
+          "filter": "datum.yr == datum.last"
+        },
+        {
+          "calculate": "datum.country.value + ': ' + format(datum.value, '.1f') + ' years in ' + datum.yr",
+          "as": "readout"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "color": "#1f77b4",
+        "fontSize": 16,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "value": 8
+        },
+        "y": {
+          "value": 6
+        },
+        "text": {
+          "field": "readout",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "params": [
+        {
+          "name": "pick",
+          "select": {
+            "type": "point",
+            "fields": [
+              "countryiso3code"
+            ],
+            "on": "pointerover",
+            "nearest": true,
+            "clear": false
+          },
+          "value": [
+            {
+              "countryiso3code": "SGP"
+            }
+          ]
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "size": 60,
+        "opacity": 0
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "country.value",
+            "type": "nominal",
+            "title": "Country"
+          },
+          {
+            "field": "yr",
+            "type": "quantitative",
+            "title": "Year",
+            "format": "d"
+          },
+          {
+            "field": "value",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "Years"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Helvetica, Arial, sans-serif"
+  }
+}
