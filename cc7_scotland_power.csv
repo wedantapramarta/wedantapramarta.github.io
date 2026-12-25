@@ -1,0 +1,523 @@
+name,latitude,longitude,capacity_mw,fuel_category,group
+Torness,55.9679,-2.4086,1185.0,Nuclear,Other
+Peterhead,57.4772,-1.7889,1180.0,Gas,Other
+Cruachan,56.4112,-5.1135,440.0,Hydro,Hydro
+Clyde Wind Farm,55.4416,-3.5427,350.0,Wind,Wind
+Whitelee,55.6812,-4.2791,322.0,Wind,Wind
+Foyers,57.2618,-4.4835,300.0,Hydro,Hydro
+Kilgallioch wind farm,54.9885,-4.8017,239.0,Wind,Wind
+Stronelairg Wind Farm,57.1269,-4.5264,228.0,Wind,Wind
+Whitelee 2,55.6772,-4.2868,217.02,Wind,Wind
+Griffin,56.5812,-3.7338,188.6,Wind,Wind
+Dorenell Wind Farm (Previously Site A and B Scaut Hill),57.3509,-3.1317,177.0,Wind,Wind
+Clyde Wind Farm Extension (Clyde 2),55.5041,-3.5479,172.8,Wind,Wind
+Sloy,56.2512,-4.7117,152.5,Hydro,Hydro
+Fallago Rig,55.8313,-2.688,144.0,Wind,Wind
+Crystal Rig 2,55.8995,-2.5293,138.0,Wind,Wind
+Harestanes,55.239,-3.5742,136.0,Wind,Wind
+Black Law,55.7622,-3.7626,124.2,Wind,Wind
+Arecleoch,55.0688,-4.7971,120.0,Wind,Wind
+Hadyard Hill,55.2568,-4.7319,119.6,Wind,Wind
+Bhlaraidh (previously Balmacaan),57.2191,-4.5819,110.0,Wind,Wind
+Whitelee Windfarm Extension phase 2,55.6394,-4.3176,109.0,Wind,Wind
+Glendoe,57.1437,-4.6592,100.0,Hydro,Hydro
+Dunmaglass,57.2515,-4.2558,94.1,Wind,Wind
+European Offshore Wind Deployment Centre (EOWDC) (Aberdeen Bay - Demonstration site),57.1462,-2.0728,93.2,Wind,Wind
+Farr,57.3339,-4.103,92.0,Wind,Wind
+Robin Rigg East,54.7642,-3.6955,90.0,Wind,Wind
+Robin Rigg West,54.7473,-3.7293,90.0,Wind,Wind
+Kype Muir Wind Farm,55.6327,-4.0361,88.4,Wind,Wind
+Beinneun,57.0956,-4.9655,85.0,Wind,Wind
+Mid Hill,56.9688,-2.4862,75.9,Wind,Wind
+Braes of Doune Wind Farm,56.2698,-4.0589,72.0,Wind,Wind
+Gordonbush,58.0595,-3.9591,70.0,Wind,Wind
+Lochluichart,57.6546,-4.8167,69.0,Wind,Wind
+Dersalloch,55.3043,-4.4882,69.0,Wind,Wind
+Corriegarth,57.1901,-4.3596,69.0,Wind,Wind
+Strathy North,58.49,-4.0336,67.65,Wind,Wind
+Kilbraur,57.9924,-3.9787,67.5,Wind,Wind
+Lerwick,60.1545,-1.1494,67.0,Oil,Other
+Berry Burn,57.4466,-3.4754,66.7,Wind,Wind
+Galawhistle,55.5396,-3.9754,66.0,Wind,Wind
+Millennium,57.1552,-4.8836,65.0,Wind,Wind
+Markinch CHP,56.2012,-3.1623,65.0,Gas,Other
+Paul's Hill,57.4462,-3.4762,64.0,Wind,Wind
+Crystal Rig,55.883,-2.5075,63.0,Wind,Wind
+Windy Standard II Wind Farm (Brockloch Rig Phase 1),55.2922,-4.2031,61.5,Wind,Wind
+Clunie,57.55,-2.6167,61.2,Hydro,Hydro
+Aikengall II  Wester Dod Community Wind Farm,55.9172,-2.4901,60.8,Wind,Wind
+Moy,57.3888,-4.0488,60.0,Wind,Wind
+Mid Hill I,56.9688,-2.4862,57.5,Wind,Wind
+Mark Hill,55.1284,-4.7463,56.0,Wind,Wind
+Black Law 2,55.7622,-3.7626,55.42,Wind,Wind
+Blackcraig,55.1199,-4.0321,53.0,Wind,Wind
+Baillie,58.5679,-3.677,52.5,Wind,Wind
+Harburnhead Wind Farm,55.8087,-3.5322,51.7,Wind,Wind
+Rothes,57.5373,-3.363,51.0,Wind,Wind
+Middle Muir Wind Farm,55.5129,-3.804,51.0,Wind,Wind
+Afton Wind Farm,55.3116,-4.1743,50.0,Wind,Wind
+Camster,58.4087,-3.2715,50.0,Wind,Wind
+Steven's Croft,55.1524,-3.3809,50.0,Gas,Other
+Hill of Towie,57.6228,-3.341,48.3,Wind,Wind
+Causeymire,58.4435,-3.0854,48.3,Wind,Wind
+Aikengall,55.9172,-2.4901,48.0,Wind,Wind
+Corriemoillie,57.6687,-4.773,47.5,Wind,Wind
+Kilbraur Windfarm,58.0404,-4.0588,47.5,Wind,Wind
+Carraig Gheal,56.339,-5.2945,46.0,Wind,Wind
+Lochay,54.9667,-3.4667,46.0,Hydro,Hydro
+Rannoch,56.6333,-4.3667,45.0,Hydro,Hydro
+Beinn an Tuirc 2,55.5732,-5.5874,43.7,Wind,Wind
+A'Chruach,56.1528,-5.3102,42.6,Wind,Wind
+Rothes 2,57.5373,-3.363,41.4,Wind,Wind
+Edinbane,57.4691,-6.4322,41.0,Wind,Wind
+Millennium Windfarm,57.1552,-4.8836,40.0,Wind,Wind
+Clachan,56.3,-5.5833,40.0,Hydro,Hydro
+Fairburn,57.5329,-4.6315,40.0,Wind,Wind
+Tom Nan Clach (redesign),57.3929,-3.8917,39.0,Wind,Wind
+Achany,58.0019,-4.5,38.0,Wind,Wind
+Deanie,57.5167,-4.9333,38.0,Hydro,Hydro
+Longpark,55.6692,-2.8275,38.0,Wind,Wind
+Earlsburn,56.0708,-4.0955,37.5,Wind,Wind
+Glenmoriston,57.1971,-4.8694,37.0,Hydro,Hydro
+Clashindarroch,57.3665,-2.8661,36.9,Wind,Wind
+Drumderg,56.6222,-3.232,36.8,Wind,Wind
+Minsca,55.1221,-3.3529,36.8,Wind,Wind
+Novar 2,57.71,-4.427,36.8,Wind,Wind
+Andershaw,55.5093,-3.8463,36.3,Wind,Wind
+Auchrobert Wind Farm,55.624,-3.9842,36.0,Wind,Wind
+Great Glen Scheme,57.2016,-4.7213,36.0,Hydro,Hydro
+Airies Farm,54.8021,-4.6577,35.0,Wind,Wind
+Halsary Wind Farm,58.4309,-3.4444,34.0,Wind,Wind
+Tummel,56.7075,-4.021,34.0,Hydro,Hydro
+Tongland,55.0736,-4.1408,33.0,Hydro,Hydro
+Sanquhar Community Windfarm,55.3442,-4.0466,32.4,Wind,Wind
+Calliachar,56.6277,-3.8761,32.2,Wind,Wind
+Tormywheel,55.8048,-3.6721,30.8,Wind,Wind
+Dalswinton,55.1841,-3.6506,30.8,Wind,Wind
+Burnfoot Hill,56.2091,-3.7728,30.1,Wind,Wind
+Roughside Hill,55.7046,-3.0677,30.0,Wind,Wind
+West Browncastle,55.659,-4.2091,30.0,Wind,Wind
+Hill of Stroupster Windfarm,58.5793,-3.1324,29.9,Wind,Wind
+Stroupster,58.5719,-3.137,29.9,Wind,Wind
+Coire Na Cloiche Wind Farm,57.7696,-4.3732,29.9,Wind,Wind
+Quixwood Moor,55.8674,-2.3527,29.9,Wind,Wind
+Beinn Tharsuinn Windfarm Project,57.8053,-4.329,29.8,Wind,Wind
+Cruach Mhor,56.039,-5.1559,29.75,Wind,Wind
+Beinn Tharsuinn,57.7882,-4.2482,29.75,Wind,Wind
+Dun Law 2,55.7868,-2.8423,29.75,Wind,Wind
+Beinn an Tuirc 1,55.5732,-5.5874,29.7,Wind,Wind
+Penmanshiel Wind Farm,55.8969,-2.3213,28.7,Wind,Wind
+Drone Hill,55.8979,-2.2619,28.6,Wind,Wind
+Black Hill,55.7992,-2.4322,28.6,Wind,Wind
+Calder Water Community Wind Farm,55.6374,-4.2119,28.0,Wind,Wind
+Kelburn,55.7563,-4.8062,28.0,Wind,Wind
+Ben Aketil,57.4298,-6.4583,27.6,Wind,Wind
+Hill of Glaschyle Wind Farm,57.5105,-3.6156,27.6,Wind,Wind
+Assel Valley,55.2265,-4.7787,27.6,Wind,Wind
+Toddleburn,55.7686,-2.8774,27.6,Wind,Wind
+Glenchamber,54.9634,-4.7543,27.5,Wind,Wind
+Green Knowes,56.2492,-3.6663,27.0,Wind,Wind
+Bad a Cheo Wind Farm,58.4205,-3.4292,26.7,Wind,Wind
+Glens of Foudland,57.4253,-2.6361,26.0,Wind,Wind
+Burnhead Moss,55.9121,-3.7748,26.0,Wind,Wind
+Dungavel,55.6086,-4.0977,26.0,Wind,Wind
+Hagshaw Hill 2,55.5666,-3.9203,26.0,Wind,Wind
+Caledonian Papermill,55.5796,-4.6395,26.0,Biomass,Other
+Whiteside Hill,55.3574,-4.0294,25.3,Wind,Wind
+St. Johns Hill,56.8886,-2.2724,25.0,Wind,Wind
+Easter Tulloch Wind Farm (Tullo Extension),56.8364,-2.3957,25.0,Wind,Wind
+Inverawe,57.0363,-5.6812,25.0,Hydro,Hydro
+Little Raith Farm,56.1194,-3.2522,25.0,Wind,Wind
+Minnygap (Resubmission),55.2488,-3.5148,25.0,Wind,Wind
+Rosehall,57.9956,-4.547,24.7,Wind,Wind
+Inverclyde Wind Farm (Corlic Hill),55.9185,-4.7289,24.0,Wind,Wind
+Stornoway,58.2092,-6.3865,24.0,Oil,Other
+Glenlee,54.941,-3.9278,24.0,Hydro,Hydro
+Ardrossan,55.6439,-4.8061,24.0,Wind,Wind
+Kendoon,55.0736,-4.1408,24.0,Hydro,Hydro
+Beinneun Windfarm Extension,57.0956,-4.9655,23.8,Wind,Wind
+Burn of Whilk,58.3568,-3.2039,22.5,Wind,Wind
+Freasdail Wind Farm,55.777,-5.4706,22.5,Wind,Wind
+North Rhins,54.8771,-5.0881,22.0,Wind,Wind
+Glen App,55.0007,-4.9897,22.0,Wind,Wind
+Glenkerie,55.5385,-3.4205,22.0,Wind,Wind
+Windy Standard,55.2971,-4.1829,21.6,Wind,Wind
+Ewe Hill II,55.1071,-3.3339,20.7,Wind,Wind
+Crystal Rig Extension II,55.9129,-2.5455,20.7,Wind,Wind
+Cour Wind Farm,55.6807,-5.4849,20.5,Wind,Wind
+Craigengelt,56.0543,-4.0497,20.0,Wind,Wind
+Aigas,57.4574,-4.5453,20.0,Hydro,Hydro
+Broxburn,55.9192,-3.4554,20.0,Storage,Other
+Kilmorack,57.4632,-4.5121,20.0,Hydro,Hydro
+Invergarry,57.0721,-4.774,20.0,Hydro,Hydro
+Ceannacroc,57.1582,-4.9317,20.0,Hydro,Hydro
+Kinlochleven Hydro Power Station,56.7146,-4.9634,19.5,Hydro,Hydro
+Artfield Fell,54.9704,-4.7746,19.5,Wind,Wind
+An Suidhe,56.2187,-5.2194,19.3,Wind,Wind
+Pearie Law,55.8205,-3.5624,19.2,Wind,Wind
+Tangy,55.4953,-5.6666,18.7,Wind,Wind
+Shin,57.9333,-4.4,18.6,Hydro,Hydro
+Wathegar 2 Wind Farm,58.4352,-3.2159,18.5,Wind,Wind
+Kildrummy,57.2253,-2.7029,18.4,Wind,Wind
+KELLAS WIND FARM,57.5677,-3.396,18.4,Wind,Wind
+Wether Hill,55.2231,-4.0452,18.2,Wind,Wind
+Edintore Wind Farm,57.5057,-2.9625,18.0,Wind,Wind
+Wardlaw Wood,55.7225,-4.7895,18.0,Wind,Wind
+Orrin,57.5294,-4.5585,18.0,Hydro,Hydro
+Millour Hill Community Windfarm (Re-submission),55.7307,-4.775,18.0,Wind,Wind
+Lochluichart (Extension),57.6801,-4.8414,18.0,Wind,Wind
+Tullo,56.9639,-2.2108,17.5,Wind,Wind
+Dun Law 1,55.8065,-2.846,17.16,Wind,Wind
+Meall an Tuirc Wind Farm,57.71,-4.427,17.0,Wind,Wind
+Culligran,57.346,-4.7627,17.0,Hydro,Hydro
+Livishie,57.2202,-4.6474,17.0,Hydro,Hydro
+Liberty Steel Dalzell,55.7884,-3.9822,17.0,Biomass,Other
+Boyndie Airfield,57.6653,-2.639,16.7,Wind,Wind
+Finlarig,56.2441,-4.2164,16.5,Hydro,Hydro
+Boyndie,57.6607,-2.6518,16.3,Wind,Wind
+Hare Hill 2,55.3628,-4.1263,16.15,Wind,Wind
+Earlseat,56.1737,-3.0813,16.0,Wind,Wind
+Langhope Rig,55.4707,-2.9399,16.0,Wind,Wind
+Kirkwall,58.9848,-2.9587,16.0,Oil,Other
+Deucheran Hill,55.6293,-5.544,15.75,Wind,Wind
+Hagshaw Hill 1,55.5553,-3.9201,15.6,Wind,Wind
+Bowbeat (Emly Bank),55.7117,-3.1336,15.6,Wind,Wind
+Bowbeat (Roughside),55.7117,-3.1336,15.6,Wind,Wind
+Carscreugh Renewable Energy Park,54.8591,-4.728,15.3,Wind,Wind
+Clachan Flats,56.2881,-4.9429,15.03,Wind,Wind
+Pitlochry,56.6991,-3.7406,15.0,Hydro,Hydro
+Cowie Biomass Facility,56.0769,-3.8639,15.0,Biomass,Other
+Kingsburn,56.089,-4.1231,15.0,Wind,Wind
+Cnoc Donn Arnicle,55.58,-5.5681,15.0,Wind,Wind
+Nutberry,55.5995,-3.9216,15.0,Wind,Wind
+Nant,55.9846,-4.821,15.0,Hydro,Hydro
+Black Law Extension - 1b,55.7622,-3.7626,15.0,Wind,Wind
+Torr Achilty,57.554,-4.5984,15.0,Hydro,Hydro
+Tullymurdoch Wind Farm,56.6549,-3.3134,14.4,Wind,Wind
+Bankend Rig,55.5783,-4.1342,14.3,Wind,Wind
+Dunbar Power Plant,55.9747,-2.4604,14.0,Biomass,Other
+Pates Hill,55.8164,-3.6113,14.0,Wind,Wind
+Earlstoun,54.941,-3.9278,14.0,Hydro,Hydro
+Crystal Rig 3,55.9264,-2.5345,13.8,Wind,Wind
+Ewe Hill I,55.1071,-3.3339,13.8,Wind,Wind
+Pentland Road,58.2572,-6.5108,13.8,Wind,Wind
+Hare Hill,55.3628,-4.1263,13.2,Wind,Wind
+Hunterston Test Centre,55.736,-4.888,13.0,Wind,Wind
+Errol Estate,56.3677,-3.2771,13.0,Solar,Other
+Boulfruich,58.2999,-3.4434,13.0,Wind,Wind
+Gordonstown,57.4619,-2.4828,12.5,Wind,Wind
+Speyside Biomass CHP Plant,57.4947,-3.2089,12.5,Biomass,Other
+Westfield Biomass Power Station,56.1417,-3.3051,12.5,Biomass,Other
+Levenseat EfW,55.779,-3.678,12.5,Biomass,Other
+Dummuie,57.4511,-2.6915,12.3,Wind,Wind
+Muirhall,55.7669,-3.5858,12.3,Wind,Wind
+Rhodders,56.2042,-3.7824,12.3,Wind,Wind
+Carsfad,54.941,-3.9278,12.0,Hydro,Hydro
+Tod Hill Farm Wind Turbines,56.0325,-3.8621,12.0,Wind,Wind
+Methlick Farmers Wind Energy Project,57.4276,-2.2431,12.0,Wind,Wind
+Middleton,55.7751,-4.3426,12.0,Wind,Wind
+Cashlie,56.5431,-4.4651,11.0,Hydro,Hydro
+Allt Dearg Wind Farmers LLP,55.9334,-5.4774,10.8,Wind,Wind
+Meikle Carewe,57.0188,-2.2783,10.2,Wind,Wind
+Spurness Extension,59.1893,-2.6925,10.0,Wind,Wind
+Cairnborrow - resubmission,57.4639,-2.8992,10.0,Wind,Wind
+Charlesfield Biomass CHP Plant,55.5605,-2.6533,10.0,Biomass,Other
+Millennium Extension,57.1502,-4.8912,10.0,Wind,Wind
+Glenurquhart and Strathglass Wind Farm project,57.2791,-4.7511,10.0,Wind,Wind
+Craig Wind Farm,55.1641,-3.069,10.0,Wind,Wind
+Cassley,57.9768,-4.5832,10.0,Hydro,Hydro
+Achlachan Wind Farm,58.4489,-3.4546,10.0,Wind,Wind
+Wathegar wind farm,58.4393,-3.2257,10.0,Wind,Wind
+Tullo Wind Farm South (Ext.),56.8274,-2.4049,10.0,Wind,Wind
+Westfield,56.1431,-3.2569,9.8,Wind,Wind
+Hill of Tillymorgan (Kirkton Farm) Wind turbines (resubmission),57.3441,-2.6104,9.6,Wind,Wind
+Lochelbank,56.3054,-3.4329,9.6,Wind,Wind
+Lochend  Wind Farm,58.5951,-3.2629,9.2,Wind,Wind
+Welton Of Creuchies,56.637,-3.2794,9.2,Wind,Wind
+Land at Overside and Greenwellheads Farms,57.5822,-1.8993,9.2,Wind,Wind
+NEILSTON WIND FARM,55.7541,-4.4667,9.2,Wind,Wind
+Balmurrie Fell Wind Farm,54.8725,-4.5165,9.1,Wind,Wind
+Point Wind / Beinn Ghrideag Farm,58.2079,-6.4807,9.0,Wind,Wind
+Torrance Farm,55.8718,-3.7461,9.0,Wind,Wind
+Bendealt Wind Farm  Highland,57.7055,-4.4267,9.0,Wind,Wind
+Loch Carnan  South Uist,57.25,-7.35,9.0,Oil,Other
+Drumduff,55.9043,-3.779,8.5,Wind,Wind
+Beinn Ghlas,56.3823,-5.2977,8.4,Wind,Wind
+Baldovie,56.4867,-2.9028,8.3,Biomass,Other
+Rothes Bio-Plant,57.5264,-3.2078,8.3,Biomass,Other
+Muirhall South,55.7584,-3.6055,8.3,Wind,Wind
+Barlockhart Moor,54.8657,-4.7879,8.2,Wind,Wind
+Striven,56.0093,-5.1199,8.0,Hydro,Hydro
+Gaur,56.6785,-4.5085,7.9,Hydro,Hydro
+Hagshaw Hill (S15) Wind Farm  Lanarkshire,55.5554,-3.9203,7.8,Wind,Wind
+St John Hill,56.8935,-2.2724,7.7,Wind,Wind
+Fasnakyle Compensation Set,57.3272,-4.7946,7.5,Hydro,Hydro
+BROWNIELEYS - 3 WIND TURBINES,56.8399,-2.3791,7.5,Wind,Wind
+Tullo Wind Farm North Extension (Shiels Wind Farm),56.844,-2.4101,7.5,Wind,Wind
+GlaxoSmithKline Wind Project,55.5979,-4.6339,7.5,Wind,Wind
+Lairg Wind Farm,58.0027,-4.3487,7.5,Wind,Wind
+Blantyre Muir Wind Farm extension,55.7416,-4.09,7.5,Wind,Wind
+South Cathkin Landfill Site,55.7912,-4.1946,7.4,Biomass,Other
+Ardoch and Over Enoch Wind Farm (Ardoch),55.72,-4.2537,7.2,Wind,Wind
+Levenmouth demonstration turbine (Fife Energy Park),56.1607,-2.958,7.0,Wind,Wind
+Deuchries,57.5907,-2.6157,6.9,Wind,Wind
+Clentrie Wind Farm (Gevens),56.1177,-3.2526,6.9,Wind,Wind
+Shielburn Farm,57.4998,-2.542,6.9,Wind,Wind
+Strath of Brydock,57.6262,-2.5811,6.9,Wind,Wind
+Hill of Fiddes,57.3109,-2.1096,6.9,Wind,Wind
+Hill of Auquhirie,56.9552,-3.1772,6.9,Wind,Wind
+Lochcarnan Community Windfarm,57.2337,-7.3479,6.9,Wind,Wind
+Hill of Skilmafilly Cloffrickford (Denmore) Wind Farm,57.4535,-2.1647,6.9,Wind,Wind
+Auchadaduie Wind Farm,55.5447,-5.6602,6.9,Wind,Wind
+Hoprigshiels Community Wind Farm,55.9207,-2.3915,6.9,Wind,Wind
+Jacksbank Wind Farm (Glenbervie),56.9399,-2.3866,6.8,Wind,Wind
+Muirhall Extension,55.7584,-3.6055,6.8,Wind,Wind
+Ark Hill,56.5709,-3.0481,6.4,Wind,Wind
+Millour Hill Community Windfarm (Extension) resubmission,55.7358,-4.7809,6.4,Wind,Wind
+Achairn,58.4385,-3.2015,6.2,Wind,Wind
+Tangy Wind Farm Extension/Tangy 2,55.4786,-5.5305,6.0,Wind,Wind
+Inner Sound Phase 1A (MeyGen),58.7418,-3.116,6.0,Other,Other
+Carcant Wind Farm,55.7648,-3.0176,6.0,Wind,Wind
+Loch Gair,56.0696,-5.3294,6.0,Hydro,Hydro
+Stonebyres,55.6667,-3.85,6.0,Hydro,Hydro
+Bowmore,56.1833,-2.5667,6.0,Oil,Other
+Srondoire Community Wind Farm,55.9341,-5.4805,6.0,Wind,Wind
+Lochhead,55.6959,-3.9823,6.0,Wind,Wind
+Ardrossan Extension,55.6439,-4.8061,6.0,Wind,Wind
+St Fergus Moss Wind Farm,57.572,-1.9111,6.0,Wind,Wind
+Torrance Farm Wind Park Extension,55.8766,-3.7452,5.7,Wind,Wind
+Acharn Forest Killin Biomass Plant,56.4529,-4.3342,5.6,Biomass,Other
+Diageo Biomass Energy Project,56.1897,-3.0559,5.5,Biomass,Other
+Clochnahill Wind Farm,56.9335,-2.2906,5.2,Wind,Wind
+Forss Extension,58.5927,-3.5259,5.2,Wind,Wind
+Hill of Lybster (Extension),58.6024,-3.6881,5.2,Wind,Wind
+Pogbie Wind Farm 1,55.8218,-2.833,5.1,Wind,Wind
+Parkhill Solar Farm,56.6038,-2.586,5.0,Solar,Other
+Site To North East Of  Lochcraigs Farm,55.6575,-4.7432,5.0,Solar,Other
+Kinegar Quarry (resubmission),55.9348,-2.3637,5.0,Wind,Wind
+Foyers Falls,57.2461,-4.4901,5.0,Hydro,Hydro
+Burgar Hill,59.1176,-3.1492,5.0,Wind,Wind
+House O'Hill,57.6219,-2.0425,5.0,Wind,Wind
+Middle Balbeggie,56.1479,-3.1467,5.0,Solar,Other
+West Strathore Solar Limited,56.1648,-3.151,5.0,Solar,Other
+Balhearty Solar,56.143,-3.712,5.0,Solar,Other
+Betty Hill,58.5356,-4.1947,5.0,Wind,Wind
+Pressock Farm,56.635,-2.7043,5.0,Solar,Other
+Glasgow Renewable Energy and Recycling Centre (Waste AD),55.834,-4.2447,5.0,Biomass,Other
+Invergordon Pellet Mill,57.7054,-4.1599,5.0,Biomass,Other
+Hill of Lybster,58.6024,-3.6881,4.9,Wind,Wind
+Pogbie Wind Farm 2,55.8395,-2.8421,4.8,Wind,Wind
+National Wind Turbine Test Site,55.6907,-4.2844,4.7,Wind,Wind
+Greenhill Croft,57.5946,-2.2011,4.6,Wind,Wind
+Yonderton Wind Cluster,57.587,-2.4166,4.6,Wind,Wind
+Netherton of Windyhills,57.6027,-2.8559,4.6,Wind,Wind
+Mossmorran,56.0905,-3.3177,4.6,Wind,Wind
+Milton of Fisherie Wind Cluster,57.6204,-2.4191,4.6,Wind,Wind
+Haddo,57.4287,-2.3076,4.6,Wind,Wind
+Muirake,57.6114,-2.7244,4.6,Wind,Wind
+Strath of Brydock,57.6262,-2.5811,4.6,Wind,Wind
+Droop Hill Wind Farm x,56.9229,-2.4007,4.6,Wind,Wind
+Brotherton (formerly Paul Matthew Hill wind turbines),56.8147,-2.3718,4.6,Wind,Wind
+North Yell Wind Farm (Garth Community Wind Farm),60.6661,-1.0052,4.5,Wind,Wind
+Keith Hill (resubmission),55.8173,-2.8255,4.5,Wind,Wind
+Little Byth,57.607,-2.2901,4.5,Wind,Wind
+Ardoch and Over Enoch Wind Farm (Over Enoch),55.7102,-4.2521,4.3,Wind,Wind
+Stoneyhill Landfill Site,57.459,-1.8724,4.3,Biomass,Other
+Hammar's Hill,59.0957,-3.0727,4.3,Wind,Wind
+Dundee,56.4836,-2.8938,4.0,Wind,Wind
+Kinblethmont,56.615,-2.5987,4.0,Solar,Other
+Lairg,58.0287,-4.4146,4.0,Hydro,Hydro
+Lubreoch,56.5419,-4.5174,4.0,Hydro,Hydro
+Middle Balbeggie,56.1537,-3.1645,4.0,Wind,Wind
+Maldie,58.2603,-4.9819,4.0,Hydro,Hydro
+Avondale,55.905,-3.945,4.0,Biomass,Other
+Sron Mor,57.0569,-4.23,4.0,Hydro,Hydro
+Burnfoot Hill Extension,56.2154,-3.7689,4.0,Wind,Wind
+Greendykeside,55.912,-3.9032,4.0,Wind,Wind
+The Fall of Warness Tidal Scheme  (EMEC),59.1399,-2.8057,4.0,Other,Other
+Wormit Solar Farm,56.4157,-2.9627,4.0,Solar,Other
+Dalchonzie,56.3734,-4.0411,4.0,Hydro,Hydro
+Inverfarigaig,57.2799,-4.455,4.0,Hydro,Hydro
+New Mains of Guynd,56.574,-2.7091,3.99,Solar,Other
+Bilbster,58.4488,-3.2498,3.9,Wind,Wind
+East Culkae,54.79,-4.445,3.9,Solar,Other
+Arnish Moor,58.1766,-6.4383,3.9,Wind,Wind
+Greenoakhill,55.839,-4.1318,3.9,Biomass,Other
+Cairnmore Solar Park,57.3086,-2.8272,3.8,Solar,Other
+Burradale Hill,60.1648,-1.2361,3.7,Wind,Wind
+Pulteney Distillery,58.4347,-3.0855,3.5,Biomass,Other
+Black Rock,57.6692,-4.3504,3.5,Hydro,Hydro
+Kingairloch,56.6214,-5.5289,3.5,Hydro,Hydro
+Cuileig Hydro Scheme,57.7633,-5.0392,3.3,Hydro,Hydro
+St Johns Wells Wind Cluster Extension,57.4182,-2.3353,3.2,Wind,Wind
+Skelmonae Wind Farm,57.4208,-2.1898,3.2,Wind,Wind
+Garlaff Landfill (Extension),55.4297,-4.3041,3.0,Biomass,Other
+River E,57.2135,-4.4506,3.0,Hydro,Hydro
+Lednock,56.3745,-3.9975,3.0,Hydro,Hydro
+Gremista Wind Farm,60.1924,-1.1671,3.0,Wind,Wind
+Cathkin Braes,55.7971,-4.2153,3.0,Wind,Wind
+Douglas Water,56.2149,-5.1533,3.0,Hydro,Hydro
+Tiree,56.4992,-6.8692,3.0,Oil,Other
+Achanalt,57.6108,-4.916,3.0,Hydro,Hydro
+Cia Aig,56.9537,-5.0076,3.0,Hydro,Hydro
+Summerston Landfill,55.9174,-4.2737,2.8,Biomass,Other
+Rothiesholm,59.0973,-2.6601,2.7,Wind,Wind
+Loch Sminig Wind Project,58.3836,-6.493,2.7,Wind,Wind
+Bu Farm,59.0973,-2.6601,2.7,Wind,Wind
+Cairnmore Farm,57.3153,-2.8137,2.6,Wind,Wind
+Harbour Road,55.5471,-4.6814,2.6,Biomass,Other
+Woodlands Wind Farm,55.6333,-3.9105,2.6,Wind,Wind
+Ben Aketil Extension,57.4298,-6.4583,2.6,Wind,Wind
+Craig Wind Farm (Extension),54.8685,-5.0871,2.5,Wind,Wind
+Inverlael,57.8235,-5.0553,2.5,Hydro,Hydro
+GlaxoSmithKline Wind Project (Turbine 4),55.5929,-4.6182,2.5,Wind,Wind
+Hill of Easterton,57.3761,-2.3933,2.5,Wind,Wind
+Cuaich,56.9562,-4.211,2.5,Hydro,Hydro
+Damhead Farm,55.8539,-3.9335,2.5,Wind,Wind
+Cairnhill Farm solar park,57.5603,-2.3723,2.4,Solar,Other
+St John's Well,57.4266,-2.3252,2.4,Wind,Wind
+Lussa,56.0328,-5.787,2.4,Hydro,Hydro
+Cumbernauld BioPlant  (Waste AD),55.9704,-3.9575,2.4,Biomass,Other
+Castle of Auchry Farm,57.2828,-2.4477,2.4,Wind,Wind
+Energen biogas cumbernauld,55.9697,-3.958,2.4,Biomass,Other
+Mullardoch Tunnel,57.3387,-4.9449,2.4,Hydro,Hydro
+Rosehill Wind Turbines,56.055,-3.8281,2.4,Wind,Wind
+West Knock Wind Cluster,57.4938,-2.0268,2.4,Wind,Wind
+Garrogie,57.1859,-4.4818,2.4,Hydro,Hydro
+Dunlop Landfill Gas Scheme,55.7319,-4.4763,2.4,Biomass,Other
+Storr Lochs,57.3,-6.25,2.4,Hydro,Hydro
+Plascow wind cluster (resubmission),54.9563,-3.7602,2.4,Wind,Wind
+Auchinderran Wind Farm,57.5814,-2.6468,2.4,Wind,Wind
+Gawnsmoss Cluster,57.6223,-2.613,2.4,Wind,Wind
+Upper Ardgrain Wind Farm,57.4064,-2.0598,2.4,Wind,Wind
+Kaimes Landfill Site,55.8837,-3.3956,2.4,Biomass,Other
+Mains of Hatton,57.6153,-2.0667,2.4,Wind,Wind
+Brockholes Wind Cluster,55.8666,-2.2879,2.4,Wind,Wind
+LADEHEAD FARM - WIND TURBINES,55.6495,-3.9221,2.4,Wind,Wind
+Gairnieston Farm,57.5936,-2.424,2.3,Wind,Wind
+Auchinlea Landfill Site,55.8096,-3.9004,2.3,Biomass,Other
+Mornflake Oats Wind Turbine,57.6599,-2.6462,2.3,Wind,Wind
+Thorfinn Wind Farm - NM2000,59.109,-3.1404,2.3,Wind,Wind
+Burgar Hill (land Near)  Evie,59.1176,-3.1492,2.3,Wind,Wind
+Denhill,57.4112,-2.341,2.3,Wind,Wind
+Bogenlea Farm,57.5663,-2.2999,2.3,Wind,Wind
+Courtstone Wind Turbine,57.392,-2.261,2.3,Wind,Wind
+Dunbar,55.9725,-2.4566,2.2,Biomass,Other
+The Rosti Factory,55.7247,-3.9606,2.2,Wind,Wind
+Loch Ericht,56.824,-4.372,2.2,Hydro,Hydro
+Greengairs Landfill Scheme Phase VI,55.905,-3.945,2.2,Biomass,Other
+Barkip Anaerobic Digestor (Waste AD),55.7181,-4.7186,2.2,Biomass,Other
+Bonnyrigg,55.8865,-3.1255,2.2,Biomass,Other
+Greengairs Landfill Scheme Phase V,55.905,-3.945,2.2,Biomass,Other
+Black Dog,57.2205,-2.0604,2.2,Biomass,Other
+Braevallich,56.2112,-5.2805,2.2,Hydro,Hydro
+Tarbothill Landfill Site,57.2122,-2.0745,2.2,Biomass,Other
+Culligran Compensation Set,57.346,-4.7627,2.1,Hydro,Hydro
+Allt Fionn - resubmission,56.3492,-4.7007,2.1,Hydro,Hydro
+Auchencarroch Landfill,55.9968,-4.5334,2.1,Biomass,Other
+Kilmelfort,56.2727,-5.4897,2.08,Hydro,Hydro
+Goathill Quarry Turbine,56.0864,-3.3203,2.0,Wind,Wind
+Drumjohn,54.941,-3.9278,2.0,Hydro,Hydro
+Drummond Moor Landfill,55.8822,-3.0774,2.0,Biomass,Other
+Keltneyburn Hydro,56.6139,-4.0027,2.0,Hydro,Hydro
+Chaorach Hydro,56.3944,-4.4925,2.0,Hydro,Hydro
+Inver Hydro,55.8681,-6.0909,2.0,Hydro,Hydro
+Inchdairnie,56.1782,-3.2115,2.0,Biomass,Other
+Uisge Dubh Hydro,57.3742,-5.3271,2.0,Hydro,Hydro
+Greengairs Landfill Scheme Phase IV,55.905,-3.945,2.0,Biomass,Other
+West Hill  Flotta,58.827,-3.1231,2.0,Wind,Wind
+Ardtalnaig Hydro Scheme (resubmission),56.5256,-4.1335,2.0,Hydro,Hydro
+River Pattack (resubmission),56.9166,-4.3855,2.0,Hydro,Hydro
+River Lochy Hydro,56.4049,-4.9226,2.0,Hydro,Hydro
+Lochhead,56.0985,-3.4724,2.0,Biomass,Other
+Fall of Warness Tidal Demonstrator (EMEC),59.1399,-2.8057,2.0,Other,Other
+Chonais Hydro,57.4917,-5.2603,2.0,Hydro,Hydro
+Oatslie Landfill Gas,55.8556,-3.1645,2.0,Biomass,Other
+Morayhill AD,57.5182,-4.0889,2.0,Biomass,Other
+Abhainn Gleann Nam Fiadh,56.7839,-4.7711,2.0,Hydro,Hydro
+Lochay Compensation Set,54.9667,-3.4667,2.0,Hydro,Hydro
+Auchencarroch Landfill Extension,55.9972,-4.5326,2.0,Biomass,Other
+Forss,58.5927,-3.5259,2.0,Wind,Wind
+Birkhall Estate,57.0045,-3.0814,2.0,Hydro,Hydro
+Hill of Easterton Extension,57.3761,-2.3933,2.0,Wind,Wind
+Ghuilbinn Hydro Scheme,56.8878,-4.5765,2.0,Hydro,Hydro
+Garbhaig Hydro Scheme,57.6813,-5.5196,2.0,Hydro,Hydro
+Avondale Quarry (Pilot),55.9903,-3.6789,2.0,Biomass,Other
+Loch Eilde Mor Hydro (Kinlochleven extension),56.7298,-4.9172,2.0,Hydro,Hydro
+Grudie,57.6499,-5.4127,2.0,Hydro,Hydro
+Greengairs Landfill Scheme Phase III,55.905,-3.945,2.0,Biomass,Other
+Lochhead Landfill Scheme,56.647,-2.8408,2.0,Biomass,Other
+Turret water treatment works,56.373,-3.8393,1.9,Hydro,Hydro
+Binn Landfill,56.3103,-3.3335,1.9,Biomass,Other
+Derrydarroch,56.8322,-5.0801,1.9,Hydro,Hydro
+Greengairs Landfill Scheme Phase I,55.8152,-3.9405,1.9,Biomass,Other
+Greengairs Landfill Scheme Phase II,55.905,-3.945,1.9,Biomass,Other
+River Coiltie Hydro Scheme,57.3167,-4.5048,1.9,Hydro,Hydro
+Ederline Hydro,56.1778,-5.3402,1.9,Hydro,Hydro
+Bruar Hydro Scheme,56.8315,-3.9299,1.9,Hydro,Hydro
+Barns of Ayre Wind Turbines (2),58.9217,-2.7156,1.8,Wind,Wind
+Myres Hill,55.6919,-4.279,1.8,Wind,Wind
+Mackies Dairy PV,57.3779,-2.3891,1.8,Solar,Other
+Gallowhill,59.2766,-2.9822,1.8,Wind,Wind
+Flotta,58.8412,-3.0973,1.8,Wind,Wind
+Mucomir,56.9107,-4.9852,1.75,Hydro,Hydro
+Hill of Balquhindachy extension,57.4724,-2.241,1.7,Wind,Wind
+Upper Wheedlemont Farm,57.3233,-2.8752,1.7,Wind,Wind
+Lochhead Landfill CHP,56.0969,-3.4694,1.7,Biomass,Other
+Myreton Crossroads,57.599,-2.8425,1.6,Wind,Wind
+Easter Tolmauds,57.157,-2.6219,1.6,Wind,Wind
+North Red Bog,57.5876,-2.0091,1.6,Wind,Wind
+Southrigg,55.8711,-3.7295,1.5,Wind,Wind
+Millerhill AD (Waste AD),55.9255,-3.0834,1.5,Biomass,Other
+Craigannet Farm Wind Turbine,56.0455,-4.0685,1.5,Wind,Wind
+Marshill Farm,55.6871,-3.9334,1.5,Wind,Wind
+Easter Melrose Wind Energy Project,57.6606,-2.4175,1.5,Wind,Wind
+Eas a Ghaill,56.4044,-4.925,1.5,Hydro,Hydro
+Ardtornish Estate-Upgrade to existing,56.5583,-5.6873,1.5,Hydro,Hydro
+Badachro hydro scheme - resubmission,57.6778,-5.7076,1.5,Hydro,Hydro
+Glenfiddich Distillery,57.4549,-3.123,1.5,Biomass,Other
+Skeddoway Farm Wind Turbine,56.1665,-3.1593,1.5,Wind,Wind
+Pure Malt Products AD,55.9566,-2.7707,1.5,Biomass,Other
+F M C Land  Pitreavie Business Park,56.054,-3.4443,1.5,Wind,Wind
+FMC Technologies,56.0564,-3.4466,1.5,Wind,Wind
+Monan Hill Wind Turbines,57.9417,-6.8318,1.5,Wind,Wind
+Allt Garbh hydro,57.2559,-5.0186,1.5,Hydro,Hydro
+Noble Foods,56.1641,-3.1593,1.5,Wind,Wind
+Ferneylea Farm,55.9148,-2.4178,1.5,Wind,Wind
+Skeddoway Farm Wind Turbine (Resubmission),56.1665,-3.1593,1.5,Wind,Wind
+Bonerbo Wind Turbines (resubmission),56.2594,-2.7467,1.5,Wind,Wind
+Thorfinn Wind Farm - NM1500,59.1131,-3.1438,1.5,Wind,Wind
+Donich Water Hydro,56.1726,-4.8768,1.4,Hydro,Hydro
+River Taodail Hydro,57.4231,-5.4216,1.4,Hydro,Hydro
+Innerhadden Burn Hydro,56.6302,-4.1868,1.4,Hydro,Hydro
+Carnoch,56.6868,-5.5073,1.35,Hydro,Hydro
+Allt Cheanna Mhuir Hydro,56.9748,-5.12,1.3,Hydro,Hydro
+Aldi Distribution Centre,55.8787,-3.6482,1.3,Solar,Other
+Allt Ladaidh Hydro,57.0604,-4.9225,1.3,Hydro,Hydro
+Garlaff Landfill,55.4297,-4.3041,1.3,Biomass,Other
+Ben Glas,56.3299,-4.7172,1.3,Hydro,Hydro
+Kerry Falls,57.7203,-5.6792,1.25,Hydro,Hydro
+Cairnmore Solar Park (extension),57.3081,-2.8238,1.2,Solar,Other
+Barkip Landfill Site,55.7181,-4.7186,1.2,Biomass,Other
+Invervar Hydro - resubmission,56.6061,-4.1769,1.2,Hydro,Hydro
+Loch Dubh,57.4667,-4.0833,1.2,Hydro,Hydro
+Macphie of Glenbervie,56.9152,-2.3876,1.2,Biomass,Other
+Langwell Estate hydro scheme,57.9695,-5.0632,1.2,Hydro,Hydro
+West Roucan Farm,55.0951,-3.5336,1.2,Biomass,Other
+Beinn Eagagach Hydro,56.6439,-3.8218,1.1,Hydro,Hydro
+Nevis Range,56.847,-4.9453,1.1,Hydro,Hydro
+Bruach Caorainn Hydro Scheme,56.1744,-4.5474,1.1,Hydro,Hydro
+GlaxoSmithKline (Waste AD),55.5945,-4.6302,1.0,Biomass,Other
+Hammerfest (EMEC),58.9628,-3.4937,1.0,Other,Other
+European Marine Energy Centre (EMEC),58.7329,-3.3248,1.0,Other,Other
+Lower Melville Wood,56.2926,-3.1325,1.0,Biomass,Other
+Deerdykes Composting and Organics Recycling Facility (Waste AD),55.9704,-3.9575,1.0,Biomass,Other
+Yonderton Farm,57.4308,-1.9419,1.0,Wind,Wind
+Loch An Laoigh Hydro,57.4036,-5.304,1.0,Hydro,Hydro
+Leacann Hydro,56.1725,-5.1883,1.0,Hydro,Hydro
+Glen Fyne 'Merk' Hydro,56.238,-5.0681,1.0,Hydro,Hydro
+Hywind 2,57.5108,-1.8028,1.0,Storage,Other
+Innerwick Hydro,56.6003,-4.3052,1.0,Hydro,Hydro
+Sunnyside wind cluster,55.379,-3.9489,1.0,Wind,Wind
+Moorhouse Farm,55.9039,-2.2508,1.0,Wind,Wind
+New Holland,58.9133,-2.8689,1.0,Wind,Wind

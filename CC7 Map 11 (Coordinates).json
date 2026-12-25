@@ -1,0 +1,115 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Coordinates map: each circle is a power station in Scotland, placed by its longitude and latitude.",
+  "title": {
+    "text": "Hydro clusters in the Highlands, while wind is spread across Scotland",
+    "subtitle": [
+      "Power stations by type. Bigger circles can produce more power.",
+      "Source: PP434 course data. Map: jhellingsdata/map-data"
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleColor": "#666"
+  },
+  "width": 440,
+  "height": 560,
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/LAD_SCT_2026_05.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e9e4d8",
+        "stroke": "white",
+        "strokeWidth": 0.6
+      }
+    },
+    {
+      "data": {
+        "url": "cc7_scotland_power.csv"
+      },
+      "mark": {
+        "type": "circle",
+        "opacity": 0.75,
+        "stroke": "white",
+        "strokeWidth": 0.5
+      },
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "size": {
+          "field": "capacity_mw",
+          "type": "quantitative",
+          "title": "Capacity (MW)",
+          "scale": {
+            "type": "sqrt",
+            "range": [
+              8,
+              500
+            ]
+          },
+          "legend": {
+            "values": [
+              50,
+              300,
+              1000
+            ],
+            "symbolFillColor": "#999"
+          }
+        },
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "title": "Type",
+          "scale": {
+            "domain": [
+              "Wind",
+              "Hydro",
+              "Other"
+            ],
+            "range": [
+              "#56622f",
+              "#2b7bba",
+              "#b0603f"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Name"
+          },
+          {
+            "field": "fuel_category",
+            "title": "Type"
+          },
+          {
+            "field": "capacity_mw",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Capacity (MW)"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

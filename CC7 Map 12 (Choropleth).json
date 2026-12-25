@@ -1,0 +1,177 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Choropleth: neighbourhoods in the West Midlands, coloured by the share of commuters who use public transport, cycle or walk.",
+  "title": {
+    "text": "Public transport, cycling and walking are common only near city centres",
+    "subtitle": [
+      "Commuters who go by bus, train, tram, bike or on foot, %. Dark lines are council borders.",
+      "Source: ONS Census 2021. People working from home are left out"
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleColor": "#666"
+  },
+  "width": 560,
+  "height": 420,
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/sa/msa002_west_midlands/MSOA.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "transform": [
+        {
+          "lookup": "properties.id",
+          "from": {
+            "data": {
+              "url": "https://raw.githubusercontent.com/jhellingsdata/LSE-PP434/main/weeks/week07/data/msa/sustainable_commute_MSOA_ENG.csv"
+            },
+            "key": "geo_id",
+            "fields": [
+              "value"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 0.3
+      },
+      "encoding": {
+        "color": {
+          "field": "value",
+          "type": "quantitative",
+          "title": "% of commuters",
+          "scale": {
+            "type": "threshold",
+            "domain": [
+              15,
+              20,
+              30,
+              40
+            ],
+            "range": [
+              "#f1ecd9",
+              "#cfd3a5",
+              "#a0ab66",
+              "#6b7a37",
+              "#37431a"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "properties.name",
+            "title": "Area"
+          },
+          {
+            "field": "value",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "% of commuters"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/sa/msa002_west_midlands/LAD.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "filled": false,
+        "stroke": "#2e2f24",
+        "strokeWidth": 1.1
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/sa/msa002_west_midlands/LAD.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "transform": [
+        {
+          "calculate": "geoCentroid(null, datum)",
+          "as": "middle"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#fdfaf4",
+        "stroke": "#fdfaf4",
+        "strokeWidth": 4,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "middle[0]",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "middle[1]",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "properties.name",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/sa/msa002_west_midlands/LAD.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "transform": [
+        {
+          "calculate": "geoCentroid(null, datum)",
+          "as": "middle"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#1f2018"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "middle[0]",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "middle[1]",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "properties.name",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

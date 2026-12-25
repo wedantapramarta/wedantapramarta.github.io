@@ -1,7 +1,7 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
-    "text": "GDP Growth",
+    "text": "United States: GDP growth",
     "anchor": "start",
     "subtitle": "Annually, %| Source: FRED through ECO API",
     "fontSize": 14,

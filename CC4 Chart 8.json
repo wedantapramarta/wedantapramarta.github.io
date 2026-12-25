@@ -1,8 +1,8 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
-    "text": "The U.S. accounts for over 80% of the total",
-    "subtitle": "Share by country, %",
+    "text": "The U.S. had over 80% of breaches among these ten countries",
+    "subtitle": "Share of incidents reported in 2018-2019, %",
     "anchor": "start",
     "fontSize": 16,
     "subtitleFontSize": 12,
