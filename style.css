@@ -74,16 +74,30 @@ code { font-size: 0.85em; overflow-wrap: anywhere; }
 
 .project { background: var(--shade); border-top: 0; padding: 36px 32px; margin-top: 12px; }
 
-/* Portfolio page: contents list stays in view beside the charts */
-.with-contents { display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: 48px; }
-.with-contents > header, .with-contents > footer { grid-column: 1 / -1; }
-.contents ul { position: sticky; top: 24px; list-style: none; margin: 0; padding: 36px 0 0; }
-.contents a { display: block; padding: 6px 0; color: var(--text); text-decoration: none; }
+/* Portfolio page: contents bar stays at the top while you scroll */
+.contents { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
+.contents ul { display: flex; flex-wrap: wrap; gap: 0 28px; list-style: none; margin: 0; padding: 0; }
+.contents a { display: block; padding: 12px 0; color: var(--text); text-decoration: none; }
 .contents a:hover { color: var(--clay); text-decoration: underline; }
 
-@media (max-width: 900px) {
-    .hero, .feature, .with-contents { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .contents ul { position: static; display: flex; flex-wrap: wrap; gap: 0 20px; padding: 0; }
+/* Each challenge: title and task, then rows with the chart on the left and the words on the right */
+.portfolio section { padding: 48px 0 56px; border-top: 0; border-bottom: 1px solid var(--line); scroll-margin-top: 56px; }
+.portfolio section:last-child { border-bottom: 0; }
+.task { font-size: 1.1rem; margin: 0 0 8px; }
+.row { display: grid; grid-template-columns: minmax(0, 780px) minmax(0, 1fr); gap: 40px; margin-top: 32px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 32px; }
+.row figure, .pair figure { margin: 0; }
+.row h3, .pair h3 { margin: 0 0 8px; }
+.row p { margin: 0 0 12px; }
+figcaption, .source { font-size: 0.9rem; margin-top: 8px; }
+
+@media (max-width: 1000px) {
+    .hero, .feature, .row, .pair { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .project { padding: 28px 20px; }
+}
+@media (max-width: 600px) {
+    .contents { position: static; }
+    .contents ul { gap: 0 20px; }
+    .contents a { padding: 6px 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
