@@ -17,7 +17,7 @@
         .controls button { font: inherit; padding: 6px 18px; color: #fff; background: var(--olive); border: 0; border-radius: 4px; cursor: pointer; }
         .controls button:hover { background: var(--clay); }
         .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-bottom: 24px; }
-        .grid figure { margin: 0; }
+        .grid figure { margin: 0; cursor: pointer; }
         @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
     </style>
 </head>
@@ -142,8 +142,8 @@
                 views.push(view);
                 showMonth(slider.value);
 
-                // Moving the mouse over one chart updates all six
-                view.addEventListener("pointermove", function (event) {
+                // Clicking on one chart updates all six
+                view.addEventListener("click", function (event) {
                     const x = event.offsetX - view.origin()[0];
                     const day = view.scale("x").invert(x);
                     showMonth((day.getFullYear() - 1992) * 12 + day.getMonth() - 3);
