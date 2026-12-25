@@ -57,8 +57,8 @@
             { code: "lf3t", name: "West Midlands", year: 2017 }
         ];
 
-        // 2. WHERE THE FILES ARE
-            const folder = "https://raw.githubusercontent.com/wedantapramarta/wedantapramarta.github.io/main/Data%20cc6/";;
+        // 2. WHERE THE FILES ARE (%20 is a space in a web address)
+        const folder = "https://raw.githubusercontent.com/wedantapramarta/wedantapramarta.github.io/main/Data%20cc6/";
 
         // 3. THE TEMPLATE: the same for every chart, with empty places for the title, data and year
         const template = {
@@ -88,14 +88,14 @@
 
         // 4. THE LOOP: runs six times, i = 0, 1, 2, 3, 4, 5
         for (let i = 0; i < regions.length; i++) {
-            const region = regions[i];                              
-            const chart = structuredClone(template);                
+            const region = regions[i];                              // the region for this turn
+            const chart = structuredClone(template);                // a fresh copy of the template
 
-            chart.title.text = region.name;                         
-            chart.data.url = folder + region.code + ".json";        
-            chart.layer[1].encoding.x.datum.year = region.year;     
+            chart.title.text = region.name;                         // the title, e.g. "Scotland"
+            chart.data.url = folder + region.code + ".json";        // the file, e.g. lf42.json
+            chart.layer[1].encoding.x.datum.year = region.year;     // the dashed line, e.g. 1999
 
-            vegaEmbed("#c" + (i + 1), chart, { actions: false });   
+            vegaEmbed("#c" + (i + 1), chart, { actions: false });   // draw it in c1, c2, ... c6
         }
     </script>
 
