@@ -85,3 +85,122 @@
                 </div>
             </div>
         </section>
+
+        <!-- ===== CC3 ===== -->
+        <section id="cc3">
+            <h2>CC3. Policy debate</h2>
+            <p class="task">OJK wants wider capital market literacy in Indonesia. Do more literacy activities lead to more stock trading across the country?</p>
+
+            <div class="row">
+                <figure id="Location5"></figure>
+                <div>
+                    <h3>Stock trading</h3>
+                    <p>Java’s share of buy transactions fell from 84% in 2024 to 76% in 2026 so far. Trading is spreading beyond Java, but slowly.</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <figure id="Location6"></figure>
+                <div>
+                    <h3>Literacy activities</h3>
+                    <p>Activities doubled in 2025, half of them in three provinces. Trading grew no faster where activities rose most, so targeting may matter more than volume.</p>
+                    <!-- TODO: add your data source, then remove these comment marks
+                    <p class="source">Source: NAME OF SOURCE</p>
+                    -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CC4 ===== -->
+        <section id="cc4">
+            <h2>CC4. Replication</h2>
+            <p class="task">I recreated a published chart of the ten most frequently breached countries, then improved it.</p>
+
+            <div class="pair">
+                <div>
+                    <h3>Original</h3>
+                    <figure>
+                        <img src="cc4_original.png" alt="Pie chart of the ten most frequently breached countries, led by the United States">
+                        <figcaption>Pimenta Rodrigues et al. (2024), <a href="https://www.mdpi.com/2306-5729/9/2/27">Understanding Data Breach from a Global Perspective</a>, Figure 1</figcaption>
+                    </figure>
+                </div>
+                <div>
+                    <h3>My replication</h3>
+                    <figure id="Location7"></figure>
+                </div>
+            </div>
+
+            <div class="row">
+                <figure id="Location8"></figure>
+                <div>
+                    <h3>My improvement</h3>
+                    <p>I replaced the pie with ranked bars, labelled each value directly and highlighted only the U.S., so small countries are easier to compare.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CC5 ===== -->
+        <section id="cc5">
+            <h2>CC5. Accessing data</h2>
+            <p class="task">One chart that loads live from an API, and one built from data I scraped.</p>
+
+            <div class="row">
+                <figure id="Location9"></figure>
+                <div>
+                    <h3>API: World Bank</h3>
+                    <dl>
+                        <dt>Base URL</dt>
+                        <dd><code>https://api.worldbank.org/v2/</code></dd>
+
+                        <dt>Elements needed</dt>
+                        <dd>Country codes separated by semicolons, the indicator (<code>SP.DYN.LE00.IN</code>, life expectancy at birth), <code>format=json</code>, and <code>per_page=1000</code> to return every row.</dd>
+
+                        <dt>Data returned</dt>
+                        <dd>JSON in two parts: metadata, then data. It is already long (one row per country per year), with nested fields and some missing values.</dd>
+
+                        <dt>Full URL</dt>
+                        <dd><code>https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM/indicator/SP.DYN.LE00.IN?format=json&amp;per_page=1000</code></dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="row">
+                <figure id="Location10"></figure>
+                <div>
+                    <h3>Scraper: Wikipedia</h3>
+                    <p>I scraped provincial HDI from Wikipedia with BeautifulSoup. Merged cells and region headings needed cleaning before reshaping to long form. Papua’s 2022 split limits comparisons.</p>
+                    <p><a href="https://colab.research.google.com/drive/16Lh2naW-DC9j7sa90LQhGCTkoj7UK4DF">Open the Google Colab notebook</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CC6 ===== -->
+        <section id="cc6">
+            <h2>CC6. Loops</h2>
+            <p class="task">A dashboard of employment in six devolved UK regions. One loop in Python downloaded the data, and one loop in JavaScript draws the charts.</p>
+            <p>Employment rose in all six regions, and the gap between the highest and lowest narrowed from 7 percentage points in 1992 to 4 in 2026. The charts do not show that devolution caused this.</p>
+            <p><a class="more" href="DevolutionDashboard.html">Open the devolution dashboard</a></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <a href="project.html">Next: the project</a>
+    </footer>
+
+    <script>
+        draw("#Location1", "CC1 Chart 1.json");
+        draw("#Location2", "CC1 Chart 2.json");
+        draw("#Location3", "CC2 Chart 3.json");
+        draw("#Location4", "CC2 Chart 4.json");
+        draw("#Location5", "CC3 chart 5.json");
+        draw("#Location6", "CC3 chart 6.json");
+        draw("#Location7", "CC4 Chart 7.json");
+        draw("#Location8", "CC4 Chart 8.json");
+        draw("#Location9", "CC5 Chart 9 (API).json");
+        draw("#Location10", "CC5 Chart 10 (Scraper).json");
+    </script>
+
+</body>
+
+</html>
