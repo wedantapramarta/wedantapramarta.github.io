@@ -13,7 +13,7 @@
     <script src="charts.js"></script>
 </head>
 
-<body class="with-contents">
+<body class="portfolio">
 
     <header>
         <div class="site">
@@ -36,114 +36,52 @@
             <li><a href="#cc3">CC3 Policy debate</a></li>
             <li><a href="#cc4">CC4 Replication</a></li>
             <li><a href="#cc5">CC5 Accessing data</a></li>
+            <li><a href="#cc6">CC6 Loops</a></li>
         </ul>
     </nav>
 
     <main>
 
-                <!-- ===== CC1 ===== -->
+        <!-- ===== CC1 ===== -->
         <section id="cc1">
-            <h2>CC1. Hosting: display charts in my own site</h2>
-            <p>Two charts from the <a href="https://rdeconomist.github.io/library">course chart library</a>, embedded with vegaEmbed.</p>
+            <h2>CC1. Hosting</h2>
+            <p class="task">Two charts from the <a href="https://rdeconomist.github.io/library">course chart library</a>, displayed on my own site.</p>
 
-            <figure id="Location1"></figure>
-            <p>Gender balance in school enrolment. Below 1, more boys enrol; above 1, more girls do.</p>
+            <div class="row">
+                <figure id="Location1"></figure>
+                <div>
+                    <h3>Boys and girls in school</h3>
+                    <p>Gender balance in school enrolment. Below 1, more boys enrol; above 1, more girls do.</p>
+                </div>
+            </div>
 
-            <figure id="Location2"></figure>
-            <p>US inflation up to 2022. Move the sliders to change the years shown.</p>
+            <div class="row">
+                <figure id="Location2"></figure>
+                <div>
+                    <h3>US inflation</h3>
+                    <p>Yearly inflation up to 2022. Move the sliders to change the years shown.</p>
+                </div>
+            </div>
         </section>
 
         <!-- ===== CC2 ===== -->
         <section id="cc2">
-            <h2>CC2. Building: create my own visualisations</h2>
-            <p>Two charts I built with the <a href="https://www.economicsobservatory.com/create">Economics Observatory create tool</a>, using live data.</p>
+            <h2>CC2. Building</h2>
+            <p class="task">Two charts I made with the <a href="https://www.economicsobservatory.com/create">Economics Observatory create tool</a>, using live data.</p>
 
-            <figure id="Location3"></figure>
-            <p>Indonesia’s GDP growth so far each year, compared with the same period a year earlier.</p>
+            <div class="row">
+                <figure id="Location3"></figure>
+                <div>
+                    <h3>Indonesia</h3>
+                    <p>GDP growth so far each year, compared with the same period a year earlier.</p>
+                </div>
+            </div>
 
-            <figure id="Location4"></figure>
-            <p>Annual GDP growth in the United States. The two charts measure growth differently, so they should not be compared directly.</p>
+            <div class="row">
+                <figure id="Location4"></figure>
+                <div>
+                    <h3>United States</h3>
+                    <p>Annual GDP growth. The two charts measure growth differently, so they should not be compared directly.</p>
+                </div>
+            </div>
         </section>
-
-        <!-- ===== CC3 ===== -->
-        <section id="cc3">
-            <h2>CC3. Policy debate: use a visualisation in policy commentary</h2>
-            <p>OJK wants wider capital market literacy in Indonesia. Do more literacy activities lead to more stock trading across the country?</p>
-
-            <figure id="Location5"></figure>
-            <p>Java’s share of buy transactions fell from 84% in 2024 to 76% in 2026 so far. Trading is spreading beyond Java, but slowly.</p>
-
-            <figure id="Location6"></figure>
-            <p>Activities doubled in 2025, half of them in three provinces. Trading grew no faster where activities rose most, so targeting may matter more than volume.</p>
-
-            <!-- TODO: add your data source, then remove these comment marks
-            <p>Source: NAME OF SOURCE</p>
-            -->
-        </section>
-
-        <!-- ===== CC4 ===== -->
-        <section id="cc4">
-            <h2>CC4. Replication: re-create, then improve, someone else’s chart</h2>
-
-            <h3>Original</h3>
-            <figure>
-                <img src="cc4_original.png" alt="Pie chart of the ten most frequently breached countries, led by the United States">
-                <figcaption>Source: Pimenta Rodrigues et al. (2024), <a href="https://www.mdpi.com/2306-5729/9/2/27">Understanding Data Breach from a Global Perspective</a>, Figure 1</figcaption>
-            </figure>
-
-            <h3>My replication</h3>
-            <figure id="Location7"></figure>
-
-            <h3>My improvement</h3>
-            <figure id="Location8"></figure>
-            <p>I replaced the pie with ranked bars, labelled each value directly and highlighted only the U.S., so small countries are easier to compare.</p>
-        </section>
-
-        <!-- ===== CC5 ===== -->
-        <section id="cc5">
-            <h2>CC5. Accessing data: API and scraper</h2>
-
-            <h3>API</h3>
-            <figure id="Location9"></figure>
-            <dl>
-                <dt>Base URL</dt>
-                <dd><code>https://api.worldbank.org/v2/</code></dd>
-
-                <dt>Elements needed to call the data</dt>
-                <dd>Country codes separated by semicolons, the indicator code (<code>SP.DYN.LE00.IN</code>, life expectancy at birth), <code>format=json</code>, and <code>per_page=1000</code> to return every row at once.</dd>
-
-                <dt>Data returned</dt>
-                <dd>JSON in two parts: metadata, then the data. The data is already long, with one row per country per year, but it has nested fields and some missing values.</dd>
-
-                <dt>Full URL</dt>
-                <dd><code>https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM/indicator/SP.DYN.LE00.IN?format=json&amp;per_page=1000</code></dd>
-            </dl>
-
-            <h3>Scraper</h3>
-            <figure id="Location10"></figure>
-            <p>I scraped provincial HDI from Wikipedia with BeautifulSoup. Merged cells and region headings needed cleaning before reshaping to long form. Papua’s 2022 split limits comparisons.</p>
-            <p><a href="https://colab.research.google.com/drive/16Lh2naW-DC9j7sa90LQhGCTkoj7UK4DF">Open the Google Colab notebook</a></p>
-        </section>
-
-    </main>
-
-    <footer>
-        <a href="project.html">Next: the project</a>
-    </footer>
-
-    <script>
-        draw("#Location1", "CC1 Chart 1.json");
-        draw("#Location2", "CC1 Chart 2.json");
-        draw("#Location3", "CC2 Chart 3.json");
-        draw("#Location4", "CC2 Chart 4.json");
-        draw("#Location5", "CC3 chart 5.json");
-        draw("#Location6", "CC3 chart 6.json");
-        draw("#Location7", "CC4 Chart 7.json");
-        draw("#Location8", "CC4 Chart 8.json");
-        draw("#Location9", "CC5 Chart 9 (API).json");
-        draw("#Location10", "CC5 Chart 10 (Scraper).json");
-    </script>
-
-</body>
-
-</html>
