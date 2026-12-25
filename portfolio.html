@@ -37,6 +37,7 @@
             <li><a href="#cc4">CC4 Replication</a></li>
             <li><a href="#cc5">CC5 Accessing data</a></li>
             <li><a href="#cc6">CC6 Loops</a></li>
+            <li><a href="#cc7">CC7 Maps</a></li>
         </ul>
     </nav>
 
@@ -182,6 +183,30 @@
             <p><a class="more" href="DevolutionDashboard.html">Open the devolution dashboard</a></p>
         </section>
 
+        <!-- ===== CC7 ===== -->
+        <section id="cc7">
+            <h2>CC7. Maps</h2>
+            <p class="task">Two maps of devolved regions: one places points by their coordinates, the other colours areas by a value.</p>
+
+            <div class="row">
+                <figure id="Location11"></figure>
+                <div>
+                    <h3>Coordinates map: power in Scotland</h3>
+                    <p>Scottish Ministers decide on large onshore wind farms, so where they are built is a devolved choice. Wind makes up almost two thirds of the capacity shown.</p>
+                    <p class="source">The list may miss newer sites. I removed Hunterston B, which has closed.</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <figure id="Location12"></figure>
+                <div>
+                    <h3>Choropleth: commuting in the West Midlands</h3>
+                    <p>Transport is one of the mayor’s main powers. In a typical neighbourhood, only about one commuter in five uses public transport, cycles or walks.</p>
+                    <p class="source">The 2021 Census took place during Covid-19 restrictions, which reduced public transport use.</p>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer>
@@ -199,6 +224,8 @@
         draw("#Location8", "CC4 Chart 8.json");
         draw("#Location9", "CC5 Chart 9 (API).json");
         draw("#Location10", "CC5 Chart 10 (Scraper).json");
+        draw("#Location11", "CC7 Map 11 (Coordinates).json");
+        draw("#Location12", "CC7 Map 12 (Choropleth).json");
     </script>
 
 </body>
