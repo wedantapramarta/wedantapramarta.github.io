@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Devolution dashboard | Agung Made Wedanta Pramarta</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:wght@600&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+    <style>
+        .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+        .grid figure { margin: 0; }
+        @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+</head>
+
+<body>
+
+    <header class="site">
+        <a class="name" href="index.html">Agung Made Wedanta Pramarta</a>
+        <nav>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="project.html">Project</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="intro">
+            <h1>Employment in six devolved regions</h1>
+            <p>Share of people aged 16 to 64 in work. The dashed line marks each region’s first devolved election.</p>
+        </div>
+
+        <!-- Six empty places for charts, in a grid of 3 x 2 -->
+        <div class="grid">
+            <figure id="c1"></figure>
+            <figure id="c2"></figure>
+            <figure id="c3"></figure>
+            <figure id="c4"></figure>
+            <figure id="c5"></figure>
+            <figure id="c6"></figure>
+        </div>
+
+        <p>Source: Office for National Statistics, Labour Force Survey. <a href="YOUR_COLAB_LINK">Open the Google Colab notebook</a></p>
+    </main>
+
+    <script>
+        // 1. THE LIST: one item per chart
+        const regions = [
+            { code: "lf42", name: "Scotland", year: 1999 },
+            { code: "lf3z", name: "Wales", year: 1999 },
+            { code: "lf5z", name: "Northern Ireland", year: 1998 },
+            { code: "lf3v", name: "London", year: 2000 },
+            { code: "lf3p", name: "North East", year: 2017 },
+            { code: "lf3t", name: "West Midlands", year: 2017 }
+        ];
+
+        // 2. WHERE THE FILES ARE
+        const folder = "https://raw.githubusercontent.com/wedantapramarta/wedantapramarta.github.io/main/data/";
+
+        // 3. THE TEMPLATE: the same for every chart, with empty places for the title, data and year
+        const template = {
+            $schema: "https://vega.github.io/schema/vega-lite/v6.json",
+            title: { text: "", anchor: "start", fontSize: 16 },
+            background: "transparent",
+            width: "container",
+            height: 200,
+            data: { url: "", format: { type: "json", property: "months" } },
+            layer: [
+                {
+                    transform: [{ calculate: "timeParse(datum.year + ' ' + datum.month, '%Y %B')", as: "time" }],
+                    mark: { type: "line", color: "#56622f", tooltip: true },
+                    encoding: {
+                        x: { field: "time", type: "temporal", title: null, axis: { grid: false, tickCount: 5 } },
+                        y: { field: "value", type: "quantitative", title: null, scale: { domain: [55, 80] }, axis: { tickCount: 5, labelExpr: "datum.label + '%'" } }
+                    }
+                },
+                {
+                    data: { values: [{}] },
+                    mark: { type: "rule", color: "#96402b", strokeDash: [4, 4] },
+                    encoding: { x: { datum: { year: 0 } } }
+                }
+            ],
+            config: { view: { stroke: null } }
+        };
+
+        // 4. THE LOOP: runs six times, i = 0, 1, 2, 3, 4, 5
+        for (let i = 0; i < regions.length; i++) {
+            const region = regions[i];                              
+            const chart = structuredClone(template);                
+
+            chart.title.text = region.name;                         
+            chart.data.url = folder + region.code + ".json";        
+            chart.layer[1].encoding.x.datum.year = region.year;     
+
+            vegaEmbed("#c" + (i + 1), chart, { actions: false });   
+        }
+    </script>
+
+</body>
+
+</html>
