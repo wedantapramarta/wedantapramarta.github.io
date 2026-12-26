@@ -33,12 +33,13 @@
         <ul>
             <li><a href="#cc1">CC1 Hosting</a></li>
             <li><a href="#cc2">CC2 Building</a></li>
-            <li><a href="#cc3">CC3 Policy debate</a></li>
-            <li><a href="#cc4">CC4 Replication</a></li>
-            <li><a href="#cc5">CC5 Accessing data</a></li>
+            <li><a href="#cc3">CC3 Policy</a></li>
+            <li><a href="#cc4">CC4 Replicate</a></li>
+            <li><a href="#cc5">CC5 Data</a></li>
             <li><a href="#cc6">CC6 Loops</a></li>
             <li><a href="#cc7">CC7 Maps</a></li>
             <li><a href="#cc8">CC8 Big data</a></li>
+            <li><a href="#cc9">CC9 Interactive</a></li>
         </ul>
     </nav>
 
@@ -232,6 +233,29 @@
             <p><a href="https://colab.research.google.com/drive/1cChaiwXx2zui-Eh3Sj16Ncc_MzGJB6PF">Open the Google Colab notebook</a></p>
         </section>
 
+        <!-- ===== CC9 ===== -->
+        <section id="cc9">
+            <h2>CC9. Interactive charts</h2>
+            <p class="task">Two charts that follow up on CC3. Did stock trading grow faster where literacy activities increased most?</p>
+
+            <div class="row">
+                <figure id="Location15"></figure>
+                <div>
+                    <h3>Click a province</h3>
+                    <p>West Java added the most activities, about 1,700, but its trading grew more slowly than in a typical province. Many provinces with few extra activities doubled their trading.</p>
+                    <p class="source">This shows no clear link. It does not prove that the activities had no effect.</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <figure id="Location16"></figure>
+                <div>
+                    <h3>Choose a province</h3>
+                    <p>Trading rose almost everywhere from mid-2025, including provinces with few activities, which suggests a nationwide cause. Jakarta grew least among the large markets.</p>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer>
@@ -253,6 +277,8 @@
         draw("#Location12", "CC7 Map 12 (Choropleth).json");
         draw("#Location13", "CC8 Chart 13 (Price change).json");
         draw("#Location14", "CC8 Chart 14 (Latte prices).json");
+        draw("#Location15", "CC9 Chart 15 (Click).json");
+        draw("#Location16", "CC9 Chart 16 (Dropdown).json");
     </script>
 
 </body>
