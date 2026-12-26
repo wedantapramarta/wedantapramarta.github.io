@@ -38,6 +38,7 @@
             <li><a href="#cc5">CC5 Accessing data</a></li>
             <li><a href="#cc6">CC6 Loops</a></li>
             <li><a href="#cc7">CC7 Maps</a></li>
+            <li><a href="#cc8">CC8 Big data</a></li>
         </ul>
     </nav>
 
@@ -207,6 +208,30 @@
             </div>
         </section>
 
+        <!-- ===== CC8 ===== -->
+        <section id="cc8">
+            <h2>CC8. Big data</h2>
+            <p class="task">I started with 1.8 million London menu prices and grouped them into two small tables. Croissant prices rose fastest. Lattes at £4 or more went from 15% of menu prices in 2019 to 56% in 2025.</p>
+
+            <div class="row">
+                <figure id="Location13"></figure>
+                <div>
+                    <h3>Which prices rose fastest?</h3>
+                    <p class="source">Median price of each item, compared with 2019.</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <figure id="Location14"></figure>
+                <div>
+                    <h3>How did latte prices shift?</h3>
+                    <p class="source">Each bar is a 50p price band.</p>
+                </div>
+            </div>
+
+            <p><a href="https://colab.research.google.com/drive/1cChaiwXx2zui-Eh3Sj16Ncc_MzGJB6PF">Open the Google Colab notebook</a></p>
+        </section>
+
     </main>
 
     <footer>
@@ -226,6 +251,8 @@
         draw("#Location10", "CC5 Chart 10 (Scraper).json");
         draw("#Location11", "CC7 Map 11 (Coordinates).json");
         draw("#Location12", "CC7 Map 12 (Choropleth).json");
+        draw("#Location13", "CC8 Chart 13 (Price change).json");
+        draw("#Location14", "CC8 Chart 14 (Latte prices).json");
     </script>
 
 </body>
