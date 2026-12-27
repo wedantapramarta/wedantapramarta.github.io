@@ -38,14 +38,12 @@
             <p>Devolution gives a region power to make some of its own decisions. The shaded area starts in the year each region first elected its own government or mayor. The line is the share of people aged 16 to 64 in work.</p>
         </div>
 
-        <!-- One slider moves the dot in all six charts -->
         <div class="controls">
             <button id="play">Play</button>
             <strong id="date"></strong>
             <input id="slider" type="range" min="0" max="413" value="413" aria-label="Month shown">
         </div>
 
-        <!-- Six empty places for charts, in a grid of 3 x 2 -->
         <div class="grid">
             <figure id="c1"></figure>
             <figure id="c2"></figure>
@@ -60,7 +58,7 @@
     </main>
 
     <script>
-        // 1. THE LIST: one item per chart
+        // Regions and the year of the first devolved election
         const regions = [
             { code: "lf42", name: "Scotland", year: 1999 },
             { code: "lf3z", name: "Wales", year: 1999 },
@@ -70,10 +68,9 @@
             { code: "lf3t", name: "West Midlands", year: 2017 }
         ];
 
-        // 2. WHERE THE FILES ARE (%20 is a space in a web address)
         const folder = "https://raw.githubusercontent.com/wedantapramarta/wedantapramarta.github.io/main/Data%20cc6/";
 
-        // 3. THE TEMPLATE: the same for every chart, with empty places for the title, data and start year
+        // Chart template
         const template = {
             $schema: "https://vega.github.io/schema/vega-lite/v6.json",
             title: { text: "", anchor: "start", fontSize: 18, color: "#2e2f24" },
@@ -81,8 +78,8 @@
             width: "container",
             height: 220,
             params: [
-                { name: "start", value: 0 },     // the year of the first election
-                { name: "picked", value: 0 }     // the month chosen with the slider or mouse
+                { name: "start", value: 0 },
+                { name: "picked", value: 0 }
             ],
             data: { url: "", format: { type: "json", property: "months" } },
             transform: [
@@ -97,24 +94,24 @@
                 y: { field: "rate", type: "quantitative", title: null, scale: { domain: [55, 85] }, axis: { values: [55, 60, 65, 70, 75, 80], labelExpr: "datum.label + '%'", labelColor: "#5f5d4c", gridColor: "#ece5d6", domain: false, ticks: false } }
             },
             layer: [
-                {   // the shaded area: after the first election
+                {
                     data: { values: [{}] },
                     transform: [{ calculate: "datetime(start, 0, 1)", as: "from" }],
                     mark: { type: "rect", color: "#f3e6cf" },
                     encoding: { x: { field: "from", type: "temporal" }, x2: { value: "width" }, y: { value: 0 }, y2: { value: 220 } }
                 },
-                {   // its label
+                {
                     data: { values: [{}] },
                     transform: [{ calculate: "datetime(start, 0, 1)", as: "from" }, { calculate: "'Since ' + start", as: "label" }],
                     mark: { type: "text", align: "left", baseline: "bottom", dx: 5, color: "#96402b", fontSize: 12 },
                     encoding: { x: { field: "from", type: "temporal" }, y: { value: 214 }, text: { field: "label", type: "nominal" } }
                 },
                 { mark: { type: "line", color: "#56622f", strokeWidth: 2 } },
-                {   // the moving dot
+                {
                     transform: [{ filter: "time(datum.time) == picked" }],
                     mark: { type: "point", filled: true, size: 110, color: "#96402b", opacity: 1 }
                 },
-                {   // the sentence at the top of the chart
+                {
                     transform: [
                         { filter: "time(datum.time) == picked" },
                         { calculate: "format(datum.rate, '.1f') + '% in work, ' + (datum.change == 0 ? 'the same as in ' : format(abs(datum.change), '.1f') + (datum.change > 0 ? ' points higher than in ' : ' points lower than in ')) + start", as: "sentence" }
@@ -126,23 +123,22 @@
             config: { view: { stroke: null }, font: "Source Sans 3, Segoe UI, Arial, sans-serif" }
         };
 
-        // 4. THE LOOP: runs six times, i = 0, 1, 2, 3, 4, 5
-        const views = [];                                           // remembers the six charts, so we can update them
+        // Embed one chart per region
+        const views = [];
 
         for (let i = 0; i < regions.length; i++) {
-            const region = regions[i];                              // the region for this turn
-            const chart = structuredClone(template);                // a fresh copy of the template
+            const region = regions[i];
+            const chart = structuredClone(template);
 
-            chart.title.text = region.name;                         // the title, e.g. "Scotland"
-            chart.data.url = folder + region.code + ".json";        // the file, e.g. lf42.json
-            chart.params[0].value = region.year;                    // the first election, e.g. 1999
+            chart.title.text = region.name;
+            chart.data.url = folder + region.code + ".json";
+            chart.params[0].value = region.year;
 
             vegaEmbed("#c" + (i + 1), chart, { actions: false }).then(function (result) {
                 const view = result.view;
                 views.push(view);
                 showMonth(slider.value);
 
-                // Clicking on one chart updates all six
                 view.addEventListener("click", function (event) {
                     const x = event.offsetX - view.origin()[0];
                     const day = view.scale("x").invert(x);
@@ -151,28 +147,28 @@
             });
         }
 
-        // 5. SHOW ONE MONTH in every chart. Month 0 is April 1992, where the data starts
+        // Show the same month in every chart
         const slider = document.getElementById("slider");
 
         function showMonth(number) {
-            slider.value = number;                                  // the slider keeps it between 0 and 413
+            slider.value = number;
             const day = new Date(1992, 3 + Number(slider.value), 1);
             document.getElementById("date").textContent = day.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 
-            for (const view of views) {                             // another loop: once for each chart
+            for (const view of views) {
                 view.signal("picked", day.getTime()).run();
             }
         }
 
         slider.addEventListener("input", function () { showMonth(slider.value); });
 
-        // 6. THE PLAY BUTTON: moves forward three months at a time
+        // Play button
         const button = document.getElementById("play");
         let timer = null;
 
         button.addEventListener("click", function () {
             if (timer) { stop(); return; }
-            if (slider.value === slider.max) showMonth(0);          // at the end, start again
+            if (slider.value === slider.max) showMonth(0);
             button.textContent = "Pause";
             timer = setInterval(function () {
                 showMonth(Number(slider.value) + 3);
