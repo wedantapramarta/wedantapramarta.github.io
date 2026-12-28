@@ -5,7 +5,7 @@
     "text": "Indonesia’s local lenders grew faster than most, but it still sits mid-table",
     "subtitle": [
       "Share of government debt held by domestic insurers, pension and investment funds and other non-banks, 2015 and 2025, %",
-      "49 emerging markets, sorted by their 2015 share. Source: IMF, Sovereign Debt Investor Base for Emerging Markets (Arslanalp and Tsuda), December 2026"
+      "49 emerging markets, sorted by their 2015 share. Use the menu below to highlight a region. Source: IMF, Sovereign Debt Investor Base for Emerging Markets (Arslanalp and Tsuda), December 2026"
     ],
     "anchor": "start",
     "fontSize": 17,
@@ -15,6 +15,26 @@
     "subtitleFontSize": 13,
     "frame": "bounds"
   },
+  "params": [
+    {
+      "name": "region",
+      "value": "All regions",
+      "bind": {
+        "input": "select",
+        "options": [
+          "All regions",
+          "Southeast Asia",
+          "Rest of Asia",
+          "Pacific",
+          "Europe",
+          "Latin America and Caribbean",
+          "Middle East and North Africa",
+          "Sub-Saharan Africa"
+        ],
+        "name": "Highlight a region: "
+      }
+    }
+  ],
   "width": "container",
   "height": {
     "step": 13
@@ -156,26 +176,32 @@
             },
             {
               "test": "datum.y2025 >= datum.y2015",
-              "value": "#7f9cb3"
+              "value": "#a9c3d8"
             }
           ],
-          "value": "#d39a85"
+          "value": "#ebbcab"
+        },
+        "opacity": {
+          "condition": {
+            "test": "datum.country == 'Indonesia' || region == 'All regions' || region != 'All regions' && datum.region == region",
+            "value": 1
+          },
+          "value": 0.18
         },
         "strokeWidth": {
           "condition": {
             "test": "datum.country == 'Indonesia'",
             "value": 3
           },
-          "value": 1.8
+          "value": 1.3
         }
       }
     },
     {
       "mark": {
         "type": "circle",
-        "opacity": 1,
         "fill": "#fdfaf4",
-        "strokeWidth": 1.6
+        "strokeWidth": 1.2
       },
       "encoding": {
         "x": {
@@ -190,17 +216,24 @@
             },
             {
               "test": "datum.y2025 >= datum.y2015",
-              "value": "#7f9cb3"
+              "value": "#a9c3d8"
             }
           ],
-          "value": "#d39a85"
+          "value": "#ebbcab"
+        },
+        "opacity": {
+          "condition": {
+            "test": "datum.country == 'Indonesia' || region == 'All regions' || region != 'All regions' && datum.region == region",
+            "value": 1
+          },
+          "value": 0.18
         },
         "size": {
           "condition": {
             "test": "datum.country == 'Indonesia'",
             "value": 75
           },
-          "value": 32
+          "value": 24
         }
       }
     },
@@ -219,8 +252,7 @@
         }
       ],
       "mark": {
-        "type": "circle",
-        "opacity": 1
+        "type": "circle"
       },
       "encoding": {
         "x": {
@@ -235,10 +267,17 @@
             },
             {
               "test": "datum.y2025 >= datum.y2015",
-              "value": "#7f9cb3"
+              "value": "#a9c3d8"
             }
           ],
-          "value": "#d39a85"
+          "value": "#ebbcab"
+        },
+        "opacity": {
+          "condition": {
+            "test": "datum.country == 'Indonesia' || region == 'All regions' || region != 'All regions' && datum.region == region",
+            "value": 1
+          },
+          "value": 0.18
         },
         "size": {
           "condition": [
@@ -248,11 +287,11 @@
             },
             {
               "param": "hover5",
-              "value": 95,
+              "value": 80,
               "empty": false
             }
           ],
-          "value": 36
+          "value": 26
         },
         "tooltip": [
           {
@@ -343,8 +382,44 @@
         "type": "text",
         "align": "right",
         "baseline": "middle",
+        "fontSize": 10.5
+      },
+      "encoding": {
+        "x": {
+          "value": -8
+        },
+        "text": {
+          "field": "country"
+        },
+        "color": {
+          "condition": {
+            "test": "region == 'All regions'",
+            "value": "#6f6c5c"
+          },
+          "value": "#cdc8b5"
+        },
+        "opacity": {
+          "condition": {
+            "test": "region != 'All regions' && datum.region == region",
+            "value": 0
+          },
+          "value": 1
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country != 'Indonesia' && region != 'All regions' && datum.region == region"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "middle",
         "fontSize": 10.5,
-        "color": "#6f6c5c"
+        "fontWeight": "bold",
+        "color": "#2e2f24"
       },
       "encoding": {
         "x": {
@@ -458,9 +533,9 @@
             "color": {
               "condition": {
                 "test": "datum.k == 'Share rose'",
-                "value": "#7f9cb3"
+                "value": "#a9c3d8"
               },
-              "value": "#d39a85"
+              "value": "#ebbcab"
             }
           }
         },

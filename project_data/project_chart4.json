@@ -41,7 +41,7 @@
     "x": {
       "field": "year",
       "type": "quantitative",
-      "title": "Year",
+      "title": null,
       "scale": {
         "domain": [
           2015,

@@ -77,7 +77,7 @@
         "x": {
           "field": "Date",
           "type": "temporal",
-          "title": "Year",
+          "title": null,
           "scale": {
             "domain": [
               {
