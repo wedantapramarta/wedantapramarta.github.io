@@ -4,7 +4,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Project | Agung Made Wedanta Pramarta</title>
+    <title>Who lends to Indonesia’s government? | Agung Made Wedanta Pramarta</title>
+    <meta name="description" content="Covid pushed foreign investors out of Indonesia’s government bonds. The central bank filled the gap, and it still holds a quarter of them.">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:wght@600&display=swap">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
@@ -23,17 +24,72 @@
         </nav>
     </header>
 
-    <main>
-        <div class="intro">
-            <h1>Project</h1>
-            <p>In progress.</p>
-        </div>
+    <main class="story">
+
+        <!-- ============ OPENING ============ -->
+        <header class="opening">
+            <h1>When foreign investors pull back, who lends to Indonesia’s government?</h1>
+            <p class="standfirst">Covid pushed foreign investors out of Indonesia’s government bonds. The central bank filled the gap, and six years later it still holds a quarter of them.</p>
+            <p class="byline">Agung Made Wedanta Pramarta, January 2027</p>
+        </header>
+
+        <p>In March 2020, as Covid-19 spread, investors around the world sold anything that looked risky. Indonesia was hit hard. By 19 March, foreign investors had sold Rp 92.8 trillion of its government bonds that year, and the central bank had bought about Rp 163 trillion to steady the market (<a href="https://www.thejakartapost.com/news/2020/03/20/bi-injects-10-1b-to-stabilize-bond-markets-as-investors-dump-indonesian-assets.html">Jakarta Post</a>). The rupiah fell to its weakest level since the 1998 crisis (<a href="https://www.thejakartapost.com/news/2020/03/21/rupiah-at-1998-crisis-level-pressures-reserves-foreign-denominated-debt">Jakarta Post</a>).</p>
+
+        <p>Foreign selling makes the news, but what replaces it matters just as much. When the central bank buys government bonds, it creates new money to fund the government. That helps in an emergency. If it lasts, it could raise inflation and leave less room to act in the next crisis.</p>
+
+        <p>This page asks who lends to Indonesia’s government now, whether that is unusual in Asia, and what would make Indonesia safer next time.</p>
+
+
+        <!-- ============ CHART 1: foreign investors and Bank Indonesia ============ -->
+        <section id="swap">
+            <h2>Foreign investors left, and the central bank took their place</h2>
+
+            <figure>
+                <div id="chart1" class="chart"></div>
+                <figcaption>Hover over the chart to see each month.</figcaption>
+            </figure>
+
+            <p>At the end of 2019, foreign investors held 39% of Indonesia’s rupiah government bonds and Bank Indonesia 10%. In March 2020 alone, foreigners sold Rp 121 trillion while the central bank bought Rp 76 trillion. By March 2021, the central bank held more than all foreign investors combined.</p>
+
+            <p>Six years on, neither line has gone back. Shares tell only part of the story, though, because the debt itself more than doubled; a later chart shows the amounts in rupiah.</p>
+
+            <details class="notes">
+                <summary>Notes for replication</summary>
+                <ul>
+                    <li>Data: ownership of tradable rupiah government bonds (SBN), published by DJPPR, Ministry of Finance. Daily since 2014. I used the last published day of each month, from December 2015 to 22 December 2026.</li>
+                    <li>Share = each owner’s holdings divided by all tradable bonds.</li>
+                    <li>Bank Indonesia: gross holdings, meaning every bond it bought. These are published only from December 2015, so the chart starts there. Net holdings subtract bonds lent to banks day to day and can move by Rp 100 trillion overnight.</li>
+                    <li>March 2020 changes: end of February to end of March 2020.</li>
+                    <li>Code: <a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/make_chart1_data.py">make_chart1_data.py</a>.</li>
+                </ul>
+            </details>
+        </section>
+
+
+        <!-- ============ PLANNED SECTIONS (fill in one at a time) ============
+        2. Is this normal in Asia?
+           Foreign and central bank shares, Indonesia vs ADB economies, end 2019 vs latest.
+        3. The full picture in rupiah
+           Every owner in trillion rupiah: Bank Indonesia +1,526 trillion since 2019, foreigners -117.
+        4. Indonesia's central bank lending stands out
+           Central bank lending to government, % of GDP, change since 2015, Asian economies.
+        5. Pension funds and insurers are still small
+           Insurers and pension funds' share: Indonesia 20%, Malaysia 38%, Thailand 41%.
+        6. Low debt, but low tax too
+           Debt and tax as % of GDP across Asia.
+        Conclusion: three recommendations, then "this is hard" as the last line.
+        About the data: sources, tools, limitations.
+        ===================================================================== -->
+
     </main>
 
     <footer>
         <a href="portfolio.html">Back to the portfolio</a>
     </footer>
 
+    <script>
+        draw("#chart1", "project_chart1.json");
+    </script>
 
 </body>
 

@@ -101,3 +101,29 @@ figcaption, .source { font-size: 0.9rem; margin-top: 8px; }
     .contents a { padding: 6px 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Project page (added for the final project) ---------- */
+/* One reading column: text up to 64 characters wide, charts a little wider */
+.story { max-width: 780px; }
+.opening { padding: 44px 0 12px; }
+.standfirst { font-size: 1.25rem; line-height: 1.45; color: var(--ink); margin: 0 0 14px; }
+.byline { font-size: 0.95rem; margin: 0 0 28px; }
+.story section { padding: 40px 0 32px; border-top: 1px solid var(--line); }
+.story section h2 { margin-bottom: 16px; }
+.story figure { margin: 8px 0 20px; }
+.chart { min-height: 440px; }   /* keeps the page from jumping while a chart loads */
+.story figcaption { color: var(--text); }
+
+/* Notes for replication: closed by default, opened by the reader */
+.notes { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.95rem; }
+.notes summary { cursor: pointer; font-weight: 700; color: var(--olive); }
+.notes summary:hover { color: var(--clay); }
+.notes summary:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+.notes[open] summary { margin-bottom: 8px; }
+.notes p, .notes li { max-width: 64ch; }
+.notes ul { padding-left: 20px; margin: 0; }
+
+@media (max-width: 600px) {
+    .standfirst { font-size: 1.1rem; }
+    .chart { min-height: 380px; }
+}
