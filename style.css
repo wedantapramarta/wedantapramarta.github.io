@@ -127,3 +127,20 @@ figcaption, .source { font-size: 0.9rem; margin-top: 8px; }
     .standfirst { font-size: 1.1rem; }
     .chart { min-height: 380px; }
 }
+
+/* Comparison table beside a chart: the reader's row is shaded */
+.table-wrap { overflow-x: auto; margin: 4px 0 14px; }
+.compare { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.4; }
+.compare caption { text-align: left; font-weight: 700; color: var(--ink); padding-bottom: 8px; }
+.compare th, .compare td { padding: 10px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.compare thead th { font-size: 0.85rem; border-top: 0; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+.compare tbody th { color: var(--ink); white-space: nowrap; }
+.compare .num { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
+.compare .down { color: var(--clay); }
+.compare .up { color: var(--olive); }
+.compare td strong { color: var(--ink); }
+.compare .highlight { background: var(--shade); }
+.compare .highlight th { color: var(--olive); }
+.compare .highlight td, .compare .highlight th { border-top: 2px solid var(--olive); }
+.takeaway { font-weight: 700; color: var(--ink); }
+@media (max-width: 600px) { .compare { font-size: 0.9rem; } .compare th, .compare td { padding: 8px; } }

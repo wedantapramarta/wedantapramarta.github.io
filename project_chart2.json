@@ -1,0 +1,534 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Scatter of 61 emerging markets. Four countries stand apart, far inside the shaded corner: Bolivia, Iraq, Tunisia and Indonesia., 2019 to 2025. Horizontal: change in the share of government debt held by foreign investors. Vertical: change in the share held by the central bank. Circle size shows the size of each government's debt in US dollars. The top-left area is shaded: foreign investors' share fell and the central bank's share rose. Thirteen countries are in it. Indonesia is far inside, with foreign share down 20.8 points and central bank share up 9.2 points. Only Bolivia, Iraq and Tunisia, three economies that turned to their central banks in crisis, are further in.",
+  "title": {
+    "text": "Four of 61 emerging markets swapped foreign lenders for their central bank far more than the rest",
+    "subtitle": [
+      "Change in share of government debt held, percentage points, 2019 to 2025. 61 emerging markets; circle size shows government debt in US$",
+      "Shaded: foreign investors’ share fell and the central bank’s share rose",
+      "Source: IMF, Sovereign Debt Investor Base for Emerging Markets (Arslanalp and Tsuda), December 2026"
+    ],
+    "anchor": "start",
+    "fontSize": 17,
+    "offset": 14,
+    "color": "#2e2f24",
+    "subtitleColor": "#666",
+    "subtitleFontSize": 13
+  },
+  "width": "container",
+  "height": 440,
+  "data": {
+    "url": "project_chart2.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "foreign_2019": "number",
+        "foreign_2025": "number",
+        "cb_2019": "number",
+        "cb_2025": "number",
+        "debt_usd_bn_2025": "number",
+        "foreign_change": "number",
+        "cb_change": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "x": -38,
+            "x2": 0,
+            "y": 0,
+            "y2": 34
+          }
+        ]
+      },
+      "mark": {
+        "type": "rect",
+        "color": "#f4e2da"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "x2"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "y2": {
+          "field": "y2"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "v": 0
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#999"
+      },
+      "encoding": {
+        "y": {
+          "field": "v",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "v": 0
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#999"
+      },
+      "encoding": {
+        "x": {
+          "field": "v",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": -37.4,
+            "y": 33.6,
+            "t": "Foreigners left, and the central bank filled the gap"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "dy": 2,
+        "color": "#96402b",
+        "fontWeight": "bold",
+        "fontSize": 12.5
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "params": [
+        {
+          "name": "hover",
+          "select": {
+            "type": "point",
+            "fields": [
+              "country"
+            ],
+            "on": "pointerover",
+            "clear": "pointerout",
+            "nearest": true
+          }
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "stroke": "#fdfaf4",
+        "strokeWidth": 0.8
+      },
+      "encoding": {
+        "x": {
+          "field": "foreign_change",
+          "type": "quantitative",
+          "title": "Change in foreign investors’ share (points)",
+          "scale": {
+            "domain": [
+              -38,
+              60
+            ],
+            "nice": false
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value",
+            "values": [
+              -30,
+              -20,
+              -10,
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60
+            ]
+          }
+        },
+        "y": {
+          "field": "cb_change",
+          "type": "quantitative",
+          "title": "Change in central bank’s share (points)",
+          "scale": {
+            "domain": [
+              -27,
+              34
+            ],
+            "nice": false
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value",
+            "values": [
+              -20,
+              -10,
+              0,
+              10,
+              20,
+              30
+            ]
+          }
+        },
+        "size": {
+          "field": "debt_usd_bn_2025",
+          "type": "quantitative",
+          "title": "Debt, US$ bn",
+          "scale": {
+            "type": "sqrt",
+            "domain": [
+              0,
+              2000
+            ],
+            "range": [
+              12,
+              900
+            ],
+            "clamp": true
+          },
+          "legend": {
+            "orient": "bottom-right",
+            "values": [
+              10,
+              100,
+              500,
+              2000
+            ],
+            "labelExpr": "datum.value == 2000 ? '2,000+' : format(datum.value, ',')",
+            "symbolFillColor": "#bdb9a5",
+            "symbolStrokeColor": "#bdb9a5",
+            "titleFontWeight": "normal",
+            "titleFontSize": 11.5,
+            "labelFontSize": 11,
+            "fillColor": "#fdfaf4",
+            "padding": 6
+          }
+        },
+        "color": {
+          "condition": [
+            {
+              "test": "datum.country == 'Indonesia'",
+              "value": "#56622f"
+            },
+            {
+              "test": "datum.country == 'Bolivia' || datum.country == 'Iraq' || datum.country == 'Tunisia'",
+              "value": "#6f6c5c"
+            }
+          ],
+          "value": "#c9c5b2"
+        },
+        "opacity": {
+          "condition": [
+            {
+              "test": "datum.country == 'Indonesia'",
+              "value": 1
+            },
+            {
+              "param": "hover",
+              "value": 1,
+              "empty": false
+            }
+          ],
+          "value": 0.75
+        },
+        "order": {
+          "condition": {
+            "test": "datum.country == 'Indonesia'",
+            "value": 1
+          },
+          "value": 0
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Country"
+          },
+          {
+            "field": "group",
+            "title": "Group"
+          },
+          {
+            "field": "foreign_2019",
+            "title": "Foreign share, 2019 (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "foreign_2025",
+            "title": "Foreign share, 2025 (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "cb_2019",
+            "title": "Central bank share, 2019 (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "cb_2025",
+            "title": "Central bank share, 2025 (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "debt_usd_bn_2025",
+            "title": "Government debt, 2025 (US$ bn)",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Fiji' || datum.country == 'Brazil' || datum.country == 'Mexico' || datum.country == 'Egypt'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 11.5,
+        "color": "#6f6c5c"
+      },
+      "encoding": {
+        "x": {
+          "field": "foreign_change",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cb_change",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Türkiye'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -8,
+        "fontSize": 11.5,
+        "color": "#6f6c5c"
+      },
+      "encoding": {
+        "x": {
+          "field": "foreign_change",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cb_change",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Poland' || datum.country == 'China' || datum.country == 'India'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dy": 16,
+        "fontSize": 11.5,
+        "color": "#6f6c5c"
+      },
+      "encoding": {
+        "x": {
+          "field": "foreign_change",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cb_change",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Bolivia' || datum.country == 'Iraq'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10,
+        "fontSize": 12.5,
+        "fontWeight": "bold",
+        "color": "#4b4b3c"
+      },
+      "encoding": {
+        "x": {
+          "field": "foreign_change",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cb_change",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Tunisia'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dy": 17,
+        "fontSize": 12.5,
+        "fontWeight": "bold",
+        "color": "#4b4b3c"
+      },
+      "encoding": {
+        "x": {
+          "field": "foreign_change",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cb_change",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 16,
+        "dy": -2,
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "color": "#56622f"
+      },
+      "encoding": {
+        "x": {
+          "field": "foreign_change",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cb_change",
+          "type": "quantitative"
+        },
+        "text": {
+          "value": "Indonesia"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "!(datum.country == 'Fiji' || datum.country == 'Brazil' || datum.country == 'Mexico' || datum.country == 'Egypt' || datum.country == 'Türkiye' || datum.country == 'Poland' || datum.country == 'China' || datum.country == 'India' || datum.country == 'Indonesia' || datum.country == 'Bolivia' || datum.country == 'Iraq' || datum.country == 'Tunisia')"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dy": -12,
+        "fontSize": 11.5,
+        "color": "#2e2f24"
+      },
+      "encoding": {
+        "x": {
+          "field": "foreign_change",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cb_change",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "country"
+        },
+        "opacity": {
+          "condition": {
+            "param": "hover",
+            "value": 1,
+            "empty": false
+          },
+          "value": 0
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "'Source Sans 3', 'Segoe UI', Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#4b4b3c",
+      "labelFontSize": 12,
+      "domainColor": "#c9c4ad",
+      "tickColor": "#c9c4ad",
+      "titleColor": "#4b4b3c",
+      "titleFontWeight": "normal",
+      "titleFontSize": 12.5
+    }
+  }
+}
