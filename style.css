@@ -104,7 +104,7 @@ figcaption, .source { font-size: 0.9rem; margin-top: 8px; }
 
 /* ---------- Project page (added for the final project) ---------- */
 /* One reading column: text up to 64 characters wide, charts a little wider */
-.story { max-width: 780px; }
+.story { max-width: 780px; margin: 0 auto; }
 .opening { padding: 44px 0 12px; }
 .standfirst { font-size: 1.25rem; line-height: 1.45; color: var(--ink); margin: 0 0 14px; }
 .byline { font-size: 0.95rem; margin: 0 0 28px; }
@@ -152,3 +152,6 @@ figcaption, .source { font-size: 0.9rem; margin-top: 8px; }
 .chart .vega-bind select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line);
                            border-radius: 4px; padding: 4px 8px; cursor: pointer; }
 .chart .vega-bind select:focus { outline: 2px solid var(--olive); outline-offset: 1px; }
+
+/* Project page: centred column and a slightly smaller headline */
+.story .opening h1 { font-size: clamp(1.8rem, 3.2vw, 2.45rem); line-height: 1.2; }

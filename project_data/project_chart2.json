@@ -1,11 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Interactive scatter of 61 emerging markets, 2019 to 2025: change in foreign investors' share of government debt (across) against change in the central bank's share (up), sized by government debt. The top-left area is shaded: foreigners left and the central bank filled the gap. Four countries are far inside it: Bolivia, Iraq, Tunisia and Indonesia. A menu highlights one region at a time.",
+  "description": "Interactive scatter of 61 emerging markets, 2019 to 2025: change in foreign investors' share of government debt (across) against change in the central bank's share (up), with circle size showing government debt in three bands. The top-left area is shaded: foreigners left and the central bank filled the gap. Four countries are far inside it: Bolivia, Iraq, Tunisia and Indonesia. Clicking a circle shows its details; a menu highlights one region.",
   "title": {
     "text": "Four of 61 emerging markets swapped foreign lenders for their central bank far more than the rest",
     "subtitle": [
-      "Change in share of government debt held, percentage points, 2019 to 2025. Circle size shows government debt in US$",
-      "Shaded: foreign investors’ share fell and the central bank’s share rose. Use the menu below to highlight a region",
+      "Change in share of government debt held, percentage points, 2019 to 2025. Shaded: foreign share fell and central bank share rose",
+      "Click a circle for details, or use the menu below to highlight a region",
       "Source: IMF, Sovereign Debt Investor Base for Emerging Markets (Arslanalp and Tsuda), December 2026"
     ],
     "anchor": "start",
@@ -17,6 +17,12 @@
   },
   "width": "container",
   "height": 440,
+  "padding": {
+    "left": 0,
+    "top": 30,
+    "right": 5,
+    "bottom": 5
+  },
   "params": [
     {
       "name": "region",
@@ -25,10 +31,11 @@
         "input": "select",
         "options": [
           "All regions",
-          "ASEAN",
-          "Rest of Asia-Pacific",
+          "Southeast Asia",
+          "Rest of Asia",
+          "Pacific",
+          "Europe",
           "Latin America and Caribbean",
-          "Europe and Central Asia",
           "Middle East and North Africa",
           "Sub-Saharan Africa"
         ],
@@ -51,6 +58,12 @@
       }
     }
   },
+  "transform": [
+    {
+      "calculate": "datum.debt_usd_bn_2025 < 100 ? 'Under US$100bn' : datum.debt_usd_bn_2025 < 500 ? 'US$100–500bn' : 'Over US$500bn'",
+      "as": "debt_size"
+    }
+  ],
   "layer": [
     {
       "data": {
@@ -63,6 +76,7 @@
           }
         ]
       },
+      "transform": [],
       "mark": {
         "type": "rect",
         "color": "#f4e2da"
@@ -92,6 +106,7 @@
           }
         ]
       },
+      "transform": [],
       "mark": {
         "type": "rule",
         "color": "#999"
@@ -111,6 +126,7 @@
           }
         ]
       },
+      "transform": [],
       "mark": {
         "type": "rule",
         "color": "#999"
@@ -132,6 +148,7 @@
           }
         ]
       },
+      "transform": [],
       "mark": {
         "type": "text",
         "align": "left",
@@ -156,24 +173,17 @@
       }
     },
     {
-      "params": [
+      "transform": [
         {
-          "name": "hover",
-          "select": {
-            "type": "point",
-            "fields": [
-              "country"
-            ],
-            "on": "pointerover",
-            "clear": "pointerout",
-            "nearest": true
-          }
+          "filter": "!(region == 'All regions' || datum.region == region || datum.country == 'Indonesia')"
         }
       ],
       "mark": {
         "type": "circle",
+        "color": "#cfcab8",
+        "opacity": 0.3,
         "stroke": "#fdfaf4",
-        "strokeWidth": 0.8
+        "strokeWidth": 0.6
       },
       "encoding": {
         "x": {
@@ -229,30 +239,146 @@
           }
         },
         "size": {
-          "field": "debt_usd_bn_2025",
-          "type": "quantitative",
-          "title": "Debt, US$ bn",
+          "field": "debt_size",
+          "type": "ordinal",
+          "title": "Government debt, 2025",
           "scale": {
-            "type": "sqrt",
             "domain": [
-              0,
-              2000
+              "Under US$100bn",
+              "US$100–500bn",
+              "Over US$500bn"
             ],
             "range": [
-              12,
+              40,
+              260,
               900
-            ],
-            "clamp": true
+            ]
           },
           "legend": {
             "orient": "bottom-right",
-            "values": [
-              10,
-              100,
-              500,
-              2000
+            "symbolFillColor": "#bdb9a5",
+            "symbolStrokeColor": "#bdb9a5",
+            "titleFontWeight": "normal",
+            "titleFontSize": 11.5,
+            "labelFontSize": 11,
+            "fillColor": "#fdfaf4",
+            "padding": 6
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "region == 'All regions' || datum.region == region || datum.country == 'Indonesia'"
+        }
+      ],
+      "params": [
+        {
+          "name": "hover",
+          "select": {
+            "type": "point",
+            "fields": [
+              "country"
             ],
-            "labelExpr": "datum.value == 2000 ? '2,000+' : format(datum.value, ',')",
+            "on": "pointerover",
+            "clear": "pointerout",
+            "nearest": true
+          }
+        },
+        {
+          "name": "picked",
+          "select": {
+            "type": "point",
+            "fields": [
+              "country"
+            ],
+            "on": "click",
+            "clear": "dblclick"
+          },
+          "value": [
+            {
+              "country": "Indonesia"
+            }
+          ]
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "opacity": 0.92,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x": {
+          "field": "foreign_change",
+          "type": "quantitative",
+          "title": "Change in foreign investors’ share (points)",
+          "scale": {
+            "domain": [
+              -38,
+              60
+            ],
+            "nice": false
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value",
+            "values": [
+              -30,
+              -20,
+              -10,
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60
+            ]
+          }
+        },
+        "y": {
+          "field": "cb_change",
+          "type": "quantitative",
+          "title": "Change in central bank’s share (points)",
+          "scale": {
+            "domain": [
+              -27,
+              34
+            ],
+            "nice": false
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value",
+            "values": [
+              -20,
+              -10,
+              0,
+              10,
+              20,
+              30
+            ]
+          }
+        },
+        "size": {
+          "field": "debt_size",
+          "type": "ordinal",
+          "title": "Government debt, 2025",
+          "scale": {
+            "domain": [
+              "Under US$100bn",
+              "US$100–500bn",
+              "Over US$500bn"
+            ],
+            "range": [
+              40,
+              260,
+              900
+            ]
+          },
+          "legend": {
+            "orient": "bottom-right",
             "symbolFillColor": "#bdb9a5",
             "symbolStrokeColor": "#bdb9a5",
             "titleFontWeight": "normal",
@@ -279,14 +405,21 @@
           ],
           "value": "#c9c5b2"
         },
-        "opacity": {
-          "condition": [
-            {
-              "test": "datum.country == 'Indonesia' || region == 'All regions' || region != 'All regions' && datum.region == region",
-              "value": 0.9
-            }
-          ],
-          "value": 0.25
+        "stroke": {
+          "condition": {
+            "param": "picked",
+            "value": "#96402b",
+            "empty": false
+          },
+          "value": "#fdfaf4"
+        },
+        "strokeWidth": {
+          "condition": {
+            "param": "picked",
+            "value": 2.5,
+            "empty": false
+          },
+          "value": 0.8
         },
         "order": {
           "condition": [
@@ -424,42 +557,13 @@
     {
       "transform": [
         {
-          "filter": "region != 'All regions' && datum.region == region && datum.country != 'Indonesia'"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "dx": 8,
-        "dy": -6,
-        "fontSize": 11.5,
-        "fontWeight": "bold",
-        "color": "#3f6a8a"
-      },
-      "encoding": {
-        "x": {
-          "field": "foreign_change",
-          "type": "quantitative"
-        },
-        "y": {
-          "field": "cb_change",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "country"
-        }
-      }
-    },
-    {
-      "transform": [
-        {
           "filter": "datum.country == 'Indonesia'"
         }
       ],
       "mark": {
         "type": "text",
         "align": "left",
-        "dx": 16,
+        "dx": 18,
         "dy": -2,
         "fontSize": 14,
         "fontWeight": "bold",
@@ -488,14 +592,15 @@
           }
         },
         {
-          "filter": "datum.country != 'Indonesia' && !(region != 'All regions' && datum.region == region)"
+          "filter": "datum.country != 'Indonesia'"
         }
       ],
       "mark": {
         "type": "text",
         "align": "center",
-        "dy": -13,
+        "dy": -14,
         "fontSize": 11.5,
+        "fontWeight": "bold",
         "color": "#2e2f24"
       },
       "encoding": {
@@ -509,6 +614,39 @@
         },
         "text": {
           "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "picked",
+            "empty": false
+          }
+        },
+        {
+          "calculate": "datum.country + ': foreign share ' + format(datum.foreign_2019, '.0f') + '% → ' + format(datum.foreign_2025, '.0f') + '%, central bank ' + format(datum.cb_2019, '.0f') + '% → ' + format(datum.cb_2025, '.0f') + '% (2019 → 2025); debt US$' + format(datum.debt_usd_bn_2025, ',.0f') + 'bn'",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "fontSize": 13.5,
+        "fontWeight": "bold",
+        "color": "#96402b"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "value": -8
+        },
+        "text": {
+          "field": "t"
         }
       }
     }

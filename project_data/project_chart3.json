@@ -77,7 +77,7 @@
         "x": {
           "field": "Date",
           "type": "temporal",
-          "title": null,
+          "title": "Year",
           "scale": {
             "domain": [
               {
@@ -180,7 +180,7 @@
           },
           "field": "share",
           "stack": "normalize",
-          "title": null,
+          "title": "Share of bonds held (%)",
           "type": "quantitative"
         }
       }
@@ -211,9 +211,9 @@
       },
       "mark": {
         "type": "text",
-        "color": "#2e2f24",
-        "fontSize": 13,
-        "fontWeight": "bold",
+        "color": "#8d8a75",
+        "fontSize": 12.5,
+        "fontWeight": "normal",
         "lineBreak": "\n"
       },
       "encoding": {

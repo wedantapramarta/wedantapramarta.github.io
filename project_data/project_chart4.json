@@ -41,7 +41,7 @@
     "x": {
       "field": "year",
       "type": "quantitative",
-      "title": null,
+      "title": "Year",
       "scale": {
         "domain": [
           2015,
@@ -65,13 +65,15 @@
           2025
         ],
         "format": "d",
-        "grid": false
+        "grid": false,
+        "domain": true,
+        "ticks": true
       }
     },
     "y": {
       "field": "cb_share",
       "type": "quantitative",
-      "title": null,
+      "title": "Central bank’s share of government debt (%)",
       "scale": {
         "domain": [
           0,
@@ -89,8 +91,8 @@
         ],
         "labelExpr": "datum.value + '%'",
         "gridColor": "#ece5d6",
-        "domain": false,
-        "ticks": false
+        "domain": true,
+        "ticks": true
       }
     },
     "detail": {

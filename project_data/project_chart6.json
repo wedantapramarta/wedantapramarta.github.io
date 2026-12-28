@@ -30,10 +30,11 @@
         "input": "select",
         "options": [
           "All regions",
-          "ASEAN",
-          "Rest of Asia-Pacific",
+          "Southeast Asia",
+          "Rest of Asia",
+          "Pacific",
+          "Europe",
           "Latin America and Caribbean",
-          "Europe and Central Asia",
           "Middle East and North Africa",
           "Sub-Saharan Africa",
           "North America"
@@ -296,7 +297,7 @@
     {
       "transform": [
         {
-          "filter": "datum.country == 'United States' || datum.country == 'United Kingdom' || datum.country == 'Saudi Arabia' || datum.country == 'Brazil'"
+          "filter": "datum.country == 'United States' || datum.country == 'United Kingdom' || datum.country == 'Saudi Arabia' || datum.country == 'Brazil' || datum.country == 'China' || datum.country == 'India'"
         },
         {
           "filter": "region == 'All regions'"
@@ -395,7 +396,9 @@
       ],
       "mark": {
         "type": "text",
-        "dy": -13,
+        "align": "right",
+        "dx": -10,
+        "dy": -18,
         "fontSize": 13.5,
         "fontWeight": "bold",
         "color": "#2e2f24"

@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Line chart, 2003 to 2026, of the share of Indonesia's rupiah government bonds held by foreign investors and by Bank Indonesia. Foreign investors' share rose from about 3% in 2003 to over 40% in 2018, was 38.6% at the end of 2019 and fell to 13.2% by December 2026. Bank Indonesia's share, published from 2016, was 9.9% at the end of 2019 and 25.1% in December 2026. A dashed line marks March 2020, when Covid-19 was declared a pandemic.",
+  "description": "Line chart, December 2002 to December 2026, of the share of Indonesia's rupiah government bonds held by foreign investors and by Bank Indonesia. Foreign investors' share rose from under 3% in 2003 to over 40% in 2018, was 38.6% at the end of 2019 and fell to 13.2% by December 2026. Bank Indonesia's share was 9.5% at the end of 2019 and 25.8% in December 2026; it passed the foreign share in April 2022. A dashed line marks March 2020, when Covid-19 was declared a pandemic.",
   "title": {
     "text": "Foreign investors and Bank Indonesia have almost swapped places",
     "subtitle": [
@@ -36,7 +36,7 @@
     "x": {
       "field": "date",
       "type": "temporal",
-      "title": null,
+      "title": "Year",
       "scale": {
         "domain": [
           {
@@ -177,14 +177,14 @@
     {
       "mark": {
         "type": "line",
-        "strokeWidth": 2.5,
-        "interpolate": "monotone"
+        "strokeWidth": 2.2,
+        "interpolate": "linear"
       },
       "encoding": {
         "y": {
           "field": "share",
           "type": "quantitative",
-          "title": null,
+          "title": "Share of bonds held (%)",
           "scale": {
             "domain": [
               0,
@@ -219,28 +219,6 @@
               "#56622f"
             ]
           }
-        }
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "datum.owner == 'Bank Indonesia' && year(datum.date) == 2015"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "right",
-        "dx": -6,
-        "fontSize": 11.5,
-        "fontStyle": "italic",
-        "color": "#8d8a75",
-        "text": "Published from 2016"
-      },
-      "encoding": {
-        "y": {
-          "field": "share",
-          "type": "quantitative"
         }
       }
     },
@@ -311,8 +289,35 @@
           "mark": {
             "type": "text",
             "align": "right",
-            "dx": -4,
-            "dy": 16,
+            "dx": -8,
+            "dy": 24,
+            "fontSize": 13,
+            "fontWeight": "bold",
+            "stroke": "#fdfaf4",
+            "strokeWidth": 5,
+            "strokeJoin": "round"
+          },
+          "encoding": {
+            "y": {
+              "field": "share",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "lab"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.owner == 'Bank Indonesia'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -8,
+            "dy": 24,
             "fontSize": 13,
             "fontWeight": "bold"
           },
