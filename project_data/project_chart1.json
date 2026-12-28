@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Line chart, December 2002 to December 2026, of the share of Indonesia's rupiah government bonds held by foreign investors and by Bank Indonesia. Foreign investors' share rose from under 3% in 2003 to over 40% in 2018, was 38.6% at the end of 2019 and fell to 13.2% by December 2026. Bank Indonesia's share was 9.5% at the end of 2019 and 25.8% in December 2026; it passed the foreign share in April 2022. A dashed line marks March 2020, when Covid-19 was declared a pandemic.",
+  "description": "Line chart, December 2002 to December 2026, of the share of Indonesia's rupiah government bonds held by foreign investors and by Bank Indonesia. Foreign investors' share rose from under 3% in 2003 to over 40% in 2018, was 38.6% at the end of 2019 and fell to 13.2% by December 2026. Bank Indonesia's gross share, published from December 2015, was 9.9% at the end of 2019 and 25.1% in December 2026; it passed the foreign share in March 2021. Before 2016 a dotted line shows DJPPR's earlier measure, below 10%. A dashed line marks March 2020, when Covid-19 was declared a pandemic.",
   "title": {
     "text": "Foreign investors and Bank Indonesia have almost swapped places",
     "subtitle": [
@@ -177,8 +177,8 @@
     {
       "mark": {
         "type": "line",
-        "strokeWidth": 2.2,
-        "interpolate": "linear"
+        "strokeWidth": 2.4,
+        "interpolate": "monotone"
       },
       "encoding": {
         "y": {
@@ -212,13 +212,68 @@
           "scale": {
             "domain": [
               "Foreign investors",
-              "Bank Indonesia"
+              "Bank Indonesia",
+              "Bank Indonesia, before 2016"
             ],
             "range": [
               "#96402b",
-              "#56622f"
+              "#56622f",
+              "#8a9455"
             ]
           }
+        },
+        "strokeDash": {
+          "field": "owner",
+          "type": "nominal",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Foreign investors",
+              "Bank Indonesia",
+              "Bank Indonesia, before 2016"
+            ],
+            "range": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          }
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.owner == 'Bank Indonesia, before 2016'",
+            "value": 1.6
+          },
+          "value": 2.4
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.owner == 'Bank Indonesia, before 2016' && year(datum.date) == 2005 && month(datum.date) == 6"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "fontSize": 11.5,
+        "fontStyle": "italic",
+        "color": "#7a8448",
+        "text": "Before 2016: DJPPR’s earlier measure"
+      },
+      "encoding": {
+        "y": {
+          "datum": 8
         }
       }
     },
@@ -341,6 +396,9 @@
     {
       "transform": [
         {
+          "filter": "datum.owner != 'Bank Indonesia, before 2016'"
+        },
+        {
           "joinaggregate": [
             {
               "op": "max",
@@ -433,7 +491,13 @@
           {
             "field": "Bank Indonesia",
             "type": "quantitative",
-            "title": "Bank Indonesia (%)",
+            "title": "Bank Indonesia, gross (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "Bank Indonesia, before 2016",
+            "type": "quantitative",
+            "title": "Bank Indonesia, earlier measure (%)",
             "format": ".1f"
           }
         ]

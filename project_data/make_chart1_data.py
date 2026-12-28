@@ -1,33 +1,45 @@
 """
 Chart 1 data: share of rupiah government bonds held by foreign investors and by Bank Indonesia,
-at the end of each month, December 2002 to December 2026: the same source, series and span as chart 3.
+December 2002 to December 2026 (the same source and span as chart 3).
 
 Input:  sbn_ownership_2002_2026.xlsx (DJPPR, Ministry of Finance), sheet "By date", compiled from DJPPR's
-        published ownership files (2003-2006, 2007-2015 and the daily files from 2016).
+        published ownership files (2003-2006, 2007-2015 and the daily files from 2014 onwards).
 Output: project_chart1.csv in long (tidy) form: date, owner, share
 
-Bank Indonesia: the single figure DJPPR published until 2015 ("Bank Indonesia (as published before 2016)",
-which from February 2008 includes government bonds held under repo), then the net figure from 2016
-("Bank Indonesia (net)", excluding bonds used in monetary operations with banks). Chart 3 uses the same series.
-DJPPR also publishes a gross figure from 2016; it is noted in the page notes but not drawn.
+Foreign investors: last published day of each month.
+Bank Indonesia from 2016: the GROSS figure (every bond it holds), last published day of each month.
+  It is steady because it is not moved by day-to-day monetary operations with banks.
+Bank Indonesia before 2016: DJPPR's earlier single figure, which (like today's net figure) swings with those
+  operations. Where daily figures exist (2014-2015) the monthly average is used to calm the swings;
+  before 2014 only month-end figures exist. Drawn as a separate, dotted line.
+Chart 3 uses the NET figure from 2016 because its owners must add up to 100%; gross would count bonds lent
+  to banks twice.
 """
 import pandas as pd
 
 df = pd.read_excel("sbn_ownership_2002_2026.xlsx", sheet_name="By date")
 df["Date"] = pd.to_datetime(df["Date"])
 df["month"] = df["Date"].dt.to_period("M")
-monthly = df.sort_values("Date").groupby("month").tail(1).dropna(subset=["Foreign", "TOTAL"])   # last published day
+month_end = df.sort_values("Date").groupby("month").tail(1).dropna(subset=["TOTAL"]).set_index("month")
 
-bank = monthly["Bank Indonesia (net)"].fillna(monthly["Bank Indonesia (as published before 2016)"])
-tidy = pd.concat([
-    pd.DataFrame({"date": monthly["Date"], "owner": "Foreign investors", "share": monthly["Foreign"] / monthly["TOTAL"] * 100}),
-    pd.DataFrame({"date": monthly["Date"], "owner": "Bank Indonesia", "share": bank / monthly["TOTAL"] * 100}),
-]).dropna()
-tidy["date"] = tidy["date"].dt.strftime("%Y-%m-%d")
+foreign = pd.DataFrame({"date": month_end["Date"], "owner": "Foreign investors", "share": month_end["Foreign"] / month_end["TOTAL"] * 100})
+
+gross = month_end[month_end["Bank Indonesia (gross)"].notna()]
+bank = pd.DataFrame({"date": gross["Date"], "owner": "Bank Indonesia", "share": gross["Bank Indonesia (gross)"] / gross["TOTAL"] * 100})
+
+old = df.dropna(subset=["Bank Indonesia (as published before 2016)"]).copy()
+old["s"] = old["Bank Indonesia (as published before 2016)"] / old["TOTAL"] * 100
+old_monthly = old.groupby("month")["s"].mean()                     # one value a month: the average of what was published
+before = pd.DataFrame({"date": month_end.loc[old_monthly.index, "Date"], "owner": "Bank Indonesia, before 2016", "share": old_monthly.values})
+before = before[before["date"] < "2015-12-31"]
+# join the dotted line to the solid one at December 2015
+before = pd.concat([before, bank[bank["date"] == bank["date"].min()].assign(owner="Bank Indonesia, before 2016")])
+
+tidy = pd.concat([foreign, bank, before]).dropna()
+tidy["date"] = pd.to_datetime(tidy["date"]).dt.strftime("%Y-%m-%d")
 tidy["share"] = tidy["share"].round(1)
 tidy.to_csv("project_chart1.csv", index=False)
-
-wide = tidy.pivot(index="date", columns="owner", values="share")
-cross = wide[(wide.index >= "2020-01-01") & (wide["Bank Indonesia"] > wide["Foreign investors"])].index[0]
+w = tidy.pivot_table(index="date", columns="owner", values="share")
 print(tidy.groupby("owner")["date"].agg(["first", "last", "count"]))
-print(wide.loc[["2019-12-31", wide.index[-1]]], "\nBank Indonesia first above foreign investors:", cross)
+print(w.loc[["2015-11-30", "2015-12-31", "2019-12-31", w.index[-1]]])
+x = w[(w.index >= "2020-01-01") & (w["Bank Indonesia"] > w["Foreign investors"])].index[0]; print("Bank Indonesia above foreign from", x)

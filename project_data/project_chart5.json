@@ -1,12 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Dumbbell chart of 49 emerging markets, sorted by their 2015 level: share of government debt held by domestic non-bank lenders in 2015 and 2025. Indonesia rose from 12% to 28%, the eighth-largest rise, and ranks 25th of 49, exactly at the median. Five countries held 40% or more in both years: India 73%, Kazakhstan 70%, Costa Rica 64%, Malaysia 46% and South Africa 43%.",
+  "description": "Dumbbell chart of 49 emerging markets, sorted by their 2015 level: share of government debt held by domestic non-bank lenders in 2015 and 2025. Blue means the share rose, rose-pink that it fell. Indonesia rose from 12% to 28%, the eighth-largest rise, and ranks 25th of 49, exactly at the median.",
   "title": {
     "text": "Indonesia’s local lenders grew faster than most, but it still sits mid-table",
     "subtitle": [
-      "Share of government debt held by domestic insurers, pension and investment funds and other non-banks, %",
-      "Open circle: 2015. Filled circle: 2025. 49 emerging markets, sorted by their 2015 share. Dark grey: 40% or more in both years",
-      "Use the menu below to highlight a region. Source: IMF, Sovereign Debt Investor Base for Emerging Markets (Arslanalp and Tsuda), December 2026"
+      "Share of government debt held by domestic insurers, pension and investment funds and other non-banks, 2015 and 2025, %",
+      "49 emerging markets, sorted by their 2015 share. Source: IMF, Sovereign Debt Investor Base for Emerging Markets (Arslanalp and Tsuda), December 2026"
     ],
     "anchor": "start",
     "fontSize": 17,
@@ -24,7 +23,7 @@
     "left": 5,
     "top": 5,
     "right": 10,
-    "bottom": 22
+    "bottom": 40
   },
   "data": {
     "url": "project_chart5.csv",
@@ -118,8 +117,7 @@
     },
     {
       "mark": {
-        "type": "rule",
-        "strokeWidth": 1.6
+        "type": "rule"
       },
       "encoding": {
         "x": {
@@ -153,33 +151,22 @@
         "color": {
           "condition": [
             {
-              "test": "datum.group == 'Indonesia'",
+              "test": "datum.country == 'Indonesia'",
               "value": "#56622f"
             },
             {
-              "test": "region != 'All regions' && datum.region == region",
-              "value": "#3f6a8a"
-            },
-            {
-              "test": "datum.group == 'Stable, high'",
-              "value": "#6f6c5c"
+              "test": "datum.y2025 >= datum.y2015",
+              "value": "#7f9cb3"
             }
           ],
-          "value": "#c9c5b2"
+          "value": "#d39a85"
         },
         "strokeWidth": {
           "condition": {
-            "test": "datum.group == 'Indonesia'",
+            "test": "datum.country == 'Indonesia'",
             "value": 3
           },
-          "value": 1.6
-        },
-        "opacity": {
-          "condition": {
-            "test": "datum.group == 'Indonesia' || region == 'All regions' || region != 'All regions' && datum.region == region",
-            "value": 1
-          },
-          "value": 0.22
+          "value": 1.8
         }
       }
     },
@@ -188,7 +175,7 @@
         "type": "circle",
         "opacity": 1,
         "fill": "#fdfaf4",
-        "strokeWidth": 1.5
+        "strokeWidth": 1.6
       },
       "encoding": {
         "x": {
@@ -198,40 +185,29 @@
         "stroke": {
           "condition": [
             {
-              "test": "datum.group == 'Indonesia'",
+              "test": "datum.country == 'Indonesia'",
               "value": "#56622f"
             },
             {
-              "test": "region != 'All regions' && datum.region == region",
-              "value": "#3f6a8a"
-            },
-            {
-              "test": "datum.group == 'Stable, high'",
-              "value": "#6f6c5c"
+              "test": "datum.y2025 >= datum.y2015",
+              "value": "#7f9cb3"
             }
           ],
-          "value": "#c9c5b2"
+          "value": "#d39a85"
         },
         "size": {
           "condition": {
-            "test": "datum.group == 'Indonesia'",
-            "value": 70
+            "test": "datum.country == 'Indonesia'",
+            "value": 75
           },
-          "value": 30
-        },
-        "opacity": {
-          "condition": {
-            "test": "datum.group == 'Indonesia' || region == 'All regions' || region != 'All regions' && datum.region == region",
-            "value": 1
-          },
-          "value": 0.22
+          "value": 32
         }
       }
     },
     {
       "params": [
         {
-          "name": "hover",
+          "name": "hover5",
           "select": {
             "type": "point",
             "fields": [
@@ -254,38 +230,38 @@
         "color": {
           "condition": [
             {
-              "test": "datum.group == 'Indonesia'",
+              "test": "datum.country == 'Indonesia'",
               "value": "#56622f"
             },
             {
-              "test": "region != 'All regions' && datum.region == region",
-              "value": "#3f6a8a"
-            },
-            {
-              "test": "datum.group == 'Stable, high'",
-              "value": "#6f6c5c"
+              "test": "datum.y2025 >= datum.y2015",
+              "value": "#7f9cb3"
             }
           ],
-          "value": "#c9c5b2"
+          "value": "#d39a85"
         },
         "size": {
           "condition": [
             {
-              "test": "datum.group == 'Indonesia'",
-              "value": 80
+              "test": "datum.country == 'Indonesia'",
+              "value": 85
             },
             {
-              "param": "hover",
-              "value": 90,
+              "param": "hover5",
+              "value": 95,
               "empty": false
             }
           ],
-          "value": 34
+          "value": 36
         },
         "tooltip": [
           {
             "field": "country",
             "title": "Country"
+          },
+          {
+            "field": "region",
+            "title": "Region"
           },
           {
             "field": "y2015",
@@ -307,20 +283,13 @@
             "title": "Rank in 2025 (of 49)",
             "format": "d"
           }
-        ],
-        "opacity": {
-          "condition": {
-            "test": "datum.group == 'Indonesia' || region == 'All regions' || region != 'All regions' && datum.region == region",
-            "value": 1
-          },
-          "value": 0.22
-        }
+        ]
       }
     },
     {
       "transform": [
         {
-          "filter": "datum.group == 'Indonesia'"
+          "filter": "datum.country == 'Indonesia'"
         }
       ],
       "mark": {
@@ -344,7 +313,7 @@
     {
       "transform": [
         {
-          "filter": "datum.country == 'Indonesia' || datum.country == 'Malaysia' || datum.country == 'Thailand' || datum.country == 'Philippines' || datum.country == 'India' || datum.country == 'South Africa'"
+          "filter": "datum.country == 'Indonesia'"
         }
       ],
       "mark": {
@@ -352,7 +321,8 @@
         "align": "right",
         "baseline": "middle",
         "fontSize": 12,
-        "fontWeight": "bold"
+        "fontWeight": "bold",
+        "color": "#56622f"
       },
       "encoding": {
         "x": {
@@ -360,26 +330,13 @@
         },
         "text": {
           "field": "country"
-        },
-        "color": {
-          "condition": [
-            {
-              "test": "datum.country == 'Indonesia'",
-              "value": "#56622f"
-            },
-            {
-              "test": "region != 'All regions' && datum.region == region",
-              "value": "#3f6a8a"
-            }
-          ],
-          "value": "#2e2f24"
         }
       }
     },
     {
       "transform": [
         {
-          "filter": "!(datum.country == 'Indonesia' || datum.country == 'Malaysia' || datum.country == 'Thailand' || datum.country == 'Philippines' || datum.country == 'India' || datum.country == 'South Africa')"
+          "filter": "datum.country != 'Indonesia'"
         }
       ],
       "mark": {
@@ -387,7 +344,7 @@
         "align": "right",
         "baseline": "middle",
         "fontSize": 10.5,
-        "color": "#a19d89"
+        "color": "#6f6c5c"
       },
       "encoding": {
         "x": {
@@ -395,45 +352,143 @@
         },
         "text": {
           "field": "country"
-        },
-        "opacity": {
-          "condition": {
-            "test": "region != 'All regions' && datum.region == region",
-            "value": 0
-          },
-          "value": 1
         }
       }
     },
     {
-      "transform": [
-        {
-          "filter": "!(datum.country == 'Indonesia' || datum.country == 'Malaysia' || datum.country == 'Thailand' || datum.country == 'Philippines' || datum.country == 'India' || datum.country == 'South Africa')"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "right",
-        "baseline": "middle",
-        "fontSize": 11,
-        "fontWeight": "bold",
-        "color": "#3f6a8a"
-      },
-      "encoding": {
-        "x": {
-          "value": -8
-        },
-        "text": {
-          "field": "country"
-        },
-        "opacity": {
-          "condition": {
-            "test": "region != 'All regions' && datum.region == region",
-            "value": 1
+      "data": {
+        "values": [
+          {
+            "k": "2015",
+            "x": 0
           },
-          "value": 0
+          {
+            "k": "2025",
+            "x": 62
+          },
+          {
+            "k": "Share rose",
+            "x": 124
+          },
+          {
+            "k": "Share fell",
+            "x": 222
+          }
+        ]
+      },
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.k == '2015'"
+            }
+          ],
+          "mark": {
+            "type": "circle",
+            "fill": "#fdfaf4",
+            "stroke": "#6f6c5c",
+            "strokeWidth": 1.6,
+            "size": 40,
+            "opacity": 1
+          },
+          "encoding": {
+            "x": {
+              "value": {
+                "expr": "width - 300 + datum.x"
+              }
+            },
+            "y": {
+              "value": {
+                "expr": "height + 30"
+              }
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.k == '2025'"
+            }
+          ],
+          "mark": {
+            "type": "circle",
+            "color": "#6f6c5c",
+            "size": 40,
+            "opacity": 1
+          },
+          "encoding": {
+            "x": {
+              "value": {
+                "expr": "width - 300 + datum.x"
+              }
+            },
+            "y": {
+              "value": {
+                "expr": "height + 30"
+              }
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.k == 'Share rose' || datum.k == 'Share fell'"
+            }
+          ],
+          "mark": {
+            "type": "rule",
+            "strokeWidth": 2.5
+          },
+          "encoding": {
+            "x": {
+              "value": {
+                "expr": "width - 306 + datum.x"
+              }
+            },
+            "x2": {
+              "value": {
+                "expr": "width - 288 + datum.x"
+              }
+            },
+            "y": {
+              "value": {
+                "expr": "height + 30"
+              }
+            },
+            "color": {
+              "condition": {
+                "test": "datum.k == 'Share rose'",
+                "value": "#7f9cb3"
+              },
+              "value": "#d39a85"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 0,
+            "fontSize": 11.5,
+            "color": "#4b4b3c"
+          },
+          "encoding": {
+            "x": {
+              "value": {
+                "expr": "width - 300 + datum.x + (datum.k == '2015' || datum.k == '2025' ? 8 : 14)"
+              }
+            },
+            "y": {
+              "value": {
+                "expr": "height + 30"
+              }
+            },
+            "text": {
+              "field": "k"
+            }
+          }
         }
-      }
+      ]
     }
   ],
   "config": {
@@ -443,32 +498,12 @@
     },
     "axis": {
       "labelColor": "#4b4b3c",
-      "labelFontSize": 11,
-      "domainColor": "#c9c4ad",
-      "tickColor": "#c9c4ad",
+      "labelFontSize": 12,
+      "domainColor": "#b5b09a",
+      "tickColor": "#b5b09a",
       "titleColor": "#4b4b3c",
       "titleFontWeight": "normal",
-      "titleFontSize": 12
+      "titleFontSize": 12.5
     }
-  },
-  "params": [
-    {
-      "name": "region",
-      "value": "All regions",
-      "bind": {
-        "input": "select",
-        "options": [
-          "All regions",
-          "Southeast Asia",
-          "Rest of Asia",
-          "Pacific",
-          "Europe",
-          "Latin America and Caribbean",
-          "Middle East and North Africa",
-          "Sub-Saharan Africa"
-        ],
-        "name": "Highlight a region: "
-      }
-    }
-  ]
+  }
 }

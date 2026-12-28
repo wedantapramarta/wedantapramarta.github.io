@@ -27,7 +27,7 @@ TIME_AXIS = {"values": EVEN_YEARS, "format": "%Y", "grid": False, "domain": True
 # =============================== Chart 1 ===============================
 c1 = {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Line chart, December 2002 to December 2026, of the share of Indonesia's rupiah government bonds held by foreign investors and by Bank Indonesia. Foreign investors' share rose from under 3% in 2003 to over 40% in 2018, was 38.6% at the end of 2019 and fell to 13.2% by December 2026. Bank Indonesia's share was 9.5% at the end of 2019 and 25.8% in December 2026; it passed the foreign share in April 2022. A dashed line marks March 2020, when Covid-19 was declared a pandemic.",
+  "description": "Line chart, December 2002 to December 2026, of the share of Indonesia's rupiah government bonds held by foreign investors and by Bank Indonesia. Foreign investors' share rose from under 3% in 2003 to over 40% in 2018, was 38.6% at the end of 2019 and fell to 13.2% by December 2026. Bank Indonesia's gross share, published from December 2015, was 9.9% at the end of 2019 and 25.1% in December 2026; it passed the foreign share in March 2021. Before 2016 a dotted line shows DJPPR's earlier measure, below 10%. A dashed line marks March 2020, when Covid-19 was declared a pandemic.",
   "title": title("Foreign investors and Bank Indonesia have almost swapped places",
                  ["Share of rupiah government bonds held, % (end of each month). Hover over the chart to see any month",
                   "Source: DJPPR, Ministry of Finance of Indonesia"]),
@@ -40,11 +40,18 @@ c1 = {
     {"data": {"values": [{"date": "2020-03-11", "label": "Covid-19 declared a pandemic, March 2020"}]},
      "mark": {"type": "text", "align": "left", "dx": 6, "y": 4, "baseline": "top", "color": "#666", "fontSize": 12},
      "encoding": {"x": {"field": "date", "type": "temporal"}, "text": {"field": "label"}}},
-    {"mark": {"type": "line", "strokeWidth": 2.2, "interpolate": "linear"},
+    {"mark": {"type": "line", "strokeWidth": 2.4, "interpolate": "monotone"},
      "encoding": {"y": {"field": "share", "type": "quantitative", "title": "Share of bonds held (%)", "scale": {"domain": [0, 45]},
                         "axis": {"values": [0, 10, 20, 30, 40], "labelExpr": "datum.value + '%'", "gridColor": GRID, "domain": True, "ticks": True}},
                   "color": {"field": "owner", "type": "nominal", "legend": None,
-                            "scale": {"domain": ["Foreign investors", "Bank Indonesia"], "range": [CLAY, OLIVE]}}}},
+                            "scale": {"domain": ["Foreign investors", "Bank Indonesia", "Bank Indonesia, before 2016"], "range": [CLAY, OLIVE, "#8a9455"]}},
+                  "strokeDash": {"field": "owner", "type": "nominal", "legend": None,
+                                 "scale": {"domain": ["Foreign investors", "Bank Indonesia", "Bank Indonesia, before 2016"], "range": [[1, 0], [1, 0], [2, 3]]}},
+                  "strokeWidth": {"condition": {"test": "datum.owner == 'Bank Indonesia, before 2016'", "value": 1.6}, "value": 2.4}}},
+    {"transform": [{"filter": "datum.owner == 'Bank Indonesia, before 2016' && year(datum.date) == 2005 && month(datum.date) == 6"}],
+     "mark": {"type": "text", "align": "left", "fontSize": 11.5, "fontStyle": "italic", "color": "#7a8448",
+              "text": "Before 2016: DJPPR’s earlier measure"},
+     "encoding": {"y": {"datum": 8}}},
     {"transform": [{"filter": "year(datum.date) == 2019 && month(datum.date) == 11"},
                    {"calculate": "format(datum.share, '.0f') + '%'", "as": "lab"}],
      "layer": [
@@ -56,8 +63,8 @@ c1 = {
         "encoding": {"y": {"field": "share", "type": "quantitative"}, "text": {"field": "lab"}}},
        {"transform": [{"filter": "datum.owner == 'Bank Indonesia'"}], "mark": {"type": "text", "align": "right", "dx": -8, "dy": 24, "fontSize": 13, "fontWeight": "bold"},
         "encoding": {"y": {"field": "share", "type": "quantitative"}, "text": {"field": "lab"}, "color": {"field": "owner", "type": "nominal", "legend": None}}}]},
-    {"transform": [{"joinaggregate": [{"op": "max", "field": "date", "as": "last"}]}, {"filter": "datum.date >= datum.last"},
-                   {"calculate": "datum.owner + ', ' + format(datum.share, '.0f') + '%'", "as": "lab"}],
+    {"transform": [{"filter": "datum.owner != 'Bank Indonesia, before 2016'"}, {"joinaggregate": [{"op": "max", "field": "date", "as": "last"}]},
+                   {"filter": "datum.date >= datum.last"}, {"calculate": "datum.owner + ', ' + format(datum.share, '.0f') + '%'", "as": "lab"}],
      "mark": {"type": "text", "align": "left", "dx": 8, "fontSize": 13, "fontWeight": "bold"},
      "encoding": {"y": {"field": "share", "type": "quantitative"}, "text": {"field": "lab"}, "color": {"field": "owner", "type": "nominal", "legend": None}}},
     {"transform": [{"pivot": "owner", "value": "share", "groupby": ["date"]}],
@@ -66,7 +73,8 @@ c1 = {
      "encoding": {"opacity": {"condition": {"param": "hover", "value": 0.45, "empty": False}, "value": 0},
                   "tooltip": [{"field": "date", "type": "temporal", "title": "Month", "format": "%B %Y"},
                               {"field": "Foreign investors", "type": "quantitative", "title": "Foreign investors (%)", "format": ".1f"},
-                              {"field": "Bank Indonesia", "type": "quantitative", "title": "Bank Indonesia (%)", "format": ".1f"}]}}
+                              {"field": "Bank Indonesia", "type": "quantitative", "title": "Bank Indonesia, gross (%)", "format": ".1f"},
+                              {"field": "Bank Indonesia, before 2016", "type": "quantitative", "title": "Bank Indonesia, earlier measure (%)", "format": ".1f"}]}}
   ],
   "config": CONFIG}
 save(1, c1)
@@ -80,7 +88,7 @@ inlist = lambda names: " || ".join(f"datum.country == '{n}'" for n in names)
 ACTIVE = "region == 'All regions' || datum.region == region || datum.country == 'Indonesia'"   # dots you can hover and click
 SIZES = ["Under US$100bn", "US$100–500bn", "Over US$500bn"]
 size_class = {"calculate": "datum.debt_usd_bn_2025 < 100 ? 'Under US$100bn' : datum.debt_usd_bn_2025 < 500 ? 'US$100–500bn' : 'Over US$500bn'", "as": "debt_size"}
-SIZE = {"field": "debt_size", "type": "ordinal", "title": "Government debt, 2025", "scale": {"domain": SIZES, "range": [40, 260, 900]},
+SIZE = {"field": "debt_size", "type": "ordinal", "title": "Government debt, 2025", "scale": {"type": "ordinal", "domain": SIZES, "range": [30, 170, 1100]},
         "legend": {"orient": "bottom-right", "symbolFillColor": "#bdb9a5", "symbolStrokeColor": "#bdb9a5", "titleFontWeight": "normal",
                    "titleFontSize": 11.5, "labelFontSize": 11, "fillColor": "#fdfaf4", "padding": 6}}
 X2 = {"field": "foreign_change", "type": "quantitative", "title": "Change in foreign investors’ share (points)",
@@ -97,7 +105,7 @@ c2 = {
   "params": [region_param()],
   "data": {"url": "project_chart2.csv", "format": {"type": "csv", "parse": {k: "number" for k in
            ["foreign_2019", "foreign_2025", "cb_2019", "cb_2025", "debt_usd_bn_2025", "foreign_change", "cb_change"]}}},
-  "transform": [size_class],
+  "transform": [size_class, {"calculate": "datum.country == 'Indonesia' ? 1e9 : -datum.debt_usd_bn_2025", "as": "draw_order"}],
   "layer": [
     {"data": {"values": [{"x": -38, "x2": 0, "y": 0, "y2": 34}]}, "transform": [], "mark": {"type": "rect", "color": "#f4e2da"},
      "encoding": {"x": {"field": "x", "type": "quantitative"}, "x2": {"field": "x2"}, "y": {"field": "y", "type": "quantitative"}, "y2": {"field": "y2"}}},
@@ -109,29 +117,27 @@ c2 = {
     # faded circles outside the chosen region: drawn underneath and not interactive
     {"transform": [{"filter": f"!({ACTIVE})"}],
      "mark": {"type": "circle", "color": "#cfcab8", "opacity": 0.3, "stroke": "#fdfaf4", "strokeWidth": 0.6},
-     "encoding": {"x": X2, "y": Y2, "size": SIZE}},
+     "encoding": {"x": X2, "y": Y2, "size": SIZE, "order": {"field": "draw_order", "type": "quantitative"}}},
     # circles you can hover and click: everyone when no region is chosen, otherwise the region plus Indonesia
     {"transform": [{"filter": ACTIVE}],
      "params": [{"name": "hover", "select": {"type": "point", "fields": ["country"], "on": "pointerover", "clear": "pointerout", "nearest": True}},
                 {"name": "picked", "select": {"type": "point", "fields": ["country"], "on": "click", "clear": "dblclick"}, "value": [{"country": "Indonesia"}]}],
-     "mark": {"type": "circle", "opacity": 0.92, "cursor": "pointer"},
+     "mark": {"type": "circle", "opacity": 0.9, "cursor": "pointer"},
      "encoding": {"x": X2, "y": Y2, "size": SIZE,
        "color": {"condition": [{"test": "datum.country == 'Indonesia'", "value": OLIVE}, {"test": IN_REGION, "value": PICK},
                                {"test": f"{NO_REGION} && ({FOUR})", "value": "#6f6c5c"}], "value": "#c9c5b2"},
        "stroke": {"condition": {"param": "picked", "value": CLAY, "empty": False}, "value": "#fdfaf4"},
        "strokeWidth": {"condition": {"param": "picked", "value": 2.5, "empty": False}, "value": 0.8},
-       "order": {"condition": [{"test": "datum.country == 'Indonesia'", "value": 2}, {"test": IN_REGION, "value": 1}], "value": 0},
+       "order": {"field": "draw_order", "type": "quantitative"},
        "tooltip": [{"field": "country", "title": "Country"}, {"field": "region", "title": "Region"},
                    {"field": "foreign_2019", "title": "Foreign share, 2019 (%)", "format": ".1f"}, {"field": "foreign_2025", "title": "Foreign share, 2025 (%)", "format": ".1f"},
                    {"field": "cb_2019", "title": "Central bank share, 2019 (%)", "format": ".1f"}, {"field": "cb_2025", "title": "Central bank share, 2025 (%)", "format": ".1f"},
                    {"field": "debt_usd_bn_2025", "title": "Government debt, 2025 (US$ bn)", "format": ",.0f"}]}},
-    {"transform": [{"filter": f"{NO_REGION} && ({inlist(STATIC)})"}], "mark": {"type": "text", "align": "left", "dx": 8, "fontSize": 11.5, "color": "#6f6c5c"},
-     "encoding": {**xy, "text": {"field": "country"}}},
     {"transform": [{"filter": f"{NO_REGION} && (datum.country == 'Bolivia' || datum.country == 'Iraq')"}],
      "mark": {"type": "text", "align": "left", "dx": 10, "fontSize": 12.5, "fontWeight": "bold", "color": "#4b4b3c"}, "encoding": {**xy, "text": {"field": "country"}}},
     {"transform": [{"filter": f"{NO_REGION} && datum.country == 'Tunisia'"}],
      "mark": {"type": "text", "align": "center", "dy": 17, "fontSize": 12.5, "fontWeight": "bold", "color": "#4b4b3c"}, "encoding": {**xy, "text": {"field": "country"}}},
-    {"transform": [{"filter": "datum.country == 'Indonesia'"}], "mark": {"type": "text", "align": "left", "dx": 18, "dy": -2, "fontSize": 14, "fontWeight": "bold", "color": OLIVE},
+    {"transform": [{"filter": "datum.country == 'Indonesia'"}], "mark": {"type": "text", "align": "left", "dx": 24, "dy": -2, "fontSize": 14, "fontWeight": "bold", "color": OLIVE},
      "encoding": {**xy, "text": {"value": "Indonesia"}}},
     {"transform": [{"filter": {"param": "hover", "empty": False}}, {"filter": "datum.country != 'Indonesia'"}],
      "mark": {"type": "text", "align": "center", "dy": -14, "fontSize": 11.5, "fontWeight": "bold", "color": INK}, "encoding": {**xy, "text": {"field": "country"}}},
@@ -215,36 +221,61 @@ c4["encoding"]["y"]["title"] = "Central bank’s share of government debt (%)"
 c4["encoding"]["y"]["axis"].update({"domain": True, "ticks": True})
 save(4, c4)
 
-# ---- Chart 5: bold only the key countries; region menu ----
-c5 = json.load(open("project_chart5.json"))
-KEY = ["Indonesia", "Malaysia", "Thailand", "Philippines", "India", "South Africa"]
-key_test = " || ".join(f"datum.country == '{k}'" for k in KEY)
-c5["params"] = [region_param()]
-for l in c5["layer"]:
-    x = l.get("encoding", {}).get("x", {})
-    if isinstance(x, dict) and x.get("axis"):
-        x["title"] = "Share of government debt held by domestic non-banks (%)"; x["axis"]["titleFontSize"] = 12.5
-c5["encoding"]["y"]["axis"] = None
-c5["padding"] = {"left": 5, "top": 5, "right": 10, "bottom": 22}
-c5["title"]["frame"] = "bounds"
-c5["title"]["subtitle"] = ["Share of government debt held by domestic insurers, pension and investment funds and other non-banks, %",
-                           "Open circle: 2015. Filled circle: 2025. 49 emerging markets, sorted by their 2015 share. Dark grey: 40% or more in both years",
-                           "Use the menu below to highlight a region. " + SRC_IMF]
-for l in c5["layer"]:
-    enc = l.get("encoding", {})
-    if "color" in enc or "stroke" in enc:
-        key = "color" if "color" in enc else "stroke"
-        cond = enc[key]["condition"]
-        enc[key]["condition"] = [cond[0], {"test": IN_REGION, "value": PICK}] + cond[1:]
-        enc["opacity"] = {"condition": {"test": f"datum.group == 'Indonesia' || {NO_REGION} || {IN_REGION}", "value": 1}, "value": 0.22}
-c5["layer"] += [
-  {"transform": [{"filter": key_test}], "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 12, "fontWeight": "bold"},
-   "encoding": {"x": {"value": -8}, "text": {"field": "country"},
-                "color": {"condition": [{"test": "datum.country == 'Indonesia'", "value": OLIVE}, {"test": IN_REGION, "value": PICK}], "value": INK}}},
-  {"transform": [{"filter": f"!({key_test})"}], "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 10.5, "color": "#a19d89"},
-   "encoding": {"x": {"value": -8}, "text": {"field": "country"}, "opacity": {"condition": {"test": IN_REGION, "value": 0}, "value": 1}}},
-  {"transform": [{"filter": f"!({key_test})"}], "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 11, "fontWeight": "bold", "color": PICK},
-   "encoding": {"x": {"value": -8}, "text": {"field": "country"}, "opacity": {"condition": {"test": IN_REGION, "value": 1}, "value": 0}}}]
+# ---- Chart 5: Indonesia highlighted; every other country coloured by whether its share rose or fell ----
+UP, DOWN = "#7f9cb3", "#d39a85"
+colour5 = {"condition": [{"test": "datum.country == 'Indonesia'", "value": OLIVE}, {"test": "datum.y2025 >= datum.y2015", "value": UP}], "value": DOWN}
+Y5 = {"field": "country", "type": "nominal", "title": None, "sort": {"field": "y2015", "order": "descending"}, "axis": None}
+X5 = {"field": "y2015", "type": "quantitative", "title": "Share of government debt held by domestic non-banks (%)", "scale": {"domain": [0, 100]},
+      "axis": {"orient": "top", "labelExpr": "datum.value + '%'", "gridColor": GRID, "values": [0, 20, 40, 60, 80, 100], "titleFontSize": 12.5}}
+legend5 = [{"k": "2015", "x": 0}, {"k": "2025", "x": 62}, {"k": "Share rose", "x": 124}, {"k": "Share fell", "x": 222}]
+c5 = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Dumbbell chart of 49 emerging markets, sorted by their 2015 level: share of government debt held by domestic non-bank lenders in 2015 and 2025. Blue means the share rose, rose-pink that it fell. Indonesia rose from 12% to 28%, the eighth-largest rise, and ranks 25th of 49, exactly at the median.",
+  "title": {**title("Indonesia’s local lenders grew faster than most, but it still sits mid-table",
+                    ["Share of government debt held by domestic insurers, pension and investment funds and other non-banks, 2015 and 2025, %",
+                     "49 emerging markets, sorted by their 2015 share. " + SRC_IMF]), "frame": "bounds"},
+  "width": "container", "height": {"step": 13}, "padding": {"left": 5, "top": 5, "right": 10, "bottom": 40},
+  "data": {"url": "project_chart5.csv", "format": {"type": "csv", "parse": {"y2015": "number", "y2025": "number", "change": "number", "rank_2025": "number"}}},
+  "encoding": {"y": Y5},
+  "layer": [
+    {"transform": [{"aggregate": [{"op": "median", "field": "y2025", "as": "med"}]}],
+     "layer": [
+       {"mark": {"type": "rule", "color": "#8d8a75", "strokeDash": [4, 4]}, "encoding": {"x": {"field": "med", "type": "quantitative"}, "y": {"value": 0}, "y2": {"value": "height"}}},
+       {"transform": [{"calculate": "'Median 2025: ' + format(datum.med, '.0f') + '%'", "as": "t"}],
+        "mark": {"type": "text", "align": "left", "dx": 4, "dy": 12, "fontSize": 11, "color": "#8d8a75"},
+        "encoding": {"x": {"field": "med", "type": "quantitative"}, "y": {"value": "height"}, "text": {"field": "t"}}}]},
+    {"mark": {"type": "rule"}, "encoding": {"x": X5, "x2": {"field": "y2025"}, "color": colour5,
+                                            "strokeWidth": {"condition": {"test": "datum.country == 'Indonesia'", "value": 3}, "value": 1.8}}},
+    {"mark": {"type": "circle", "opacity": 1, "fill": "#fdfaf4", "strokeWidth": 1.6},
+     "encoding": {"x": {"field": "y2015", "type": "quantitative"}, "stroke": colour5,
+                  "size": {"condition": {"test": "datum.country == 'Indonesia'", "value": 75}, "value": 32}}},
+    {"params": [{"name": "hover5", "select": {"type": "point", "fields": ["country"], "on": "pointerover", "clear": "pointerout"}}],
+     "mark": {"type": "circle", "opacity": 1},
+     "encoding": {"x": {"field": "y2025", "type": "quantitative"}, "color": colour5,
+                  "size": {"condition": [{"test": "datum.country == 'Indonesia'", "value": 85}, {"param": "hover5", "value": 95, "empty": False}], "value": 36},
+                  "tooltip": [{"field": "country", "title": "Country"}, {"field": "region", "title": "Region"},
+                              {"field": "y2015", "title": "2015 (%)", "format": ".1f"}, {"field": "y2025", "title": "2025 (%)", "format": ".1f"},
+                              {"field": "change", "title": "Change (points)", "format": "+.1f"}, {"field": "rank_2025", "title": "Rank in 2025 (of 49)", "format": "d"}]}},
+    {"transform": [{"filter": "datum.country == 'Indonesia'"}],
+     "mark": {"type": "text", "align": "left", "dx": 9, "fontSize": 12, "fontWeight": "bold", "color": OLIVE},
+     "encoding": {"x": {"field": "y2025", "type": "quantitative"}, "text": {"value": "12% → 28%: 8th-largest rise, now exactly mid-table"}}},
+    {"transform": [{"filter": "datum.country == 'Indonesia'"}], "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 12, "fontWeight": "bold", "color": OLIVE},
+     "encoding": {"x": {"value": -8}, "text": {"field": "country"}}},
+    {"transform": [{"filter": "datum.country != 'Indonesia'"}], "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 10.5, "color": "#6f6c5c"},
+     "encoding": {"x": {"value": -8}, "text": {"field": "country"}}},
+    # legend under the chart: 2015 / 2025 and what the colours mean
+    {"data": {"values": legend5}, "layer": [
+       {"transform": [{"filter": "datum.k == '2015'"}], "mark": {"type": "circle", "fill": "#fdfaf4", "stroke": "#6f6c5c", "strokeWidth": 1.6, "size": 40, "opacity": 1},
+        "encoding": {"x": {"value": {"expr": "width - 300 + datum.x"}}, "y": {"value": {"expr": "height + 30"}}}},
+       {"transform": [{"filter": "datum.k == '2025'"}], "mark": {"type": "circle", "color": "#6f6c5c", "size": 40, "opacity": 1},
+        "encoding": {"x": {"value": {"expr": "width - 300 + datum.x"}}, "y": {"value": {"expr": "height + 30"}}}},
+       {"transform": [{"filter": "datum.k == 'Share rose' || datum.k == 'Share fell'"}], "mark": {"type": "rule", "strokeWidth": 2.5},
+        "encoding": {"x": {"value": {"expr": "width - 306 + datum.x"}}, "x2": {"value": {"expr": "width - 288 + datum.x"}}, "y": {"value": {"expr": "height + 30"}},
+                     "color": {"condition": {"test": "datum.k == 'Share rose'", "value": UP}, "value": DOWN}}},
+       {"mark": {"type": "text", "align": "left", "dx": 0, "fontSize": 11.5, "color": "#4b4b3c"},
+        "encoding": {"x": {"value": {"expr": "width - 300 + datum.x + (datum.k == '2015' || datum.k == '2025' ? 8 : 14)"}}, "y": {"value": {"expr": "height + 30"}}, "text": {"field": "k"}}}]}
+  ],
+  "config": CONFIG}
 save(5, c5)
 
 # =============================== Chart 6: click a dot; region menu ===============================
@@ -290,6 +321,12 @@ c6 = {
      "mark": {"type": "text", "dy": -9, "fontSize": 11.5, "color": "#6f6c5c"}, "encoding": {"x": X6, "yOffset": YOFF, "text": {"field": "country"}}},
     {"transform": [{"filter": "(datum.country == 'Philippines' || datum.country == 'Korea' || datum.country == 'Japan')"}, {"filter": NO_REGION}],
      "mark": {"type": "text", "dy": 11, "fontSize": 11.5, "color": "#6f6c5c"}, "encoding": {"x": X6, "yOffset": YOFF, "text": {"field": "country"}}},
+    {"transform": [{"filter": {"param": "hover6", "empty": False}}, {"filter": "datum.country != 'Indonesia'"}],
+     "mark": {"type": "text", "dy": -12, "fontSize": 12, "fontWeight": "bold", "color": INK, "stroke": "#fdfaf4", "strokeWidth": 4, "strokeJoin": "round"},
+     "encoding": {"x": X6, "yOffset": YOFF, "text": {"field": "country"}}},
+    {"transform": [{"filter": {"param": "hover6", "empty": False}}, {"filter": "datum.country != 'Indonesia'"}],
+     "mark": {"type": "text", "dy": -12, "fontSize": 12, "fontWeight": "bold", "color": INK},
+     "encoding": {"x": X6, "yOffset": YOFF, "text": {"field": "country"}}},
     {"transform": [{"filter": "datum.country == 'Indonesia'"}],
      "mark": {"type": "text", "align": "right", "dx": -10, "dy": -18, "fontSize": 13.5, "fontWeight": "bold", "color": INK}, "encoding": {"x": X6, "yOffset": YOFF, "text": {"value": "Indonesia, 10%"}}},
     {"transform": [{"filter": {"param": "picked", "empty": False}},

@@ -62,6 +62,10 @@
     {
       "calculate": "datum.debt_usd_bn_2025 < 100 ? 'Under US$100bn' : datum.debt_usd_bn_2025 < 500 ? 'US$100–500bn' : 'Over US$500bn'",
       "as": "debt_size"
+    },
+    {
+      "calculate": "datum.country == 'Indonesia' ? 1e9 : -datum.debt_usd_bn_2025",
+      "as": "draw_order"
     }
   ],
   "layer": [
@@ -243,15 +247,16 @@
           "type": "ordinal",
           "title": "Government debt, 2025",
           "scale": {
+            "type": "ordinal",
             "domain": [
               "Under US$100bn",
               "US$100–500bn",
               "Over US$500bn"
             ],
             "range": [
-              40,
-              260,
-              900
+              30,
+              170,
+              1100
             ]
           },
           "legend": {
@@ -264,6 +269,10 @@
             "fillColor": "#fdfaf4",
             "padding": 6
           }
+        },
+        "order": {
+          "field": "draw_order",
+          "type": "quantitative"
         }
       }
     },
@@ -305,7 +314,7 @@
       ],
       "mark": {
         "type": "circle",
-        "opacity": 0.92,
+        "opacity": 0.9,
         "cursor": "pointer"
       },
       "encoding": {
@@ -366,15 +375,16 @@
           "type": "ordinal",
           "title": "Government debt, 2025",
           "scale": {
+            "type": "ordinal",
             "domain": [
               "Under US$100bn",
               "US$100–500bn",
               "Over US$500bn"
             ],
             "range": [
-              40,
-              260,
-              900
+              30,
+              170,
+              1100
             ]
           },
           "legend": {
@@ -422,17 +432,8 @@
           "value": 0.8
         },
         "order": {
-          "condition": [
-            {
-              "test": "datum.country == 'Indonesia'",
-              "value": 2
-            },
-            {
-              "test": "region != 'All regions' && datum.region == region",
-              "value": 1
-            }
-          ],
-          "value": 0
+          "field": "draw_order",
+          "type": "quantitative"
         },
         "tooltip": [
           {
@@ -469,33 +470,6 @@
             "format": ",.0f"
           }
         ]
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "region == 'All regions' && (datum.country == 'Mexico' || datum.country == 'Poland' || datum.country == 'Türkiye' || datum.country == 'Fiji' || datum.country == 'Brazil')"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "dx": 8,
-        "fontSize": 11.5,
-        "color": "#6f6c5c"
-      },
-      "encoding": {
-        "x": {
-          "field": "foreign_change",
-          "type": "quantitative"
-        },
-        "y": {
-          "field": "cb_change",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "country"
-        }
       }
     },
     {
@@ -563,7 +537,7 @@
       "mark": {
         "type": "text",
         "align": "left",
-        "dx": 18,
+        "dx": 24,
         "dy": -2,
         "fontSize": 14,
         "fontWeight": "bold",

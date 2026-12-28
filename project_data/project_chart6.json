@@ -391,6 +391,111 @@
     {
       "transform": [
         {
+          "filter": {
+            "param": "hover6",
+            "empty": false
+          }
+        },
+        {
+          "filter": "datum.country != 'Indonesia'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -12,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#2e2f24",
+        "stroke": "#fdfaf4",
+        "strokeWidth": 4,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "x": {
+          "field": "tax",
+          "type": "quantitative",
+          "title": "Taxes, % of GDP",
+          "scale": {
+            "domain": [
+              0,
+              48
+            ]
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "datum.value + '%'",
+            "tickCount": 8
+          }
+        },
+        "yOffset": {
+          "field": "offset",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -3.6,
+              3.6
+            ]
+          }
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "hover6",
+            "empty": false
+          }
+        },
+        {
+          "filter": "datum.country != 'Indonesia'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -12,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#2e2f24"
+      },
+      "encoding": {
+        "x": {
+          "field": "tax",
+          "type": "quantitative",
+          "title": "Taxes, % of GDP",
+          "scale": {
+            "domain": [
+              0,
+              48
+            ]
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "datum.value + '%'",
+            "tickCount": 8
+          }
+        },
+        "yOffset": {
+          "field": "offset",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -3.6,
+              3.6
+            ]
+          }
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
           "filter": "datum.country == 'Indonesia'"
         }
       ],
