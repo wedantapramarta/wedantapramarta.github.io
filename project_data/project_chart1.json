@@ -1,0 +1,453 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Line chart, 2003 to 2026, of the share of Indonesia's rupiah government bonds held by foreign investors and by Bank Indonesia. Foreign investors' share rose from about 3% in 2003 to over 40% in 2018, was 38.6% at the end of 2019 and fell to 13.2% by December 2026. Bank Indonesia's share, published from 2016, was 9.9% at the end of 2019 and 25.1% in December 2026. A dashed line marks March 2020, when Covid-19 was declared a pandemic.",
+  "title": {
+    "text": "Foreign investors and Bank Indonesia have almost swapped places",
+    "subtitle": [
+      "Share of rupiah government bonds held, % (end of each month). Hover over the chart to see any month",
+      "Source: DJPPR, Ministry of Finance of Indonesia"
+    ],
+    "anchor": "start",
+    "fontSize": 17,
+    "offset": 14,
+    "color": "#2e2f24",
+    "subtitleColor": "#666",
+    "subtitleFontSize": 13
+  },
+  "width": "container",
+  "height": 340,
+  "padding": {
+    "left": 0,
+    "top": 5,
+    "right": 140,
+    "bottom": 5
+  },
+  "data": {
+    "url": "project_chart1.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "date": "date",
+        "share": "number"
+      }
+    }
+  },
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "temporal",
+      "title": null,
+      "scale": {
+        "domain": [
+          {
+            "year": 2002,
+            "month": 12,
+            "date": 1
+          },
+          {
+            "year": 2026,
+            "month": 12,
+            "date": 31
+          }
+        ]
+      },
+      "axis": {
+        "values": [
+          {
+            "year": 2004,
+            "month": 1,
+            "date": 1
+          },
+          {
+            "year": 2006,
+            "month": 1,
+            "date": 1
+          },
+          {
+            "year": 2008,
+            "month": 1,
+            "date": 1
+          },
+          {
+            "year": 2010,
+            "month": 1,
+            "date": 1
+          },
+          {
+            "year": 2012,
+            "month": 1,
+            "date": 1
+          },
+          {
+            "year": 2014,
+            "month": 1,
+            "date": 1
+          },
+          {
+            "year": 2016,
+            "month": 1,
+            "date": 1
+          },
+          {
+            "year": 2018,
+            "month": 1,
+            "date": 1
+          },
+          {
+            "year": 2020,
+            "month": 1,
+            "date": 1
+          },
+          {
+            "year": 2022,
+            "month": 1,
+            "date": 1
+          },
+          {
+            "year": 2024,
+            "month": 1,
+            "date": 1
+          },
+          {
+            "year": 2026,
+            "month": 1,
+            "date": 1
+          }
+        ],
+        "format": "%Y",
+        "grid": false,
+        "domain": true,
+        "ticks": true,
+        "labelFontSize": 12
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "date": "2020-03-11"
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#777",
+        "strokeDash": [
+          4,
+          4
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "date": "2020-03-11",
+            "label": "Covid-19 declared a pandemic, March 2020"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "y": 4,
+        "baseline": "top",
+        "color": "#666",
+        "fontSize": 12
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.5,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "y": {
+          "field": "share",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              45
+            ]
+          },
+          "axis": {
+            "values": [
+              0,
+              10,
+              20,
+              30,
+              40
+            ],
+            "labelExpr": "datum.value + '%'",
+            "gridColor": "#ece5d6",
+            "domain": true,
+            "ticks": true
+          }
+        },
+        "color": {
+          "field": "owner",
+          "type": "nominal",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Foreign investors",
+              "Bank Indonesia"
+            ],
+            "range": [
+              "#96402b",
+              "#56622f"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.owner == 'Bank Indonesia' && year(datum.date) == 2015"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -6,
+        "fontSize": 11.5,
+        "fontStyle": "italic",
+        "color": "#8d8a75",
+        "text": "Published from 2016"
+      },
+      "encoding": {
+        "y": {
+          "field": "share",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "year(datum.date) == 2019 && month(datum.date) == 11"
+        },
+        {
+          "calculate": "format(datum.share, '.0f') + '%'",
+          "as": "lab"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "circle",
+            "size": 55,
+            "opacity": 1
+          },
+          "encoding": {
+            "y": {
+              "field": "share",
+              "type": "quantitative"
+            },
+            "color": {
+              "field": "owner",
+              "type": "nominal",
+              "legend": null
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.owner == 'Foreign investors'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -4,
+            "dy": -14,
+            "fontSize": 13,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "y": {
+              "field": "share",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "lab"
+            },
+            "color": {
+              "field": "owner",
+              "type": "nominal",
+              "legend": null
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.owner == 'Bank Indonesia'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -4,
+            "dy": 16,
+            "fontSize": 13,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "y": {
+              "field": "share",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "lab"
+            },
+            "color": {
+              "field": "owner",
+              "type": "nominal",
+              "legend": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "date",
+              "as": "last"
+            }
+          ]
+        },
+        {
+          "filter": "datum.date >= datum.last"
+        },
+        {
+          "calculate": "datum.owner + ', ' + format(datum.share, '.0f') + '%'",
+          "as": "lab"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 13,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "y": {
+          "field": "share",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "lab"
+        },
+        "color": {
+          "field": "owner",
+          "type": "nominal",
+          "legend": null
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "pivot": "owner",
+          "value": "share",
+          "groupby": [
+            "date"
+          ]
+        }
+      ],
+      "params": [
+        {
+          "name": "hover",
+          "select": {
+            "type": "point",
+            "fields": [
+              "date"
+            ],
+            "nearest": true,
+            "on": "pointerover",
+            "clear": "pointerout"
+          }
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#4b4b3c",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "opacity": {
+          "condition": {
+            "param": "hover",
+            "value": 0.45,
+            "empty": false
+          },
+          "value": 0
+        },
+        "tooltip": [
+          {
+            "field": "date",
+            "type": "temporal",
+            "title": "Month",
+            "format": "%B %Y"
+          },
+          {
+            "field": "Foreign investors",
+            "type": "quantitative",
+            "title": "Foreign investors (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "Bank Indonesia",
+            "type": "quantitative",
+            "title": "Bank Indonesia (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "font": "'Source Sans 3', 'Segoe UI', Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#4b4b3c",
+      "labelFontSize": 12,
+      "domainColor": "#b5b09a",
+      "tickColor": "#b5b09a",
+      "titleColor": "#4b4b3c",
+      "titleFontWeight": "normal",
+      "titleFontSize": 12.5
+    }
+  }
+}

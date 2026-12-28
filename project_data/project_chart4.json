@@ -1,0 +1,545 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Interactive line chart, 2015 to 2025, of the central bank's share of government debt in Indonesia and 11 Asian neighbours and peers. Pakistan's central bank held 23% in 2019 and 5% in 2025, after a 2022 law banned lending to the government. Indonesia's rose from 9% in 2019 to 20% in 2022 and 18% in 2025, three times the next highest. The Philippines rose to 16% in 2020 and fell back to 6%. The others stayed below 8%: India 5%, Thailand 4%, Papua New Guinea 3%, China 2%, Malaysia 1%, Cambodia and Timor-Leste 0%; Vietnam 3% in 2022, its latest year.",
+  "title": {
+    "text": "Among its Asian neighbours and peers, only Indonesia’s central bank stepped in and stayed",
+    "subtitle": [
+      "Central bank’s share of government debt, %. Indonesia, its neighbours and the other large emerging Asian economies.",
+      "Hover over a line to compare it with Indonesia. No usable IMF data for Singapore, Brunei, Laos or Myanmar",
+      "Source: IMF, Sovereign Debt Investor Base for Emerging Markets (Arslanalp and Tsuda), December 2026"
+    ],
+    "anchor": "start",
+    "fontSize": 17,
+    "offset": 14,
+    "color": "#2e2f24",
+    "subtitleColor": "#666",
+    "subtitleFontSize": 13
+  },
+  "width": "container",
+  "height": 360,
+  "padding": {
+    "left": 0,
+    "top": 5,
+    "right": 130,
+    "bottom": 5
+  },
+  "data": {
+    "url": "project_chart4.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "cb_share": "number",
+        "rank": "number",
+        "n": "number",
+        "debt_usd_bn": "number",
+        "label_y": "number"
+      }
+    }
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domain": [
+          2015,
+          2025
+        ],
+        "zero": false,
+        "nice": false
+      },
+      "axis": {
+        "values": [
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "format": "d",
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "cb_share",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domain": [
+          0,
+          25
+        ],
+        "nice": false
+      },
+      "axis": {
+        "values": [
+          0,
+          5,
+          10,
+          15,
+          20
+        ],
+        "labelExpr": "datum.value + '%'",
+        "gridColor": "#ece5d6",
+        "domain": false,
+        "ticks": false
+      }
+    },
+    "detail": {
+      "field": "country",
+      "type": "nominal"
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia' && datum.year == 2015"
+        }
+      ],
+      "mark": {
+        "type": "rect",
+        "color": "#f3ecdd"
+      },
+      "encoding": {
+        "x": {
+          "datum": 2020,
+          "type": "quantitative"
+        },
+        "x2": {
+          "datum": 2022
+        },
+        "y": {
+          "value": 0
+        },
+        "y2": {
+          "value": "height"
+        },
+        "detail": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia' && datum.year == 2015"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "dx": 4,
+        "fontSize": 11.5,
+        "color": "#8a7a55",
+        "text": "Covid-19"
+      },
+      "encoding": {
+        "x": {
+          "datum": 2020,
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 4
+        },
+        "detail": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country != 'Indonesia'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#c9c4b2",
+        "strokeWidth": 1.6
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country != 'Indonesia' && datum.label_y != null"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 11.5,
+        "color": "#8d8a75"
+      },
+      "encoding": {
+        "y": {
+          "field": "label_y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "country"
+        },
+        "opacity": {
+          "condition": {
+            "param": "pick",
+            "value": 0,
+            "empty": false
+          },
+          "value": 1
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Pakistan' && datum.year == 2019"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "dy": -2,
+        "fontSize": 11.5,
+        "color": "#8d8a75",
+        "text": "Pakistan"
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "pick"
+          }
+        },
+        {
+          "filter": "datum.country != 'Indonesia'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#3f6a8a",
+        "strokeWidth": 3
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "pick"
+          }
+        },
+        {
+          "filter": "datum.country != 'Indonesia' && datum.label_y != null"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#3f6a8a"
+      },
+      "encoding": {
+        "y": {
+          "field": "label_y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia' && datum.year >= 2019"
+        }
+      ],
+      "mark": {
+        "type": "area",
+        "color": "#56622f",
+        "opacity": 0.18
+      },
+      "encoding": {
+        "y": {
+          "field": "cb_share",
+          "type": "quantitative"
+        },
+        "y2": {
+          "datum": 9.0
+        },
+        "detail": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia' && datum.year == 2019"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#56622f",
+        "strokeDash": [
+          3,
+          3
+        ],
+        "strokeWidth": 1.2
+      },
+      "encoding": {
+        "x2": {
+          "datum": 2025
+        },
+        "y": {
+          "datum": 9.0
+        },
+        "detail": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia' && datum.year == 2024"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "color": "#56622f",
+        "text": "+9 points since 2019"
+      },
+      "encoding": {
+        "y": {
+          "datum": 12.950000000000001
+        },
+        "detail": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#56622f",
+        "strokeWidth": 4
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia'"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "last"
+            }
+          ],
+          "groupby": [
+            "country"
+          ]
+        },
+        {
+          "filter": "datum.year == datum.last"
+        },
+        {
+          "calculate": "'Indonesia, ' + format(datum.cb_share, '.0f') + '%'",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "color": "#56622f"
+      },
+      "encoding": {
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "pick"
+          }
+        },
+        {
+          "filter": "datum.country != 'Indonesia'"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "last"
+            }
+          ],
+          "groupby": [
+            "country"
+          ]
+        },
+        {
+          "filter": "datum.year == datum.last"
+        },
+        {
+          "calculate": "datum.country + ': ' + format(datum.cb_share, '.1f') + '% in ' + datum.year + ', ' + (datum.rank == 1 ? 'highest' : datum.rank + (datum.rank == 2 ? 'nd' : datum.rank == 3 ? 'rd' : 'th') + ' of ' + datum.n)",
+          "as": "readout"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "top",
+        "fontSize": 14.5,
+        "fontWeight": "bold",
+        "color": "#3f6a8a"
+      },
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width - 4"
+          }
+        },
+        "y": {
+          "value": 6
+        },
+        "text": {
+          "field": "readout"
+        },
+        "detail": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia'"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "last"
+            }
+          ],
+          "groupby": [
+            "country"
+          ]
+        },
+        {
+          "filter": "datum.year == datum.last"
+        },
+        {
+          "calculate": "'Indonesia: ' + format(datum.cb_share, '.1f') + '% in ' + datum.year + ', ' + (datum.rank == 1 ? 'highest' : datum.rank + (datum.rank == 2 ? 'nd' : datum.rank == 3 ? 'rd' : 'th') + ' of ' + datum.n)",
+          "as": "readout"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "top",
+        "fontSize": 14.5,
+        "fontWeight": "bold",
+        "color": "#56622f"
+      },
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width - 4"
+          }
+        },
+        "y": {
+          "value": 27
+        },
+        "text": {
+          "field": "readout"
+        },
+        "detail": null
+      }
+    },
+    {
+      "params": [
+        {
+          "name": "pick",
+          "select": {
+            "type": "point",
+            "fields": [
+              "country"
+            ],
+            "on": "pointerover",
+            "nearest": true,
+            "clear": false
+          },
+          "value": [
+            {
+              "country": "Philippines"
+            }
+          ]
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "size": 70,
+        "opacity": 0
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Country"
+          },
+          {
+            "field": "year",
+            "title": "Year",
+            "format": "d"
+          },
+          {
+            "field": "cb_share",
+            "title": "Central bank share of debt (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "debt_usd_bn",
+            "title": "Government debt (US$ bn)",
+            "format": ",.0f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "font": "'Source Sans 3', 'Segoe UI', Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#4b4b3c",
+      "labelFontSize": 11,
+      "domainColor": "#c9c4ad",
+      "tickColor": "#c9c4ad",
+      "titleColor": "#4b4b3c",
+      "titleFontWeight": "normal",
+      "titleFontSize": 12
+    }
+  }
+}

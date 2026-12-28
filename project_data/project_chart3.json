@@ -1,0 +1,489 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": null
+    },
+    "font": "'Source Sans 3', 'Segoe UI', Arial, sans-serif",
+    "legend": {
+      "labelLimit": 220
+    },
+    "axis": {
+      "labelColor": "#4b4b3c",
+      "labelFontSize": 12,
+      "domainColor": "#b5b09a",
+      "tickColor": "#b5b09a",
+      "titleColor": "#4b4b3c",
+      "titleFontWeight": "normal",
+      "titleFontSize": 12.5
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "project_chart3.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "Date": "date",
+            "share": "number",
+            "place": "number"
+          }
+        }
+      },
+      "mark": {
+        "type": "area",
+        "stroke": "white",
+        "strokeWidth": 0.5
+      },
+      "encoding": {
+        "color": {
+          "field": "owner",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Banks",
+              "Foreign investors",
+              "Bank Indonesia",
+              "Insurers and pension funds",
+              "Mutual funds",
+              "Others"
+            ],
+            "range": [
+              "#c9c4ad",
+              "#96402b",
+              "#56622f",
+              "#dcd8c6",
+              "#e8e4d6",
+              "#f1eee4"
+            ]
+          },
+          "sort": [
+            "Banks",
+            "Foreign investors",
+            "Bank Indonesia",
+            "Insurers and pension funds",
+            "Mutual funds",
+            "Others"
+          ],
+          "title": null,
+          "type": "nominal"
+        },
+        "order": {
+          "field": "place",
+          "type": "quantitative"
+        },
+        "x": {
+          "field": "Date",
+          "type": "temporal",
+          "title": null,
+          "scale": {
+            "domain": [
+              {
+                "year": 2002,
+                "month": 12,
+                "date": 1
+              },
+              {
+                "year": 2026,
+                "month": 12,
+                "date": 31
+              }
+            ]
+          },
+          "axis": {
+            "values": [
+              {
+                "year": 2004,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2006,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2008,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2010,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2012,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2014,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2016,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2018,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2020,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2022,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2024,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2026,
+                "month": 1,
+                "date": 1
+              }
+            ],
+            "format": "%Y",
+            "grid": false,
+            "domain": true,
+            "ticks": true,
+            "labelFontSize": 12
+          }
+        },
+        "y": {
+          "axis": {
+            "values": [
+              0,
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1
+            ],
+            "format": ".0%",
+            "grid": true,
+            "gridColor": "#ece5d6",
+            "domain": true,
+            "ticks": true
+          },
+          "field": "share",
+          "stack": "normalize",
+          "title": null,
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "data-884d2b11de0ade05a5b5209ee180a197"
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#2e2f24",
+        "strokeDash": [
+          5,
+          4
+        ],
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "min",
+          "type": "temporal"
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "data-950821a76ce95bf3ee16c10f59abef87"
+      },
+      "mark": {
+        "type": "text",
+        "color": "#2e2f24",
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "lineBreak": "\n"
+      },
+      "encoding": {
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "Date",
+          "type": "temporal"
+        },
+        "y": {
+          "value": -9
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "Date": "2026-12-22",
+            "mid": 0.0918,
+            "t": "Banks, 18%",
+            "c": "#6f6c5c",
+            "b": "bold"
+          },
+          {
+            "Date": "2026-12-22",
+            "mid": 0.2496,
+            "t": "Foreign investors, 13%",
+            "c": "#96402b",
+            "b": "bold"
+          },
+          {
+            "Date": "2026-12-22",
+            "mid": 0.4447,
+            "t": "Bank Indonesia, 26%",
+            "c": "#56622f",
+            "b": "bold"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 12.5,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "field": "Date",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "mid",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "t"
+        },
+        "color": {
+          "field": "c",
+          "type": "nominal",
+          "scale": null
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "Date": "2026-12-22",
+            "mid": 0.6751,
+            "t": "Insurers and pension funds",
+            "c": "#8d8a75",
+            "b": "normal"
+          },
+          {
+            "Date": "2026-12-22",
+            "mid": 0.7925,
+            "t": "Mutual funds",
+            "c": "#8d8a75",
+            "b": "normal"
+          },
+          {
+            "Date": "2026-12-22",
+            "mid": 0.9044,
+            "t": "Others",
+            "c": "#8d8a75",
+            "b": "normal"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 11.5,
+        "fontWeight": "normal"
+      },
+      "encoding": {
+        "x": {
+          "field": "Date",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "mid",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "t"
+        },
+        "color": {
+          "field": "c",
+          "type": "nominal",
+          "scale": null
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "project_chart3.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "Date": "date",
+            "share": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "pivot": "owner",
+          "value": "share",
+          "groupby": [
+            "Date"
+          ]
+        }
+      ],
+      "params": [
+        {
+          "name": "hover3",
+          "select": {
+            "type": "point",
+            "fields": [
+              "Date"
+            ],
+            "nearest": true,
+            "on": "pointerover",
+            "clear": "pointerout"
+          }
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#2e2f24",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "Date",
+          "type": "temporal"
+        },
+        "opacity": {
+          "condition": {
+            "param": "hover3",
+            "value": 0.5,
+            "empty": false
+          },
+          "value": 0
+        },
+        "tooltip": [
+          {
+            "field": "Date",
+            "type": "temporal",
+            "title": "Month",
+            "format": "%B %Y"
+          },
+          {
+            "field": "Banks",
+            "type": "quantitative",
+            "title": "Banks",
+            "format": ".0%"
+          },
+          {
+            "field": "Foreign investors",
+            "type": "quantitative",
+            "title": "Foreign investors",
+            "format": ".0%"
+          },
+          {
+            "field": "Bank Indonesia",
+            "type": "quantitative",
+            "title": "Bank Indonesia",
+            "format": ".0%"
+          },
+          {
+            "field": "Insurers and pension funds",
+            "type": "quantitative",
+            "title": "Insurers and pension funds",
+            "format": ".0%"
+          },
+          {
+            "field": "Mutual funds",
+            "type": "quantitative",
+            "title": "Mutual funds",
+            "format": ".0%"
+          },
+          {
+            "field": "Others",
+            "type": "quantitative",
+            "title": "Others",
+            "format": ".0%"
+          }
+        ]
+      }
+    }
+  ],
+  "height": 340,
+  "title": {
+    "text": "Four eras of who funds Indonesia: the newest began in 2021",
+    "anchor": "start",
+    "fontSize": 17,
+    "offset": 26,
+    "subtitle": [
+      "Share of rupiah government bonds by owner. Dashed lines: eras found by k-means clustering. Hover to see any month",
+      "Source: DJPPR, Ministry of Finance of Indonesia"
+    ],
+    "subtitleColor": "#666",
+    "subtitleFontSize": 13,
+    "color": "#2e2f24"
+  },
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-884d2b11de0ade05a5b5209ee180a197": [
+      {
+        "min": "2005-07-31T00:00:00"
+      },
+      {
+        "min": "2010-01-29T00:00:00"
+      },
+      {
+        "min": "2021-06-30T00:00:00"
+      }
+    ],
+    "data-950821a76ce95bf3ee16c10f59abef87": [
+      {
+        "Date": "2004-03-31T00:00:00",
+        "label": "Post-Asian\ncrisis"
+      },
+      {
+        "Date": "2007-10-16T00:00:00",
+        "label": "Stabilising"
+      },
+      {
+        "Date": "2015-09-30T00:00:00",
+        "label": "Foreign inflows"
+      },
+      {
+        "Date": "2024-03-26T12:00:00",
+        "label": "Post-pandemic"
+      }
+    ]
+  },
+  "width": "container",
+  "padding": {
+    "left": 0,
+    "top": 5,
+    "right": 140,
+    "bottom": 5
+  }
+}

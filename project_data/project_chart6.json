@@ -1,0 +1,485 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Interactive dot chart of 192 countries' taxes as % of GDP in the latest year, in three rows: advanced economies (median 25%), emerging and developing economies (median 16%), and oil and gas exporters (median 6%). Indonesia collects 10%; only 32 countries collect less. Clicking a dot shows its details; a menu highlights one region.",
+  "title": {
+    "text": "Indonesia collects less tax than four in five countries",
+    "subtitle": [
+      "Taxes as % of GDP, latest year (2022–24). Each dot is a country; lines mark each group’s median. Excludes social security contributions",
+      "Click a dot for details, or use the menu below to highlight a region. Source: IMF World Revenue Longitudinal Data"
+    ],
+    "anchor": "start",
+    "fontSize": 17,
+    "offset": 14,
+    "color": "#2e2f24",
+    "subtitleColor": "#666",
+    "subtitleFontSize": 13
+  },
+  "width": "container",
+  "height": 300,
+  "padding": {
+    "left": 0,
+    "top": 34,
+    "right": 10,
+    "bottom": 5
+  },
+  "params": [
+    {
+      "name": "region",
+      "value": "All regions",
+      "bind": {
+        "input": "select",
+        "options": [
+          "All regions",
+          "ASEAN",
+          "Rest of Asia-Pacific",
+          "Latin America and Caribbean",
+          "Europe and Central Asia",
+          "Middle East and North Africa",
+          "Sub-Saharan Africa",
+          "North America"
+        ],
+        "name": "Highlight a region: "
+      }
+    }
+  ],
+  "data": {
+    "url": "project_chart6.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "tax": "number",
+        "offset": "number",
+        "year": "number"
+      }
+    }
+  },
+  "encoding": {
+    "y": {
+      "field": "group",
+      "type": "nominal",
+      "sort": [
+        "Advanced economies",
+        "Emerging and developing economies",
+        "Oil and gas exporters"
+      ],
+      "title": null,
+      "axis": {
+        "labelFontSize": 12.5,
+        "labelLimit": 170,
+        "ticks": false,
+        "domain": false,
+        "labelPadding": 10,
+        "labelExpr": "datum.value == 'Emerging and developing economies' ? ['Emerging and', 'developing economies'] : datum.value == 'Oil and gas exporters' ? ['Oil and gas', 'exporters'] : ['Advanced', 'economies']"
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "median",
+              "field": "tax",
+              "as": "med"
+            }
+          ],
+          "groupby": [
+            "group"
+          ]
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "tick",
+            "color": "#6f6c5c",
+            "thickness": 1.5,
+            "bandSize": 84,
+            "opacity": 0.9
+          },
+          "encoding": {
+            "x": {
+              "field": "med",
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "calculate": "'Median ' + format(datum.med, '.0f') + '%'",
+              "as": "t"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 4,
+            "dy": -37,
+            "fontSize": 11.5,
+            "color": "#6f6c5c"
+          },
+          "encoding": {
+            "x": {
+              "field": "med",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "t"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "params": [
+        {
+          "name": "picked",
+          "select": {
+            "type": "point",
+            "fields": [
+              "country"
+            ],
+            "on": "click",
+            "clear": "dblclick"
+          },
+          "value": [
+            {
+              "country": "Indonesia"
+            }
+          ]
+        },
+        {
+          "name": "hover6",
+          "select": {
+            "type": "point",
+            "fields": [
+              "country"
+            ],
+            "on": "pointerover",
+            "clear": "pointerout"
+          }
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "opacity": 1,
+        "stroke": "#fdfaf4",
+        "strokeWidth": 0.8,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x": {
+          "field": "tax",
+          "type": "quantitative",
+          "title": "Taxes, % of GDP",
+          "scale": {
+            "domain": [
+              0,
+              48
+            ]
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "datum.value + '%'",
+            "tickCount": 8
+          }
+        },
+        "yOffset": {
+          "field": "offset",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -3.6,
+              3.6
+            ]
+          }
+        },
+        "color": {
+          "condition": [
+            {
+              "test": "datum.country == 'Indonesia'",
+              "value": "#2e2f24"
+            },
+            {
+              "test": "region != 'All regions' && datum.region == region",
+              "value": "#3f6a8a"
+            }
+          ],
+          "value": "#bdb9a5"
+        },
+        "opacity": {
+          "condition": {
+            "test": "datum.country == 'Indonesia' || region == 'All regions' || region != 'All regions' && datum.region == region",
+            "value": 1
+          },
+          "value": 0.25
+        },
+        "size": {
+          "condition": [
+            {
+              "test": "datum.country == 'Indonesia'",
+              "value": 170
+            },
+            {
+              "param": "picked",
+              "value": 150,
+              "empty": false
+            },
+            {
+              "param": "hover6",
+              "value": 120,
+              "empty": false
+            },
+            {
+              "test": "region != 'All regions' && datum.region == region",
+              "value": 80
+            }
+          ],
+          "value": 45
+        },
+        "strokeWidth": {
+          "condition": {
+            "param": "picked",
+            "value": 2.5,
+            "empty": false
+          },
+          "value": 0.8
+        },
+        "stroke": {
+          "condition": {
+            "param": "picked",
+            "value": "#96402b",
+            "empty": false
+          },
+          "value": "#fdfaf4"
+        },
+        "order": {
+          "condition": [
+            {
+              "test": "datum.country == 'Indonesia'",
+              "value": 2
+            },
+            {
+              "test": "region != 'All regions' && datum.region == region",
+              "value": 1
+            }
+          ],
+          "value": 0
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Country"
+          },
+          {
+            "field": "region",
+            "title": "Region"
+          },
+          {
+            "field": "tax",
+            "title": "Taxes, % of GDP",
+            "format": ".1f"
+          },
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "coverage",
+            "title": "Covers"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'United States' || datum.country == 'United Kingdom' || datum.country == 'Saudi Arabia' || datum.country == 'Brazil'"
+        },
+        {
+          "filter": "region == 'All regions'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -9,
+        "fontSize": 11.5,
+        "color": "#6f6c5c"
+      },
+      "encoding": {
+        "x": {
+          "field": "tax",
+          "type": "quantitative",
+          "title": "Taxes, % of GDP",
+          "scale": {
+            "domain": [
+              0,
+              48
+            ]
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "datum.value + '%'",
+            "tickCount": 8
+          }
+        },
+        "yOffset": {
+          "field": "offset",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -3.6,
+              3.6
+            ]
+          }
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "(datum.country == 'Philippines' || datum.country == 'Korea' || datum.country == 'Japan')"
+        },
+        {
+          "filter": "region == 'All regions'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": 11,
+        "fontSize": 11.5,
+        "color": "#6f6c5c"
+      },
+      "encoding": {
+        "x": {
+          "field": "tax",
+          "type": "quantitative",
+          "title": "Taxes, % of GDP",
+          "scale": {
+            "domain": [
+              0,
+              48
+            ]
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "datum.value + '%'",
+            "tickCount": 8
+          }
+        },
+        "yOffset": {
+          "field": "offset",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -3.6,
+              3.6
+            ]
+          }
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -13,
+        "fontSize": 13.5,
+        "fontWeight": "bold",
+        "color": "#2e2f24"
+      },
+      "encoding": {
+        "x": {
+          "field": "tax",
+          "type": "quantitative",
+          "title": "Taxes, % of GDP",
+          "scale": {
+            "domain": [
+              0,
+              48
+            ]
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "datum.value + '%'",
+            "tickCount": 8
+          }
+        },
+        "yOffset": {
+          "field": "offset",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -3.6,
+              3.6
+            ]
+          }
+        },
+        "text": {
+          "value": "Indonesia, 10%"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "picked",
+            "empty": false
+          }
+        },
+        {
+          "calculate": "datum.country + ': taxes ' + format(datum.tax, '.1f') + '% of GDP in ' + datum.year + ' (' + datum.region + '; ' + (datum.coverage == 'General government' ? 'general' : 'central') + ' government)'",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "color": "#96402b"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "value": -10
+        },
+        "yOffset": null,
+        "text": {
+          "field": "t"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "'Source Sans 3', 'Segoe UI', Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#4b4b3c",
+      "labelFontSize": 12,
+      "domainColor": "#b5b09a",
+      "tickColor": "#b5b09a",
+      "titleColor": "#4b4b3c",
+      "titleFontWeight": "normal",
+      "titleFontSize": 12.5
+    }
+  }
+}

@@ -1,0 +1,193 @@
+country,group,region,tax,year,coverage,offset
+Libya,Oil and gas exporters,Middle East and North Africa,1.2,2024,Central government,0.0
+Kuwait,Oil and gas exporters,Middle East and North Africa,1.4,2024,Central government,1.0
+Iraq,Oil and gas exporters,Middle East and North Africa,1.7,2024,Central government,-1.0
+Sudan,Emerging and developing economies,Sub-Saharan Africa,2.0,2024,Central government,0.0
+Yemen,Oil and gas exporters,Middle East and North Africa,2.0,2024,General government,0.0
+Somalia,Emerging and developing economies,Sub-Saharan Africa,2.2,2024,Central government,1.0
+Nigeria,Oil and gas exporters,Sub-Saharan Africa,3.4,2024,General government,0.0
+Qatar,Oil and gas exporters,Middle East and North Africa,3.8,2024,General government,1.0
+Bahrain,Oil and gas exporters,Middle East and North Africa,4.4,2024,Central government,0.0
+Oman,Oil and gas exporters,Middle East and North Africa,4.4,2024,Central government,1.0
+South Sudan,Oil and gas exporters,Sub-Saharan Africa,4.8,2024,Central government,-1.0
+Haiti,Emerging and developing economies,Latin America and Caribbean,5.0,2024,Central government,0.0
+Iran,Oil and gas exporters,Middle East and North Africa,5.2,2024,Central government,0.0
+Equatorial Guinea,Oil and gas exporters,Sub-Saharan Africa,5.5,2024,Central government,1.0
+Myanmar,Emerging and developing economies,ASEAN,5.6,2024,General government,0.0
+Angola,Oil and gas exporters,Sub-Saharan Africa,5.6,2024,General government,-1.0
+Brunei Darussalam,Oil and gas exporters,ASEAN,6.1,2024,Central government,0.0
+Ethiopia,Emerging and developing economies,Sub-Saharan Africa,6.2,2024,General government,0.0
+Sierra Leone,Emerging and developing economies,Sub-Saharan Africa,6.4,2024,Central government,1.0
+Panama,Emerging and developing economies,Latin America and Caribbean,6.7,2024,Central government,-1.0
+Niger,Emerging and developing economies,Sub-Saharan Africa,6.9,2024,Central government,0.0
+Saudi Arabia,Oil and gas exporters,Middle East and North Africa,7.2,2024,Central government,0.0
+Chad,Oil and gas exporters,Sub-Saharan Africa,7.4,2024,General government,1.0
+Bangladesh,Emerging and developing economies,Rest of Asia-Pacific,7.4,2024,Central government,1.0
+Central African Republic,Emerging and developing economies,Sub-Saharan Africa,7.8,2024,General government,0.0
+Guyana,Emerging and developing economies,Latin America and Caribbean,8.2,2024,Central government,1.0
+Guinea-Bissau,Emerging and developing economies,Sub-Saharan Africa,8.8,2024,Central government,0.0
+Comoros,Emerging and developing economies,Sub-Saharan Africa,8.9,2024,Central government,1.0
+Timor-Leste,Oil and gas exporters,ASEAN,9.1,2024,Central government,0.0
+Algeria,Oil and gas exporters,Middle East and North Africa,9.4,2024,Central government,1.0
+DR Congo,Emerging and developing economies,Sub-Saharan Africa,9.8,2024,General government,0.0
+Pakistan,Emerging and developing economies,Rest of Asia-Pacific,9.9,2024,General government,1.0
+Indonesia,Emerging and developing economies,ASEAN,10.1,2024,General government,-1.0
+Lebanon,Emerging and developing economies,Middle East and North Africa,10.3,2024,Central government,2.0
+Congo,Oil and gas exporters,Sub-Saharan Africa,10.6,2024,Central government,0.0
+São Tomé and Príncipe,Emerging and developing economies,Sub-Saharan Africa,10.8,2024,Central government,0.0
+Bhutan,Emerging and developing economies,Rest of Asia-Pacific,10.8,2024,Central government,1.0
+Afghanistan,Emerging and developing economies,Rest of Asia-Pacific,10.9,2024,Central government,-1.0
+Djibouti,Emerging and developing economies,Middle East and North Africa,11.0,2024,Central government,2.0
+Gambia,Emerging and developing economies,Sub-Saharan Africa,11.1,2024,Central government,-2.0
+Madagascar,Emerging and developing economies,Sub-Saharan Africa,11.3,2024,Central government,0.0
+Paraguay,Emerging and developing economies,Latin America and Caribbean,11.4,2024,Central government,3.0
+Zimbabwe,Emerging and developing economies,Sub-Saharan Africa,11.6,2024,Central government,1.0
+Liberia,Emerging and developing economies,Sub-Saharan Africa,11.6,2024,Central government,-1.0
+Egypt,Emerging and developing economies,Middle East and North Africa,11.7,2024,Central government,2.0
+Guatemala,Emerging and developing economies,Latin America and Caribbean,11.8,2024,Central government,-2.0
+Turkmenistan,Oil and gas exporters,Europe and Central Asia,11.9,2024,General government,0.0
+Tanzania,Emerging and developing economies,Sub-Saharan Africa,11.9,2024,General government,-3.0
+Papua New Guinea,Emerging and developing economies,Rest of Asia-Pacific,12.1,2024,Central government,0.0
+Burundi,Emerging and developing economies,Sub-Saharan Africa,12.1,2024,Central government,1.0
+Guinea,Emerging and developing economies,Sub-Saharan Africa,12.3,2024,Central government,-1.0
+Laos,Emerging and developing economies,ASEAN,12.4,2024,General government,2.0
+Sri Lanka,Emerging and developing economies,Rest of Asia-Pacific,12.4,2024,Central government,-2.0
+Malaysia,Emerging and developing economies,ASEAN,12.5,2024,Central government,3.0
+Cambodia,Emerging and developing economies,ASEAN,12.5,2024,General government,-3.0
+Cameroon,Emerging and developing economies,Sub-Saharan Africa,12.7,2024,General government,0.0
+Uganda,Emerging and developing economies,Sub-Saharan Africa,12.9,2024,Central government,1.0
+Kenya,Emerging and developing economies,Sub-Saharan Africa,12.9,2024,Central government,-1.0
+Vietnam,Emerging and developing economies,ASEAN,13.0,2024,General government,2.0
+China,Emerging and developing economies,Rest of Asia-Pacific,13.0,2024,General government,-2.0
+Costa Rica,Emerging and developing economies,Latin America and Caribbean,13.2,2024,Central government,3.0
+Korea,Advanced economies,Rest of Asia-Pacific,13.2,2024,General government,0.0
+Benin,Emerging and developing economies,Sub-Saharan Africa,13.2,2024,Central government,-3.0
+Gabon,Oil and gas exporters,Sub-Saharan Africa,13.3,2024,Central government,0.0
+Ghana,Emerging and developing economies,Sub-Saharan Africa,13.3,2024,Central government,0.0
+Côte d'Ivoire,Emerging and developing economies,Sub-Saharan Africa,13.6,2024,Central government,1.0
+Uzbekistan,Emerging and developing economies,Europe and Central Asia,13.6,2024,General government,-1.0
+Ecuador,Emerging and developing economies,Latin America and Caribbean,13.6,2024,General government,2.0
+Rwanda,Emerging and developing economies,Sub-Saharan Africa,13.8,2024,Central government,-2.0
+Vanuatu,Emerging and developing economies,Rest of Asia-Pacific,13.9,2024,Central government,0.0
+Marshall Islands,Emerging and developing economies,Rest of Asia-Pacific,13.9,2024,General government,3.0
+Malawi,Emerging and developing economies,Sub-Saharan Africa,14.1,2024,Central government,-3.0
+Hong Kong,Advanced economies,Rest of Asia-Pacific,14.2,2024,Central government,0.0
+Peru,Emerging and developing economies,Latin America and Caribbean,14.3,2024,General government,1.0
+Singapore,Advanced economies,ASEAN,14.3,2024,Central government,1.0
+Dominican Republic,Emerging and developing economies,Latin America and Caribbean,14.5,2024,Central government,0.0
+Liechtenstein,Emerging and developing economies,Europe and Central Asia,14.5,2024,General government,-1.0
+Togo,Emerging and developing economies,Sub-Saharan Africa,14.9,2024,General government,1.0
+St. Kitts and Nevis,Emerging and developing economies,Latin America and Caribbean,15.2,2024,Central government,0.0
+Mauritania,Emerging and developing economies,Sub-Saharan Africa,15.3,2024,Central government,-1.0
+Philippines,Emerging and developing economies,ASEAN,15.4,2024,General government,2.0
+Jordan,Emerging and developing economies,Middle East and North Africa,15.4,2024,Central government,-2.0
+Antigua and Barbuda,Emerging and developing economies,Latin America and Caribbean,15.6,2024,General government,1.0
+Mexico,Emerging and developing economies,Latin America and Caribbean,15.7,2024,Central government,3.0
+Mali,Emerging and developing economies,Sub-Saharan Africa,15.8,2024,Central government,0.0
+Andorra,Advanced economies,Europe and Central Asia,15.8,2024,General government,0.0
+Thailand,Emerging and developing economies,ASEAN,15.9,2024,General government,-1.0
+Kazakhstan,Emerging and developing economies,Europe and Central Asia,16.0,2024,General government,2.0
+Romania,Emerging and developing economies,Europe and Central Asia,16.4,2024,General government,0.0
+Nepal,Emerging and developing economies,Rest of Asia-Pacific,16.4,2024,General government,1.0
+Micronesia,Emerging and developing economies,Rest of Asia-Pacific,16.5,2024,General government,-2.0
+Türkiye,Emerging and developing economies,Europe and Central Asia,16.6,2024,General government,-1.0
+Tuvalu,Emerging and developing economies,Rest of Asia-Pacific,17.0,2024,General government,0.0
+Tajikistan,Emerging and developing economies,Europe and Central Asia,17.1,2024,General government,1.0
+Zambia,Emerging and developing economies,Sub-Saharan Africa,17.2,2024,Central government,-1.0
+Bahamas,Emerging and developing economies,Latin America and Caribbean,17.3,2024,General government,2.0
+Kiribati,Emerging and developing economies,Rest of Asia-Pacific,17.5,2024,Central government,-2.0
+Honduras,Emerging and developing economies,Latin America and Caribbean,17.5,2024,Central government,3.0
+San Marino,Advanced economies,Europe and Central Asia,17.6,2024,Central government,0.0
+Azerbaijan,Oil and gas exporters,Europe and Central Asia,17.8,2024,Central government,0.0
+Bolivia,Emerging and developing economies,Latin America and Caribbean,17.8,2024,General government,0.0
+India,Emerging and developing economies,Rest of Asia-Pacific,18.1,2024,General government,1.0
+Uruguay,Emerging and developing economies,Latin America and Caribbean,18.2,2024,General government,-1.0
+Senegal,Emerging and developing economies,Sub-Saharan Africa,18.2,2024,Central government,2.0
+United Arab Emirates,Oil and gas exporters,Middle East and North Africa,18.2,2024,General government,1.0
+Burkina Faso,Emerging and developing economies,Sub-Saharan Africa,18.8,2024,Central government,0.0
+Czech Republic,Advanced economies,Europe and Central Asia,18.9,2024,General government,0.0
+North Macedonia,Emerging and developing economies,Europe and Central Asia,18.9,2024,General government,1.0
+Suriname,Emerging and developing economies,Latin America and Caribbean,18.9,2024,Central government,-1.0
+Russia,Emerging and developing economies,Europe and Central Asia,19.2,2024,General government,2.0
+Nauru,Emerging and developing economies,Rest of Asia-Pacific,19.4,2024,General government,0.0
+Cabo Verde,Emerging and developing economies,Sub-Saharan Africa,19.4,2024,General government,1.0
+United States,Advanced economies,North America,19.5,2024,General government,0.0
+Slovak Republic,Advanced economies,Europe and Central Asia,19.6,2024,General government,1.0
+Chile,Emerging and developing economies,Latin America and Caribbean,19.6,2024,General government,-1.0
+St. Lucia,Emerging and developing economies,Latin America and Caribbean,19.7,2024,Central government,2.0
+Albania,Emerging and developing economies,Europe and Central Asia,19.8,2024,General government,-2.0
+Switzerland,Advanced economies,Europe and Central Asia,20.0,2024,General government,-1.0
+Japan,Advanced economies,Rest of Asia-Pacific,20.2,2024,General government,0.0
+Mozambique,Emerging and developing economies,Sub-Saharan Africa,20.3,2024,General government,0.0
+Ireland,Advanced economies,Europe and Central Asia,20.5,2024,General government,1.0
+Morocco,Emerging and developing economies,Middle East and North Africa,20.8,2024,Central government,1.0
+Nicaragua,Emerging and developing economies,Latin America and Caribbean,20.9,2024,General government,0.0
+Aruba,Emerging and developing economies,Latin America and Caribbean,21.0,2024,General government,-1.0
+Moldova,Emerging and developing economies,Europe and Central Asia,21.1,2024,General government,2.0
+Solomon Islands,Emerging and developing economies,Rest of Asia-Pacific,21.4,2024,Central government,1.0
+Slovenia,Advanced economies,Europe and Central Asia,21.5,2024,General government,0.0
+El Salvador,Emerging and developing economies,Latin America and Caribbean,21.6,2024,Central government,0.0
+Palau,Emerging and developing economies,Rest of Asia-Pacific,21.7,2024,Central government,-1.0
+Kyrgyz Republic,Emerging and developing economies,Europe and Central Asia,21.8,2024,General government,2.0
+Trinidad and Tobago,Emerging and developing economies,Latin America and Caribbean,21.8,2024,Central government,-2.0
+Tonga,Emerging and developing economies,Rest of Asia-Pacific,22.0,2024,General government,1.0
+Poland,Emerging and developing economies,Europe and Central Asia,22.2,2024,General government,0.0
+Dominica,Emerging and developing economies,Latin America and Caribbean,22.3,2024,Central government,-1.0
+Fiji,Emerging and developing economies,Rest of Asia-Pacific,22.3,2024,Central government,3.0
+Lithuania,Advanced economies,Europe and Central Asia,22.3,2024,General government,0.0
+Botswana,Emerging and developing economies,Sub-Saharan Africa,22.4,2024,Central government,2.0
+Armenia,Emerging and developing economies,Europe and Central Asia,22.4,2024,Central government,-2.0
+Bosnia and Herzegovina,Emerging and developing economies,Europe and Central Asia,22.6,2024,General government,1.0
+Latvia,Advanced economies,Europe and Central Asia,22.8,2024,General government,1.0
+Argentina,Emerging and developing economies,Latin America and Caribbean,22.8,2024,General government,0.0
+Estonia,Advanced economies,Europe and Central Asia,22.9,2024,General government,-1.0
+Germany,Advanced economies,Europe and Central Asia,23.0,2024,General government,0.0
+Colombia,Emerging and developing economies,Latin America and Caribbean,23.0,2024,Central government,-1.0
+Malta,Advanced economies,Europe and Central Asia,23.1,2024,General government,2.0
+Mauritius,Emerging and developing economies,Sub-Saharan Africa,23.1,2024,General government,2.0
+Belize,Emerging and developing economies,Latin America and Caribbean,23.2,2024,Central government,1.0
+Serbia,Emerging and developing economies,Europe and Central Asia,23.5,2024,General government,0.0
+Lesotho,Emerging and developing economies,Sub-Saharan Africa,23.5,2024,General government,-2.0
+St. Vincent and the Grenadines,Emerging and developing economies,Latin America and Caribbean,23.6,2024,Central government,3.0
+Grenada,Emerging and developing economies,Latin America and Caribbean,23.6,2024,Central government,-1.0
+Mongolia,Emerging and developing economies,Rest of Asia-Pacific,23.9,2024,Central government,1.0
+Spain,Advanced economies,Europe and Central Asia,23.9,2024,General government,0.0
+Samoa,Emerging and developing economies,Rest of Asia-Pacific,24.1,2024,Central government,0.0
+Maldives,Emerging and developing economies,Rest of Asia-Pacific,24.3,2024,Central government,-1.0
+Hungary,Emerging and developing economies,Europe and Central Asia,24.7,2024,General government,0.0
+Georgia,Emerging and developing economies,Europe and Central Asia,24.9,2024,General government,1.0
+Portugal,Advanced economies,Europe and Central Asia,24.9,2024,General government,0.0
+Israel,Advanced economies,Middle East and North Africa,24.9,2024,General government,1.0
+South Africa,Emerging and developing economies,Sub-Saharan Africa,25.2,2024,General government,0.0
+Tunisia,Emerging and developing economies,Middle East and North Africa,25.3,2024,Central government,-1.0
+Cyprus,Advanced economies,Europe and Central Asia,25.3,2024,General government,-1.0
+Brazil,Emerging and developing economies,Latin America and Caribbean,25.6,2024,General government,1.0
+West Bank and Gaza,Emerging and developing economies,Middle East and North Africa,25.6,2024,Central government,2.0
+Jamaica,Emerging and developing economies,Latin America and Caribbean,25.6,2024,Central government,-2.0
+Macao,Advanced economies,Rest of Asia-Pacific,25.9,2024,General government,0.0
+Netherlands,Advanced economies,Europe and Central Asia,26.5,2024,General government,0.0
+Kosovo,Emerging and developing economies,Europe and Central Asia,27.1,2024,General government,0.0
+Croatia,Advanced economies,Europe and Central Asia,27.2,2024,General government,0.0
+Belarus,Emerging and developing economies,Europe and Central Asia,27.2,2024,General government,1.0
+Seychelles,Emerging and developing economies,Sub-Saharan Africa,27.4,2024,Central government,-1.0
+Ukraine,Emerging and developing economies,Europe and Central Asia,27.4,2024,General government,2.0
+Barbados,Emerging and developing economies,Latin America and Caribbean,27.7,2024,Central government,0.0
+Greece,Advanced economies,Europe and Central Asia,27.8,2024,General government,0.0
+Austria,Advanced economies,Europe and Central Asia,28.3,2024,General government,1.0
+United Kingdom,Advanced economies,Europe and Central Asia,28.5,2024,General government,0.0
+France,Advanced economies,Europe and Central Asia,28.7,2024,General government,-1.0
+Montenegro,Emerging and developing economies,Europe and Central Asia,29.0,2024,General government,0.0
+Australia,Advanced economies,Rest of Asia-Pacific,29.4,2024,General government,0.0
+Canada,Advanced economies,North America,29.5,2024,General government,1.0
+Belgium,Advanced economies,Europe and Central Asia,29.6,2024,General government,-1.0
+Italy,Advanced economies,Europe and Central Asia,29.6,2024,General government,2.0
+Finland,Advanced economies,Europe and Central Asia,30.4,2024,General government,0.0
+Luxembourg,Advanced economies,Europe and Central Asia,30.6,2024,General government,1.0
+Eswatini,Emerging and developing economies,Sub-Saharan Africa,30.7,2024,Central government,0.0
+Norway,Advanced economies,Europe and Central Asia,31.3,2024,General government,0.0
+New Zealand,Advanced economies,Rest of Asia-Pacific,32.6,2024,General government,0.0
+Iceland,Advanced economies,Europe and Central Asia,33.4,2024,General government,0.0
+Namibia,Emerging and developing economies,Sub-Saharan Africa,35.3,2024,Central government,0.0
+Sweden,Advanced economies,Europe and Central Asia,38.7,2024,General government,0.0
+Bulgaria,Emerging and developing economies,Europe and Central Asia,38.8,2024,General government,0.0
+Denmark,Advanced economies,Europe and Central Asia,45.3,2024,General government,0.0

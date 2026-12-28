@@ -144,3 +144,11 @@ figcaption, .source { font-size: 0.9rem; margin-top: 8px; }
 .compare .highlight td, .compare .highlight th { border-top: 2px solid var(--olive); }
 .takeaway { font-weight: 700; color: var(--ink); }
 @media (max-width: 600px) { .compare { font-size: 0.9rem; } .compare th, .compare td { padding: 8px; } }
+
+/* Menus under interactive charts (Vega-Lite bindings) */
+.chart .vega-bindings { margin-top: 8px; }
+.chart .vega-bind { font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif; font-size: 0.95rem; color: var(--text); }
+.chart .vega-bind-name { font-weight: 700; color: var(--ink); margin-right: 6px; }
+.chart .vega-bind select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line);
+                           border-radius: 4px; padding: 4px 8px; cursor: pointer; }
+.chart .vega-bind select:focus { outline: 2px solid var(--olive); outline-offset: 1px; }
