@@ -104,7 +104,7 @@ figcaption, .source { font-size: 0.9rem; margin-top: 8px; }
 
 /* ---------- Project page (added for the final project) ---------- */
 /* One reading column: text up to 64 characters wide, charts a little wider */
-.story { max-width: 780px; margin: 0 auto; }
+.story { max-width: 900px; margin: 0 auto; }
 .opening { padding: 44px 0 12px; }
 .standfirst { font-size: 1.25rem; line-height: 1.45; color: var(--ink); margin: 0 0 14px; }
 .byline { font-size: 0.95rem; margin: 0 0 28px; }
@@ -155,3 +155,10 @@ figcaption, .source { font-size: 0.9rem; margin-top: 8px; }
 
 /* Project page: centred column and a slightly smaller headline */
 .story .opening h1 { font-size: clamp(1.8rem, 3.2vw, 2.45rem); line-height: 1.2; }
+
+/* Project page: text spans the same width as the charts (like a single newspaper column) */
+.story p, .story li, .story .notes p, .story .notes li { max-width: none; }
+.story .data-box { background: var(--shade); border-radius: 4px; padding: 22px 26px; margin: 28px 0 8px; }
+.story .data-box h3 { margin: 0 0 10px; font-size: 1.25rem; }
+.story .data-box p { margin: 0 0 10px; }
+.story .data-box p:last-child { margin-bottom: 0; }

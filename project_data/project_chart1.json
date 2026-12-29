@@ -15,11 +15,11 @@
     "subtitleFontSize": 13
   },
   "width": "container",
-  "height": 340,
+  "height": 360,
   "padding": {
     "left": 0,
     "top": 5,
-    "right": 140,
+    "right": 12,
     "bottom": 5
   },
   "data": {
@@ -352,27 +352,66 @@
           "as": "lab"
         }
       ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "dx": 8,
-        "fontSize": 13,
-        "fontWeight": "bold"
-      },
-      "encoding": {
-        "y": {
-          "field": "share",
-          "type": "quantitative"
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.owner == 'Bank Indonesia'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -2,
+            "dy": -14,
+            "fontSize": 13,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "y": {
+              "field": "share",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "lab"
+            },
+            "color": {
+              "field": "owner",
+              "type": "nominal",
+              "legend": null
+            }
+          }
         },
-        "text": {
-          "field": "lab"
-        },
-        "color": {
-          "field": "owner",
-          "type": "nominal",
-          "legend": null
+        {
+          "transform": [
+            {
+              "filter": "datum.owner == 'Foreign investors'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -2,
+            "dy": 18,
+            "fontSize": 13,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "y": {
+              "field": "share",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "lab"
+            },
+            "color": {
+              "field": "owner",
+              "type": "nominal",
+              "legend": null
+            }
+          }
         }
-      }
+      ]
     },
     {
       "transform": [

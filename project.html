@@ -37,6 +37,11 @@
         <p>Foreign selling makes the news, but what replaces it matters just as much. When the central bank buys government bonds, it creates new money to fund the government. That helps in an emergency. If it lasts, it could raise inflation and leave less room to act in the next crisis.</p>
 
         <p>This page asks who lends to Indonesia’s government now, whether that is unusual in Asia, and what would make Indonesia safer next time.</p>
+        <div class="data-box">
+            <h3>The data</h3>
+            <p>Indonesia’s figures come from the Ministry of Finance’s debt office (DJPPR), which publishes who owns the government’s tradable rupiah bonds; I combined its files from 2002 to December 2026. Comparisons with other countries use the IMF’s Sovereign Debt Investor Base for Emerging Markets and its World Revenue Longitudinal Data.</p>
+            <p>I cleaned and combined the data in Python (pandas) and drew the charts in Vega-Lite. Notes for replication sit under each chart, and all code and data are in the <a href="https://github.com/wedantapramarta/wedantapramarta.github.io/tree/main/project_data">repository</a>.</p>
+        </div>
 
 
         <!-- ============ CHART 1: foreign investors and Bank Indonesia ============ -->
@@ -50,7 +55,7 @@
 
             <p>At the end of 2019, foreign investors held 39% of Indonesia’s rupiah government bonds and Bank Indonesia 10%. In March 2020 alone, foreigners sold Rp 121 trillion while the central bank bought Rp 76 trillion. By March 2021, the central bank held more than all foreign investors combined.</p>
 
-            <p>Six years on, neither line has gone back. Shares tell only part of the story, though, because the debt itself more than doubled; a later chart shows the amounts in rupiah.</p>
+            <p>Six years on, neither line has gone back. Foreign investors did not sell everything, though: they still hold nearly 90% as many rupiah bonds as in 2019. Their share fell because the debt more than doubled, and the central bank and local investors bought most of the new bonds.</p>
 
             <details class="notes">
                 <summary>Notes for replication</summary>
@@ -73,7 +78,7 @@
                 <figcaption>Click a circle for its details, or pick a region in the menu under the chart.</figcaption>
             </figure>
 
-            <p>Four of 61 emerging markets went much further than the rest.</p>
+            <p>Each circle is an emerging market. Further left means foreign investors held a smaller share of its government debt in 2025 than in 2019; higher up means its central bank held a larger one. Most countries cluster near the middle, where little changed. The shaded corner is where foreigners left and the central bank filled the gap, and four of 61 went much further into it than the rest.</p>
 
             <div class="table-wrap">
                 <table class="compare">
@@ -207,6 +212,7 @@
             <h2>What would make Indonesia safer next time</h2>
             <p>Indonesia is not in crisis. But since Covid its central bank has become a lender the government relies on, and few emerging markets have gone as far.</p>
             <p>Three steps would help. Collect more tax, so the government needs to borrow less. Let Bank Indonesia step back gradually, so it has room to act in the next crisis. And grow pension funds and insurers, the local lenders that stay when foreigners leave.</p>
+            <p>This analysis has limits. Ownership data show who holds the debt, not why: much of Bank Indonesia’s buying began as an emergency agreement with the government in 2020. The IMF’s 2025 figures are preliminary, and the comparisons put very different economies side by side. A fuller study would add interest costs and inflation.</p>
             <p>None of this is easy: Indonesia has tried to raise tax for years. But the longer the central bank stays in, the harder it will be to step out.</p>
         </section>
 

@@ -16,11 +16,11 @@
     "subtitleFontSize": 13
   },
   "width": "container",
-  "height": 360,
+  "height": 380,
   "padding": {
     "left": 0,
     "top": 5,
-    "right": 130,
+    "right": 108,
     "bottom": 5
   },
   "data": {
@@ -139,7 +139,7 @@
         "align": "left",
         "baseline": "top",
         "dx": 4,
-        "fontSize": 11.5,
+        "fontSize": 11,
         "color": "#8a7a55",
         "text": "Covid-19"
       },
@@ -176,7 +176,7 @@
         "type": "text",
         "align": "left",
         "dx": 7,
-        "fontSize": 11.5,
+        "fontSize": 11,
         "color": "#8d8a75"
       },
       "encoding": {
@@ -208,7 +208,7 @@
         "align": "left",
         "dx": 7,
         "dy": -2,
-        "fontSize": 11.5,
+        "fontSize": 11,
         "color": "#8d8a75",
         "text": "Pakistan"
       }

@@ -237,29 +237,30 @@
             "Date": "2026-12-22",
             "mid": 0.0918,
             "t": "Banks, 18%",
-            "c": "#6f6c5c",
+            "c": "#2e2f24",
             "b": "bold"
           },
           {
             "Date": "2026-12-22",
             "mid": 0.2496,
             "t": "Foreign investors, 13%",
-            "c": "#96402b",
+            "c": "#ffffff",
             "b": "bold"
           },
           {
             "Date": "2026-12-22",
             "mid": 0.4447,
             "t": "Bank Indonesia, 26%",
-            "c": "#56622f",
+            "c": "#ffffff",
             "b": "bold"
           }
         ]
       },
       "mark": {
         "type": "text",
-        "align": "left",
-        "dx": 8,
+        "align": "right",
+        "baseline": "middle",
+        "dx": -8,
         "fontSize": 12.5,
         "fontWeight": "bold"
       },
@@ -289,29 +290,23 @@
             "Date": "2026-12-22",
             "mid": 0.6751,
             "t": "Insurers and pension funds",
-            "c": "#8d8a75",
-            "b": "normal"
-          },
-          {
-            "Date": "2026-12-22",
-            "mid": 0.7925,
-            "t": "Mutual funds",
-            "c": "#8d8a75",
+            "c": "#4b4b3c",
             "b": "normal"
           },
           {
             "Date": "2026-12-22",
             "mid": 0.9044,
             "t": "Others",
-            "c": "#8d8a75",
+            "c": "#4b4b3c",
             "b": "normal"
           }
         ]
       },
       "mark": {
         "type": "text",
-        "align": "left",
-        "dx": 8,
+        "align": "right",
+        "baseline": "middle",
+        "dx": -8,
         "fontSize": 11.5,
         "fontWeight": "normal"
       },
@@ -433,7 +428,7 @@
       }
     }
   ],
-  "height": 340,
+  "height": 360,
   "title": {
     "text": "Four eras of who funds Indonesia: the newest began in 2021",
     "anchor": "start",
@@ -483,7 +478,7 @@
   "padding": {
     "left": 0,
     "top": 5,
-    "right": 140,
+    "right": 12,
     "bottom": 5
   }
 }
