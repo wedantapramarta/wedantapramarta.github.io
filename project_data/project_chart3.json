@@ -176,7 +176,9 @@
             "grid": true,
             "gridColor": "#ece5d6",
             "domain": true,
-            "ticks": true
+            "ticks": true,
+            "minExtent": 36,
+            "maxExtent": 36
           },
           "field": "share",
           "stack": "normalize",
@@ -233,34 +235,64 @@
     {
       "data": {
         "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "opacity": 0,
+        "strokeWidth": 0
+      },
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width + 136"
+          }
+        },
+        "y": {
+          "value": 0
+        },
+        "y2": {
+          "value": 1
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
           {
             "Date": "2026-12-22",
             "mid": 0.0918,
-            "t": "Banks, 18%",
-            "c": "#2e2f24",
-            "b": "bold"
+            "t": "Banks\n18%",
+            "c": "#6f6c5c",
+            "b": "bold",
+            "y": 0.0918
           },
           {
             "Date": "2026-12-22",
             "mid": 0.2496,
-            "t": "Foreign investors, 13%",
-            "c": "#ffffff",
-            "b": "bold"
+            "t": "Foreign investors\n13%",
+            "c": "#96402b",
+            "b": "bold",
+            "y": 0.2496
           },
           {
             "Date": "2026-12-22",
             "mid": 0.4447,
-            "t": "Bank Indonesia, 26%",
-            "c": "#ffffff",
-            "b": "bold"
+            "t": "Bank Indonesia\n26%",
+            "c": "#56622f",
+            "b": "bold",
+            "y": 0.4447
           }
         ]
       },
       "mark": {
         "type": "text",
-        "align": "right",
+        "align": "left",
         "baseline": "middle",
-        "dx": -8,
+        "dx": 8,
+        "lineBreak": "\n",
+        "lineHeight": 14,
         "fontSize": 12.5,
         "fontWeight": "bold"
       },
@@ -270,7 +302,7 @@
           "type": "temporal"
         },
         "y": {
-          "field": "mid",
+          "field": "y",
           "type": "quantitative"
         },
         "text": {
@@ -289,24 +321,36 @@
           {
             "Date": "2026-12-22",
             "mid": 0.6751,
-            "t": "Insurers and pension funds",
-            "c": "#4b4b3c",
-            "b": "normal"
+            "t": "Insurers and\npension funds",
+            "c": "#8d8a75",
+            "b": "normal",
+            "y": 0.6751
+          },
+          {
+            "Date": "2026-12-22",
+            "mid": 0.7925,
+            "t": "Mutual funds",
+            "c": "#8d8a75",
+            "b": "normal",
+            "y": 0.7925
           },
           {
             "Date": "2026-12-22",
             "mid": 0.9044,
             "t": "Others",
-            "c": "#4b4b3c",
-            "b": "normal"
+            "c": "#8d8a75",
+            "b": "normal",
+            "y": 0.9044
           }
         ]
       },
       "mark": {
         "type": "text",
-        "align": "right",
+        "align": "left",
         "baseline": "middle",
-        "dx": -8,
+        "dx": 8,
+        "lineBreak": "\n",
+        "lineHeight": 14,
         "fontSize": 11.5,
         "fontWeight": "normal"
       },
@@ -316,7 +360,7 @@
           "type": "temporal"
         },
         "y": {
-          "field": "mid",
+          "field": "y",
           "type": "quantitative"
         },
         "text": {
@@ -478,7 +522,7 @@
   "padding": {
     "left": 0,
     "top": 5,
-    "right": 12,
+    "right": 2,
     "bottom": 5
   }
 }

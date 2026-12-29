@@ -12,9 +12,10 @@ def title(t, sub): return {"text": t, "subtitle": sub, "anchor": "start", "fontS
                            "subtitleColor": "#666", "subtitleFontSize": 13}
 REGIONS = ["All regions", "Southeast Asia", "Rest of Asia", "Pacific", "Europe", "Latin America and Caribbean",
            "Middle East and North Africa", "Sub-Saharan Africa"]
-def region_param(extra=()):
+BROAD = ["All regions", "Asia and Pacific", "Europe", "Latin America and Caribbean", "Middle East and Africa"]
+def region_param(extra=(), options=None):
     return {"name": "region", "value": "All regions",
-            "bind": {"input": "select", "options": REGIONS + list(extra), "name": "Highlight a region: "}}
+            "bind": {"input": "select", "options": (options or REGIONS) + list(extra), "name": "Highlight a region: "}}
 IN_REGION = "region != 'All regions' && datum.region == region"
 NO_REGION = "region == 'All regions'"
 def save(n, spec): json.dump(spec, open(f"project_chart{n}.json", "w"), indent=2, ensure_ascii=False)
@@ -24,6 +25,14 @@ EVEN_YEARS = [{"year": y, "month": 1, "date": 1} for y in range(2004, 2027, 2)]
 TIME_SCALE = {"domain": [{"year": 2002, "month": 12, "date": 1}, {"year": 2026, "month": 12, "date": 31}]}
 TIME_AXIS = {"values": EVEN_YEARS, "format": "%Y", "grid": False, "domain": True, "ticks": True, "labelFontSize": 12}
 
+# =============================== Charts 1, 3, 4: same right-hand label gutter and y-axis width ===============================
+GUTTER = 136
+Y_EXTENT = 36          # y-axis labels take the same room on all three, so the plots also start at the same place
+# An invisible mark GUTTER pixels right of the plot: every chart then reserves exactly the same room for its
+# end labels, whatever their length, so the plots of charts 1, 3 and 4 end at the same place.
+GUTTER_MARK = {"data": {"values": [{}]}, "mark": {"type": "rule", "opacity": 0, "strokeWidth": 0},
+               "encoding": {"x": {"value": {"expr": f"width + {GUTTER}"}}, "y": {"value": 0}, "y2": {"value": 1}}}
+
 # =============================== Chart 1 ===============================
 c1 = {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
@@ -31,7 +40,7 @@ c1 = {
   "title": title("Foreign investors and Bank Indonesia have almost swapped places",
                  ["Share of rupiah government bonds held, % (end of each month). Hover over the chart to see any month",
                   "Source: DJPPR, Ministry of Finance of Indonesia"]),
-  "width": "container", "height": 360, "padding": {"left": 0, "top": 5, "right": 12, "bottom": 5},
+  "width": "container", "height": 360, "padding": {"left": 0, "top": 5, "right": 2, "bottom": 5},
   "data": {"url": "project_chart1.csv", "format": {"type": "csv", "parse": {"date": "date", "share": "number"}}},
   "encoding": {"x": {"field": "date", "type": "temporal", "title": None,
                      "scale": {"domain": [{"year": 2015, "month": 12, "date": 1}, {"year": 2026, "month": 12, "date": 31}]},
@@ -44,7 +53,7 @@ c1 = {
      "encoding": {"x": {"field": "date", "type": "temporal"}, "text": {"field": "label"}}},
     {"mark": {"type": "line", "strokeWidth": 2.4, "interpolate": "monotone"},
      "encoding": {"y": {"field": "share", "type": "quantitative", "title": "Share of bonds held (%)", "scale": {"domain": [0, 45]},
-                        "axis": {"values": [0, 10, 20, 30, 40], "labelExpr": "datum.value + '%'", "gridColor": GRID, "domain": True, "ticks": True}},
+                        "axis": {"values": [0, 10, 20, 30, 40], "labelExpr": "datum.value + '%'", "gridColor": GRID, "domain": True, "ticks": True, "minExtent": Y_EXTENT, "maxExtent": Y_EXTENT}},
                   "color": {"field": "owner", "type": "nominal", "legend": None,
                             "scale": {"domain": ["Foreign investors", "Bank Indonesia"], "range": [CLAY, OLIVE]}}}},
     {"transform": [{"filter": "year(datum.date) == 2019 && month(datum.date) == 11"},
@@ -59,12 +68,9 @@ c1 = {
        {"transform": [{"filter": "datum.owner == 'Bank Indonesia'"}], "mark": {"type": "text", "align": "right", "dx": -8, "dy": 24, "fontSize": 13, "fontWeight": "bold"},
         "encoding": {"y": {"field": "share", "type": "quantitative"}, "text": {"field": "lab"}, "color": {"field": "owner", "type": "nominal", "legend": None}}}]},
     {"transform": [{"joinaggregate": [{"op": "max", "field": "date", "as": "last"}]},
-                   {"filter": "datum.date >= datum.last"}, {"calculate": "datum.owner + ', ' + format(datum.share, '.0f') + '%'", "as": "lab"}],
-     "layer": [
-       {"transform": [{"filter": "datum.owner == 'Bank Indonesia'"}], "mark": {"type": "text", "align": "right", "dx": -2, "dy": -14, "fontSize": 13, "fontWeight": "bold"},
-        "encoding": {"y": {"field": "share", "type": "quantitative"}, "text": {"field": "lab"}, "color": {"field": "owner", "type": "nominal", "legend": None}}},
-       {"transform": [{"filter": "datum.owner == 'Foreign investors'"}], "mark": {"type": "text", "align": "right", "dx": -2, "dy": 18, "fontSize": 13, "fontWeight": "bold"},
-        "encoding": {"y": {"field": "share", "type": "quantitative"}, "text": {"field": "lab"}, "color": {"field": "owner", "type": "nominal", "legend": None}}}]},
+                   {"filter": "datum.date >= datum.last"}, {"calculate": "datum.owner + '\\n' + format(datum.share, '.0f') + '%'", "as": "lab"}],
+     "mark": {"type": "text", "align": "left", "baseline": "middle", "dx": 8, "fontSize": 13, "fontWeight": "bold", "lineBreak": "\n", "lineHeight": 16},
+     "encoding": {"y": {"field": "share", "type": "quantitative"}, "text": {"field": "lab"}, "color": {"field": "owner", "type": "nominal", "legend": None}}},
     {"transform": [{"pivot": "owner", "value": "share", "groupby": ["date"]}],
      "params": [{"name": "hover", "select": {"type": "point", "fields": ["date"], "nearest": True, "on": "pointerover", "clear": "pointerout"}}],
      "mark": {"type": "rule", "color": "#4b4b3c", "strokeWidth": 1},
@@ -74,6 +80,7 @@ c1 = {
                               {"field": "Bank Indonesia", "type": "quantitative", "title": "Bank Indonesia, gross (%)", "format": ".1f"}]}}
   ],
   "config": CONFIG}
+c1["layer"].append(json.loads(json.dumps(GUTTER_MARK)))
 save(1, c1)
 
 # =============================== Chart 2 ===============================
@@ -99,7 +106,7 @@ c2 = {
                  ["Change in share of government debt held, percentage points, 2019 to 2025. Shaded: foreign share fell and central bank share rose",
                   "Click a circle for details, or use the menu below to highlight a region", SRC_IMF]),
   "width": "container", "height": 440, "padding": {"left": 0, "top": 30, "right": 5, "bottom": 5},
-  "params": [region_param()],
+  "params": [region_param(options=BROAD)],
   "data": {"url": "project_chart2.csv", "format": {"type": "csv", "parse": {k: "number" for k in
            ["foreign_2019", "foreign_2025", "cb_2019", "cb_2025", "debt_usd_bn_2025", "foreign_change", "cb_change"]}}},
   "transform": [size_class, {"calculate": "datum.country == 'Indonesia' ? 1e9 : -datum.debt_usd_bn_2025", "as": "draw_order"}],
@@ -159,11 +166,13 @@ for l in c3["layer"]:
     m = l.get("mark", {})
     if isinstance(m, dict) and m.get("type") == "text" and m.get("fontWeight") == "bold":
         m.update({"fontWeight": "normal", "color": "#8d8a75", "fontSize": 12.5})
-area["encoding"]["y"]["axis"] = {"values": [0, 0.2, 0.4, 0.6, 0.8, 1], "format": ".0%", "grid": True, "gridColor": GRID, "domain": True, "ticks": True}
+area["encoding"]["y"]["axis"] = {"values": [0, 0.2, 0.4, 0.6, 0.8, 1], "format": ".0%", "grid": True, "gridColor": GRID, "domain": True, "ticks": True,
+                                 "minExtent": Y_EXTENT, "maxExtent": Y_EXTENT}
 area["encoding"]["color"]["legend"] = None
 area["encoding"].pop("tooltip", None)
 c3.pop("width", None); c3["width"] = "container"; c3["height"] = 360
-c3["padding"] = {"left": 0, "top": 5, "right": 12, "bottom": 5}
+c3["padding"] = {"left": 0, "top": 5, "right": 2, "bottom": 5}
+c3["layer"].append(json.loads(json.dumps(GUTTER_MARK)))
 c3["title"]["subtitle"] = ["Share of rupiah government bonds by owner. Dashed lines: eras found by k-means clustering. Hover to see any month",
                            "Source: DJPPR, Ministry of Finance of Indonesia"]
 d3 = pd.read_csv("project_chart3.csv")
@@ -173,13 +182,20 @@ colours = dict(zip(area["encoding"]["color"]["scale"]["domain"], area["encoding"
 text_colour = {"Banks": "#6f6c5c", "Foreign investors": CLAY, "Bank Indonesia": OLIVE}
 labels = [{"Date": r.Date, "mid": round(r.mid, 4), "t": f"{r.owner}, {r.share*100:.0f}%" if r.owner in text_colour else r.owner,
            "c": text_colour.get(r.owner, "#8d8a75"), "b": "bold" if r.owner in text_colour else "normal"} for r in last.itertuples()]
-inside_colour = {"Foreign investors": "#ffffff", "Bank Indonesia": "#ffffff", "Banks": INK}
-band = dict(zip(last.owner, last.share))
-inside = [dict(l, c=inside_colour.get(l["t"].split(",")[0], "#4b4b3c")) for l in labels if band[l["t"].split(",")[0]] >= 0.06]
+# labels sit in the gutter at the middle of each band, nudged apart where bands are thin
+names3 = {"Insurers and pension funds": "Insurers and\npension funds"}
+for l in labels:
+    owner = l["t"].split(",")[0]
+    l["t"] = names3.get(owner, owner) + ("\n" + l["t"].split(", ")[1] if ", " in l["t"] else "")
+order3 = sorted(labels, key=lambda l: l["mid"])
+lift = 0
+for l in order3:                                   # bottom to top: keep at least 0.075 (about 27px) between labels
+    l["y"] = max(l["mid"], lift); lift = l["y"] + 0.075
 for weight in ("bold", "normal"):
-    c3["layer"].append({"data": {"values": [l for l in inside if l["b"] == weight]},
-                        "mark": {"type": "text", "align": "right", "baseline": "middle", "dx": -8, "fontSize": 12.5 if weight == "bold" else 11.5, "fontWeight": weight},
-                        "encoding": {"x": {"field": "Date", "type": "temporal"}, "y": {"field": "mid", "type": "quantitative"}, "text": {"field": "t"},
+    c3["layer"].append({"data": {"values": [l for l in labels if l["b"] == weight]},
+                        "mark": {"type": "text", "align": "left", "baseline": "middle", "dx": 8, "lineBreak": "\n", "lineHeight": 14,
+                                 "fontSize": 12.5 if weight == "bold" else 11.5, "fontWeight": weight},
+                        "encoding": {"x": {"field": "Date", "type": "temporal"}, "y": {"field": "y", "type": "quantitative"}, "text": {"field": "t"},
                                      "color": {"field": "c", "type": "nominal", "scale": None}}})
 owners = area["encoding"]["color"]["scale"]["domain"]
 c3["layer"].append({
@@ -218,8 +234,9 @@ for l in c4["layer"]:
 c4["encoding"]["x"]["title"] = None
 c4["encoding"]["x"]["axis"].update({"domain": True, "ticks": True})
 c4["encoding"]["y"]["title"] = "Central bank’s share of government debt (%)"
-c4["encoding"]["y"]["axis"].update({"domain": True, "ticks": True})
-c4["padding"] = {"left": 0, "top": 5, "right": 108, "bottom": 5}
+c4["encoding"]["y"]["axis"].update({"domain": True, "ticks": True, "minExtent": Y_EXTENT, "maxExtent": Y_EXTENT})
+c4["padding"] = {"left": 0, "top": 5, "right": 2, "bottom": 5}
+g4 = json.loads(json.dumps(GUTTER_MARK)); g4["encoding"]["detail"] = None; c4["layer"].append(g4)
 c4["height"] = 380
 for l in c4["layer"]:
     m = l.get("mark", {})
@@ -227,7 +244,7 @@ for l in c4["layer"]:
 save(4, c4)
 
 # ---- Chart 5: Indonesia highlighted; every other country coloured by whether its share rose or fell ----
-UP, DOWN = "#a9c3d8", "#ebbcab"
+UP, DOWN = "#6f9cc4", "#de8d6e"
 colour5 = {"condition": [{"test": "datum.country == 'Indonesia'", "value": OLIVE}, {"test": "datum.y2025 >= datum.y2015", "value": UP}], "value": DOWN}
 FADE5 = {"condition": {"test": f"datum.country == 'Indonesia' || {NO_REGION} || {IN_REGION}", "value": 1}, "value": 0.18}
 Y5 = {"field": "country", "type": "nominal", "title": None, "sort": {"field": "y2015", "order": "descending"}, "axis": None}
@@ -236,13 +253,14 @@ X5 = {"field": "y2015", "type": "quantitative", "title": "Share of government de
 legend5 = [{"k": "2015", "x": 0}, {"k": "2025", "x": 62}, {"k": "Share rose", "x": 124}, {"k": "Share fell", "x": 222}]
 c5 = {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Dumbbell chart of 49 emerging markets, sorted by their 2015 level: share of government debt held by domestic non-bank lenders in 2015 and 2025. Blue means the share rose, rose-pink that it fell. Indonesia rose from 12% to 28%, the eighth-largest rise, and ranks 25th of 49, exactly at the median.",
+  "description": "Dumbbell chart of 49 emerging markets, sorted by their 2015 level: share of government debt held by domestic non-bank lenders in 2015 and 2025. Blue means the share rose, orange that it fell. Indonesia rose from 12% to 28%, the eighth-largest rise, and ranks 25th of 49, exactly at the median.",
   "title": {**title("Indonesia’s local lenders grew faster than most, but it still sits mid-table",
                     ["Share of government debt held by domestic insurers, pension and investment funds and other non-banks, 2015 and 2025, %",
-                     "49 emerging markets, sorted by their 2015 share. Use the menu below to highlight a region. " + SRC_IMF]), "frame": "bounds"},
-  "params": [region_param()],
-  "width": "container", "height": {"step": 13}, "padding": {"left": 5, "top": 5, "right": 10, "bottom": 40},
+                     "49 emerging markets, sorted by their 2015 share. Use the menu below to highlight a region", SRC_IMF]), "frame": "bounds"},
+  "params": [region_param(options=["All regions", "Asia", "Europe", "Latin America and Caribbean", "Middle East and Africa"])],
+  "width": "container", "height": {"step": 13}, "padding": {"left": 4, "top": 5, "right": 4, "bottom": 40},
   "data": {"url": "project_chart5.csv", "format": {"type": "csv", "parse": {"y2015": "number", "y2025": "number", "change": "number", "rank_2025": "number"}}},
+  "transform": [{"calculate": "replace(datum.country, ' and ', ' & ')", "as": "label"}],
   "encoding": {"y": Y5},
   "layer": [
     {"transform": [{"aggregate": [{"op": "median", "field": "y2025", "as": "med"}]}],
@@ -267,13 +285,13 @@ c5 = {
      "mark": {"type": "text", "align": "left", "dx": 9, "fontSize": 12, "fontWeight": "bold", "color": OLIVE},
      "encoding": {"x": {"field": "y2025", "type": "quantitative"}, "text": {"value": "12% → 28%: 8th-largest rise, now exactly mid-table"}}},
     {"transform": [{"filter": "datum.country == 'Indonesia'"}], "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 12, "fontWeight": "bold", "color": OLIVE},
-     "encoding": {"x": {"value": -8}, "text": {"field": "country"}}},
+     "encoding": {"x": {"value": -8}, "text": {"field": "label"}}},
     {"transform": [{"filter": "datum.country != 'Indonesia'"}], "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 10.5},
-     "encoding": {"x": {"value": -8}, "text": {"field": "country"},
+     "encoding": {"x": {"value": -8}, "text": {"field": "label"},
                   "color": {"condition": {"test": NO_REGION, "value": "#6f6c5c"}, "value": "#cdc8b5"},
                   "opacity": {"condition": {"test": IN_REGION, "value": 0}, "value": 1}}},
     {"transform": [{"filter": f"datum.country != 'Indonesia' && {IN_REGION}"}], "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 10.5, "fontWeight": "bold", "color": INK},
-     "encoding": {"x": {"value": -8}, "text": {"field": "country"}}},
+     "encoding": {"x": {"value": -8}, "text": {"field": "label"}}},
     # legend under the chart: 2015 / 2025 and what the colours mean
     {"data": {"values": legend5}, "layer": [
        {"transform": [{"filter": "datum.k == '2015'"}], "mark": {"type": "circle", "fill": "#fdfaf4", "stroke": "#6f6c5c", "strokeWidth": 1.6, "size": 40, "opacity": 1},

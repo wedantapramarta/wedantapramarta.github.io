@@ -19,7 +19,7 @@
   "padding": {
     "left": 0,
     "top": 5,
-    "right": 12,
+    "right": 2,
     "bottom": 5
   },
   "data": {
@@ -197,7 +197,9 @@
             "labelExpr": "datum.value + '%'",
             "gridColor": "#ece5d6",
             "domain": true,
-            "ticks": true
+            "ticks": true,
+            "minExtent": 36,
+            "maxExtent": 36
           }
         },
         "color": {
@@ -348,70 +350,34 @@
           "filter": "datum.date >= datum.last"
         },
         {
-          "calculate": "datum.owner + ', ' + format(datum.share, '.0f') + '%'",
+          "calculate": "datum.owner + '\\n' + format(datum.share, '.0f') + '%'",
           "as": "lab"
         }
       ],
-      "layer": [
-        {
-          "transform": [
-            {
-              "filter": "datum.owner == 'Bank Indonesia'"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "align": "right",
-            "dx": -2,
-            "dy": -14,
-            "fontSize": 13,
-            "fontWeight": "bold"
-          },
-          "encoding": {
-            "y": {
-              "field": "share",
-              "type": "quantitative"
-            },
-            "text": {
-              "field": "lab"
-            },
-            "color": {
-              "field": "owner",
-              "type": "nominal",
-              "legend": null
-            }
-          }
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 8,
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "lineBreak": "\n",
+        "lineHeight": 16
+      },
+      "encoding": {
+        "y": {
+          "field": "share",
+          "type": "quantitative"
         },
-        {
-          "transform": [
-            {
-              "filter": "datum.owner == 'Foreign investors'"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "align": "right",
-            "dx": -2,
-            "dy": 18,
-            "fontSize": 13,
-            "fontWeight": "bold"
-          },
-          "encoding": {
-            "y": {
-              "field": "share",
-              "type": "quantitative"
-            },
-            "text": {
-              "field": "lab"
-            },
-            "color": {
-              "field": "owner",
-              "type": "nominal",
-              "legend": null
-            }
-          }
+        "text": {
+          "field": "lab"
+        },
+        "color": {
+          "field": "owner",
+          "type": "nominal",
+          "legend": null
         }
-      ]
+      }
     },
     {
       "transform": [
@@ -471,6 +437,31 @@
             "format": ".1f"
           }
         ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "opacity": 0,
+        "strokeWidth": 0
+      },
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width + 136"
+          }
+        },
+        "y": {
+          "value": 0
+        },
+        "y2": {
+          "value": 1
+        }
       }
     }
   ],

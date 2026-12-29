@@ -31,13 +31,10 @@
         "input": "select",
         "options": [
           "All regions",
-          "Southeast Asia",
-          "Rest of Asia",
-          "Pacific",
+          "Asia and Pacific",
           "Europe",
           "Latin America and Caribbean",
-          "Middle East and North Africa",
-          "Sub-Saharan Africa"
+          "Middle East and Africa"
         ],
         "name": "Highlight a region: "
       }

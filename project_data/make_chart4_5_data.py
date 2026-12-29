@@ -17,7 +17,7 @@ project_chart5.csv  domestic non-bank share in 2015 and 2025 for every country w
 import numpy as np
 import pandas as pd
 from openpyxl import load_workbook
-from regions import region
+from regions import region, broad_region
 
 FILE = "Database_For_Posting_EM_Frozen.xlsx"
 YEARS = list(range(1989, 2026))
@@ -84,7 +84,8 @@ c5["change"] = (c5.y2025 - c5.y2015).round(1)
 c5["group"] = np.where(c5.country == "Indonesia", "Indonesia",
                        np.where((c5.y2015 >= 40) & (c5.y2025 >= 40), "Stable, high", "Other"))
 c5["rank_2025"] = c5.y2025.rank(ascending=False, method="min").astype(int)
-c5["region"] = [region(c) for c in c5.country]
+c5["region"] = [broad_region(c) for c in c5.country]
+c5["region"] = c5["region"].replace({"Asia and Pacific": "Asia"})      # no Pacific country has a usable figure, so just "Asia"
 c5 = c5.sort_values("y2025", ascending=False)
 c5.to_csv("project_chart5.csv", index=False)
 r = c5.set_index("country")

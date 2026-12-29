@@ -15,7 +15,7 @@ from regions import region, ALIASES
 
 WORLD = "dataset_2026-12-27T21_07_32_386217341Z_DEFAULT_INTEGRATION_IMF_FAD_WORLD_3_0_1.csv"
 YEARS = ["2024", "2023", "2022"]
-ADVANCED = ["Andorra, Principality of", "Australia", "Austria", "Belgium", "Canada", "Croatia, Republic of", "Cyprus",
+ADVANCED = ["Andorra, Principality of", "Australia", "Austria", "Belgium", "Bulgaria", "Liechtenstein, Principality of", "Canada", "Croatia, Republic of", "Cyprus",
             "Czech Republic", "Denmark", "Estonia, Republic of", "Finland", "France", "Germany", "Greece",
             "Hong Kong Special Administrative Region, People's Republic of China", "Iceland", "Ireland", "Israel", "Italy",
             "Japan", "Korea, Republic of", "Latvia, Republic of", "Lithuania, Republic of", "Luxembourg",

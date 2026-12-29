@@ -39,3 +39,13 @@ def region(name):
     if name not in REGION_OF:
         raise KeyError(f"No region for {name!r}: add it to regions.py")
     return REGION_OF[name]
+
+
+# Four broad groups used by charts 2 and 5
+BROAD = {"Southeast Asia": "Asia and Pacific", "Rest of Asia": "Asia and Pacific", "Pacific": "Asia and Pacific",
+         "Europe": "Europe", "Latin America and Caribbean": "Latin America and Caribbean",
+         "Middle East and North Africa": "Middle East and Africa", "Sub-Saharan Africa": "Middle East and Africa",
+         "North America": "North America"}
+
+def broad_region(name):
+    return BROAD[region(name)]

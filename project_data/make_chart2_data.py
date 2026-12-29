@@ -5,12 +5,12 @@ the annual "ExtendedDataset" (emerging markets) and "ExtendedDataset_LIC" (low-i
 
 Share = holdings of that group / all government debt. 2025 figures are preliminary.
 Emerging markets only (the ExtendedDataset sheet), the peer group for Indonesia; low-income countries
-are left out. Countries are kept when both years are available for both groups (61 countries).
+are left out. Countries are kept when both years are available for both groups (61 of the 85).
 Output: project_chart2.csv
 """
 import numpy as np
 import pandas as pd
-from regions import region
+from regions import region, broad_region
 
 FILE = "Database_For_Posting_EM_Frozen.xlsx"
 NAMES = {"Turkey": "Türkiye", "Congo, Rep": "Congo", "Congo, Dem. Rep.": "DR Congo", "Bahamas, The": "Bahamas",
@@ -37,11 +37,11 @@ def tables(sheet, rows):
         out[name] = t.replace("…", np.nan).apply(pd.to_numeric, errors="coerce")
     return out
 
-em = tables("ExtendedDataset", {"total": 0, "foreign": 87, "cb": 435})
-lic = tables("ExtendedDataset_LIC", {"total": 0, "foreign": 71, "cb": 355})
+em = tables("ExtendedDataset", {"total": 0, "foreign": 87, "cb": 435, "nonbank": 609})
+lic = tables("ExtendedDataset_LIC", {"total": 0, "foreign": 71, "cb": 355, "nonbank": 497})
 group = {c: "Emerging market" for c in em["total"].index} | {c: "Low-income country" for c in lic["total"].index}
 data = {k: pd.concat([em[k], lic[k]]) for k in em}
-share = {k: data[k] / data["total"] * 100 for k in ("foreign", "cb")}
+share = {k: data[k] / data["total"] * 100 for k in ("foreign", "cb", "nonbank")}
 
 out = pd.DataFrame({
     "foreign_2019": share["foreign"][2019], "foreign_2025": share["foreign"][2025],
@@ -52,8 +52,11 @@ out["foreign_change"] = out.foreign_2025 - out.foreign_2019
 out["cb_change"] = out.cb_2025 - out.cb_2019
 out["group"] = out.index.map(group)
 out = out[out["group"] == "Emerging market"]          # peer group: emerging markets only
+# Report the emerging markets that drop out for missing 2019 or 2025 figures
+em_all = [NAMES.get(c, c) for c in em["total"].index]
+print("Left out for missing figures:", sorted(set(em_all) - set(NAMES.get(c, c) for c in out.index)))
 out.index = out.index.map(lambda c: NAMES.get(c, c)); out.index.name = "country"
-out["region"] = [region(c) for c in out.index]
+out["region"] = [broad_region(c) for c in out.index]
 out.round(1).reset_index().to_csv("project_chart2.csv", index=False)
 
 zone = out[(out.foreign_change < 0) & (out.cb_change > 0)]
