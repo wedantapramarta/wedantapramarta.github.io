@@ -394,9 +394,10 @@ for l in c["layer"]:
     if "band" in [p["name"] for p in l.get("params", [])]:
         l["encoding"]["size"]["legend"].update({"symbolStrokeWidth": 0, "labelFontSize": 11.5, "title": "Government debt, 2025", "titleLimit": 260})
         legend2 = l["encoding"]["size"]["legend"]
-for l in c["layer"]:                                          # the faded layer shares the same legend, so the two merge into one
-    if l.get("mark", {}).get("type") == "circle" and "size" in l.get("encoding", {}):
-        l["encoding"]["size"]["legend"] = dict(legend2)
+for l in c["layer"]:                                          # only the clickable layer draws the legend
+    if l.get("mark", {}).get("type") == "circle" and "size" in l.get("encoding", {}) and "band" not in [p["name"] for p in l.get("params", [])]:
+        l["encoding"]["size"]["legend"] = None
+c["resolve"] = {"legend": {"size": "independent"}}            # keeps the faded layer from switching the legend off
 save(2, c)
 
 # ---- Chart 3: hover a line, or click a name on the right to pin it ----
@@ -434,12 +435,12 @@ for l in c["layer"]:
     if any(p.get("name") == "hover3" for p in l.get("params", [])):
         l["data"] = {"url": "project_chart4_amounts.csv", "format": {"type": "csv", "parse": {"Date": "date"}}}
         l.pop("transform", None)
-        tips = [{"field": "Date", "type": "temporal", "title": "Month", "format": "%B %Y"},
-                {"field": "Total_rp", "type": "quantitative", "title": "All bonds (Rp trillion)", "format": ",.0f"}]
-        for o in owners4:
-            tips.append({"field": o + "_share", "type": "quantitative", "title": o + " (%)", "format": ".0%"})
-            tips.append({"field": o + "_rp", "type": "quantitative", "title": o + " (Rp trillion)", "format": ",.0f"})
-        l["encoding"]["tooltip"] = tips
+        # one line per owner: share and rupiah amount side by side, e.g. "26%   ·   Rp 1,850 trillion"
+        l["transform"] = [{"calculate": "'Rp ' + format(datum.Total_rp, ',.0f') + ' trillion'", "as": "All bonds"}] + [
+            {"calculate": f"format(datum['{o}_share'], '.0%') + '   ·   Rp ' + format(datum['{o}_rp'], ',.0f') + ' trillion'", "as": o}
+            for o in owners4]
+        l["encoding"]["tooltip"] = [{"field": "Date", "type": "temporal", "title": "Month", "format": "%B %Y"},
+                                    {"field": "All bonds", "type": "nominal"}] + [{"field": o, "type": "nominal"} for o in owners4]
 save(4, c)
 
 # ---- Chart 5 ----

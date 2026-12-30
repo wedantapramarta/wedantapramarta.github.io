@@ -423,85 +423,65 @@
             "format": "%B %Y"
           },
           {
-            "field": "Total_rp",
-            "type": "quantitative",
-            "title": "All bonds (Rp trillion)",
-            "format": ",.0f"
+            "field": "All bonds",
+            "type": "nominal"
           },
           {
-            "field": "Banks_share",
-            "type": "quantitative",
-            "title": "Banks (%)",
-            "format": ".0%"
+            "field": "Banks",
+            "type": "nominal"
           },
           {
-            "field": "Banks_rp",
-            "type": "quantitative",
-            "title": "Banks (Rp trillion)",
-            "format": ",.0f"
+            "field": "Bank Indonesia",
+            "type": "nominal"
           },
           {
-            "field": "Bank Indonesia_share",
-            "type": "quantitative",
-            "title": "Bank Indonesia (%)",
-            "format": ".0%"
+            "field": "Insurers and pension funds",
+            "type": "nominal"
           },
           {
-            "field": "Bank Indonesia_rp",
-            "type": "quantitative",
-            "title": "Bank Indonesia (Rp trillion)",
-            "format": ",.0f"
+            "field": "Mutual funds",
+            "type": "nominal"
           },
           {
-            "field": "Insurers and pension funds_share",
-            "type": "quantitative",
-            "title": "Insurers and pension funds (%)",
-            "format": ".0%"
+            "field": "Foreign investors",
+            "type": "nominal"
           },
           {
-            "field": "Insurers and pension funds_rp",
-            "type": "quantitative",
-            "title": "Insurers and pension funds (Rp trillion)",
-            "format": ",.0f"
-          },
-          {
-            "field": "Mutual funds_share",
-            "type": "quantitative",
-            "title": "Mutual funds (%)",
-            "format": ".0%"
-          },
-          {
-            "field": "Mutual funds_rp",
-            "type": "quantitative",
-            "title": "Mutual funds (Rp trillion)",
-            "format": ",.0f"
-          },
-          {
-            "field": "Foreign investors_share",
-            "type": "quantitative",
-            "title": "Foreign investors (%)",
-            "format": ".0%"
-          },
-          {
-            "field": "Foreign investors_rp",
-            "type": "quantitative",
-            "title": "Foreign investors (Rp trillion)",
-            "format": ",.0f"
-          },
-          {
-            "field": "Others_share",
-            "type": "quantitative",
-            "title": "Others (%)",
-            "format": ".0%"
-          },
-          {
-            "field": "Others_rp",
-            "type": "quantitative",
-            "title": "Others (Rp trillion)",
-            "format": ",.0f"
+            "field": "Others",
+            "type": "nominal"
           }
         ]
-      }
+      },
+      "transform": [
+        {
+          "calculate": "'Rp ' + format(datum.Total_rp, ',.0f') + ' trillion'",
+          "as": "All bonds"
+        },
+        {
+          "calculate": "format(datum['Banks_share'], '.0%') + '   ·   Rp ' + format(datum['Banks_rp'], ',.0f') + ' trillion'",
+          "as": "Banks"
+        },
+        {
+          "calculate": "format(datum['Bank Indonesia_share'], '.0%') + '   ·   Rp ' + format(datum['Bank Indonesia_rp'], ',.0f') + ' trillion'",
+          "as": "Bank Indonesia"
+        },
+        {
+          "calculate": "format(datum['Insurers and pension funds_share'], '.0%') + '   ·   Rp ' + format(datum['Insurers and pension funds_rp'], ',.0f') + ' trillion'",
+          "as": "Insurers and pension funds"
+        },
+        {
+          "calculate": "format(datum['Mutual funds_share'], '.0%') + '   ·   Rp ' + format(datum['Mutual funds_rp'], ',.0f') + ' trillion'",
+          "as": "Mutual funds"
+        },
+        {
+          "calculate": "format(datum['Foreign investors_share'], '.0%') + '   ·   Rp ' + format(datum['Foreign investors_rp'], ',.0f') + ' trillion'",
+          "as": "Foreign investors"
+        },
+        {
+          "calculate": "format(datum['Others_share'], '.0%') + '   ·   Rp ' + format(datum['Others_rp'], ',.0f') + ' trillion'",
+          "as": "Others"
+        }
+      ]
     }
   ],
   "height": 360,
