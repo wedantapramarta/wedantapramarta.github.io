@@ -2,10 +2,10 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "Interactive scatter of 61 emerging markets, 2019 to 2025: change in foreign investors' share of government debt (across) against change in the central bank's share (up), with circle size showing government debt in three bands. The top-left area is shaded: foreigners left and the central bank filled the gap. Four countries are far inside it: Bolivia, Iraq, Tunisia and Indonesia. Clicking a circle shows its details; a menu highlights one region.",
   "title": {
-    "text": "Four of 61 emerging markets swapped foreign lenders for their central bank far more than the rest",
+    "text": "Change in foreign and central bank ownership of government debt, 61 emerging markets",
     "subtitle": [
-      "Change in share of government debt held, percentage points, 2019 to 2025. Shaded: foreign share fell and central bank share rose",
-      "Click a circle for details, or use the menu below to highlight a region",
+      "Percentage points, 2019 to 2025: foreign investors’ share (across) and the central bank’s share (up)",
+      "Click a circle for details, click the size legend to highlight a debt band, or use the menu below",
       "Source: IMF, Sovereign Debt Investor Base for Emerging Markets (Arslanalp and Tsuda), December 2026"
     ],
     "anchor": "start",
@@ -262,9 +262,12 @@
             "symbolStrokeColor": "#bdb9a5",
             "titleFontWeight": "normal",
             "titleFontSize": 11.5,
-            "labelFontSize": 11,
+            "labelFontSize": 11.5,
             "fillColor": "#fdfaf4",
-            "padding": 6
+            "padding": 6,
+            "symbolStrokeWidth": 0,
+            "title": "Government debt, 2025",
+            "titleLimit": 260
           }
         },
         "order": {
@@ -307,6 +310,16 @@
               "country": "Indonesia"
             }
           ]
+        },
+        {
+          "name": "band",
+          "select": {
+            "type": "point",
+            "fields": [
+              "debt_size"
+            ]
+          },
+          "bind": "legend"
         }
       ],
       "mark": {
@@ -390,9 +403,12 @@
             "symbolStrokeColor": "#bdb9a5",
             "titleFontWeight": "normal",
             "titleFontSize": 11.5,
-            "labelFontSize": 11,
+            "labelFontSize": 11.5,
             "fillColor": "#fdfaf4",
-            "padding": 6
+            "padding": 6,
+            "symbolStrokeWidth": 0,
+            "title": "Government debt, 2025",
+            "titleLimit": 260
           }
         },
         "color": {
@@ -466,7 +482,14 @@
             "title": "Government debt, 2025 (US$ bn)",
             "format": ",.0f"
           }
-        ]
+        ],
+        "opacity": {
+          "condition": {
+            "param": "band",
+            "value": 0.92
+          },
+          "value": 0.12
+        }
       }
     },
     {

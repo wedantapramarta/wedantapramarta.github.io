@@ -2,10 +2,11 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "Interactive dot chart of 192 countries' taxes as % of GDP in the latest year, in three rows: advanced economies (median 25%), emerging and developing economies (median 16%), and oil and gas exporters (median 6%). Indonesia collects 10%; only 32 countries collect less. Clicking a dot shows its details; a menu highlights one region.",
   "title": {
-    "text": "Indonesia collects less tax than four in five countries",
+    "text": "Tax collection around the world, by type of economy",
     "subtitle": [
-      "Taxes as % of GDP, latest year (2022–24). Each dot is a country; lines mark each group’s median. Excludes social security contributions",
-      "Click a dot for details, or use the menu below to highlight a region. Source: IMF World Revenue Longitudinal Data"
+      "Taxes as % of GDP, latest year (2022–24). Each dot is a country; dark lines mark each group’s median",
+      "Excludes social security contributions. Click a dot for details, or use the menu below to highlight a region",
+      "Source: IMF World Revenue Longitudinal Data"
     ],
     "anchor": "start",
     "fontSize": 17,
@@ -94,10 +95,10 @@
         {
           "mark": {
             "type": "tick",
-            "color": "#6f6c5c",
-            "thickness": 1.5,
+            "color": "#4b4b3c",
+            "thickness": 3,
             "bandSize": 84,
-            "opacity": 0.9
+            "opacity": 1
           },
           "encoding": {
             "x": {
@@ -118,8 +119,9 @@
             "align": "left",
             "dx": 4,
             "dy": -37,
-            "fontSize": 11.5,
-            "color": "#6f6c5c"
+            "fontSize": 12,
+            "color": "#4b4b3c",
+            "fontWeight": "bold"
           },
           "encoding": {
             "x": {

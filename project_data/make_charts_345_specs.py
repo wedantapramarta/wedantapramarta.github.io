@@ -23,7 +23,7 @@ c4 = {
                  ["Central bank’s share of government debt, %. Indonesia, its neighbours and the other large emerging Asian economies.",
                   "Hover over a line to compare it with Indonesia. No usable IMF data for Singapore, Brunei, Laos or Myanmar", SRC]),
   "width": "container", "height": 360, "padding": {"left": 0, "top": 5, "right": 130, "bottom": 5},
-  "data": {"url": "project_chart4.csv", "format": P4},
+  "data": {"url": "project_chart3.csv", "format": P4},
   "encoding": {"x": X4, "y": Y4, "detail": {"field": "country", "type": "nominal"}},
   "layer": [
     {"transform": [{"filter": "datum.country == 'Indonesia' && datum.year == 2015"}], "mark": {"type": "rect", "color": "#f3ecdd"},
@@ -62,7 +62,7 @@ c4 = {
                               {"field": "debt_usd_bn", "title": "Government debt (US$ bn)", "format": ",.0f"}]}}
   ],
   "config": CONFIG}
-json.dump(c4, open("project_chart4.json", "w"), indent=2, ensure_ascii=False)
+json.dump(c4, open("project_chart3.json", "w"), indent=2, ensure_ascii=False)
 
 # ================= Chart 5: 2015 vs 2025 for 56 countries =================
 P5 = {"type": "csv", "parse": {"y2015": "number", "y2025": "number", "change": "number", "rank_2025": "number"}}
@@ -110,23 +110,23 @@ c5 = {
 json.dump(c5, open("project_chart5.json", "w"), indent=2, ensure_ascii=False)
 
 # ================= Chart 3: CC10 cluster chart with named eras =================
-c3 = json.load(open("../CC10 Chart 18 (Clusters).json"))   # the CC10 chart sits in the main folder
+c3 = json.load(open("CC10 Chart 18 (Clusters).json"))
 main = [k for k, v in c3["datasets"].items() if len(v) > 100][0]
 labels = [k for k, v in c3["datasets"].items() if v and "label" in v[0]][0]
 names = {"Group 1": "Post-Asian\ncrisis", "Group 2": "Stabilising", "Group 3": "Foreign inflows", "Group 4": "Post-pandemic"}
 for d in c3["datasets"][labels]: d["label"] = names.get(d["label"], d["label"])
 import pandas as pd
 df = pd.DataFrame(c3["datasets"][main]); df["share"] = df["share"].round(4); df["Date"] = df["Date"].str[:10]
-df.to_csv("project_chart3.csv", index=False)
+df.to_csv("project_chart4.csv", index=False)
 del c3["datasets"][main]
 def swap(o):
     if isinstance(o, dict):
-        if o.get("data") == {"name": main}: o["data"] = {"url": "project_chart3.csv", "format": {"type": "csv", "parse": {"Date": "date", "share": "number", "place": "number"}}}
+        if o.get("data") == {"name": main}: o["data"] = {"url": "project_chart4.csv", "format": {"type": "csv", "parse": {"Date": "date", "share": "number", "place": "number"}}}
         for v in o.values(): swap(v)
     elif isinstance(o, list):
         for v in o: swap(v)
 swap(c3)
-if c3.get("data") == {"name": main}: c3["data"] = {"url": "project_chart3.csv", "format": {"type": "csv", "parse": {"Date": "date", "share": "number", "place": "number"}}}
+if c3.get("data") == {"name": main}: c3["data"] = {"url": "project_chart4.csv", "format": {"type": "csv", "parse": {"Date": "date", "share": "number", "place": "number"}}}
 def set_linebreak(o):
     if isinstance(o, dict):
         m = o.get("mark")
@@ -141,5 +141,5 @@ c3["title"]["color"] = INK
 c3.setdefault("config", {})["font"] = FONT
 c3["config"].setdefault("legend", {})["labelLimit"] = 220
 c3["background"] = None; c3.pop("background")
-json.dump(c3, open("project_chart3.json", "w"), indent=2, ensure_ascii=False)
+json.dump(c3, open("project_chart4.json", "w"), indent=2, ensure_ascii=False)
 print("specs written; chart 3 rows:", len(df))

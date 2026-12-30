@@ -2,10 +2,10 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "Dumbbell chart of 49 emerging markets, sorted by their 2015 level: share of government debt held by domestic non-bank lenders in 2015 and 2025. Blue means the share rose, orange that it fell. Indonesia rose from 12% to 28%, the eighth-largest rise, and ranks 25th of 49, exactly at the median.",
   "title": {
-    "text": "Indonesia’s local lenders grew faster than most, but it still sits mid-table",
+    "text": "Domestic non-bank ownership of government debt, 49 emerging markets",
     "subtitle": [
-      "Share of government debt held by domestic insurers, pension and investment funds and other non-banks, 2015 and 2025, %",
-      "49 emerging markets, sorted by their 2015 share. Use the menu below to highlight a region",
+      "Share held by local insurers, pension and investment funds and other non-banks, 2015 and 2025, %. Sorted by 2015 share",
+      "Use the menu below to highlight a region",
       "Source: IMF, Sovereign Debt Investor Base for Emerging Markets (Arslanalp and Tsuda), December 2026"
     ],
     "anchor": "start",

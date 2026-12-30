@@ -158,7 +158,7 @@ save(2, c2)
 subprocess.run(["python3", "make_charts_345_specs.py"], check=True, capture_output=True)
 
 # ---- Chart 3: same time axis as chart 1, direct labels instead of a legend, hover readout ----
-c3 = json.load(open("project_chart3.json"))
+c3 = json.load(open("project_chart4.json"))
 area = c3["layer"][0]
 area["encoding"]["x"] = {"field": "Date", "type": "temporal", "title": None, "scale": TIME_SCALE, "axis": TIME_AXIS}
 area["encoding"]["y"]["title"] = "Share of bonds held (%)"
@@ -175,7 +175,7 @@ c3["padding"] = {"left": 0, "top": 5, "right": 2, "bottom": 5}
 c3["layer"].append(json.loads(json.dumps(GUTTER_MARK)))
 c3["title"]["subtitle"] = ["Share of rupiah government bonds by owner. Dashed lines: eras found by k-means clustering. Hover to see any month",
                            "Source: DJPPR, Ministry of Finance of Indonesia"]
-d3 = pd.read_csv("project_chart3.csv")
+d3 = pd.read_csv("project_chart4.csv")
 last = d3[d3.Date == d3.Date.max()].sort_values("place")
 last["top"] = last.share.cumsum() / last.share.sum(); last["mid"] = last.top - last.share / last.share.sum() / 2
 colours = dict(zip(area["encoding"]["color"]["scale"]["domain"], area["encoding"]["color"]["scale"]["range"]))
@@ -199,7 +199,7 @@ for weight in ("bold", "normal"):
                                      "color": {"field": "c", "type": "nominal", "scale": None}}})
 owners = area["encoding"]["color"]["scale"]["domain"]
 c3["layer"].append({
-  "data": {"url": "project_chart3.csv", "format": {"type": "csv", "parse": {"Date": "date", "share": "number"}}},
+  "data": {"url": "project_chart4.csv", "format": {"type": "csv", "parse": {"Date": "date", "share": "number"}}},
   "transform": [{"pivot": "owner", "value": "share", "groupby": ["Date"]}],
   "params": [{"name": "hover3", "select": {"type": "point", "fields": ["Date"], "nearest": True, "on": "pointerover", "clear": "pointerout"}}],
   "mark": {"type": "rule", "color": INK, "strokeWidth": 1},
@@ -208,12 +208,12 @@ c3["layer"].append({
                "tooltip": [{"field": "Date", "type": "temporal", "title": "Month", "format": "%B %Y"}] +
                           [{"field": o, "type": "quantitative", "title": o, "format": ".0%"} for o in owners]}})
 c3["config"]["axis"] = CONFIG["axis"]
-save(3, c3)
+save(4, c3)   # the cluster chart is now chart 4
 
 # ---- Chart 4: make Indonesia's rise since 2019 stand out ----
-c4 = json.load(open("project_chart4.json"))
-ind19 = float(pd.read_csv("project_chart4.csv").query("country == 'Indonesia' and year == 2019").cb_share.iloc[0])
-ind25 = float(pd.read_csv("project_chart4.csv").query("country == 'Indonesia' and year == 2025").cb_share.iloc[0])
+c4 = json.load(open("project_chart3.json"))
+ind19 = float(pd.read_csv("project_chart3.csv").query("country == 'Indonesia' and year == 2019").cb_share.iloc[0])
+ind25 = float(pd.read_csv("project_chart3.csv").query("country == 'Indonesia' and year == 2025").cb_share.iloc[0])
 rise = [
   {"transform": [{"filter": "datum.country == 'Indonesia' && datum.year >= 2019"}],
    "mark": {"type": "area", "color": OLIVE, "opacity": 0.18},
@@ -241,7 +241,7 @@ c4["height"] = 380
 for l in c4["layer"]:
     m = l.get("mark", {})
     if isinstance(m, dict) and m.get("type") == "text" and m.get("fontSize") == 11.5 and m.get("align") == "left": m["fontSize"] = 11
-save(4, c4)
+save(3, c4)   # the Asian peers chart is now chart 3
 
 # ---- Chart 5: Indonesia highlighted; every other country coloured by whether its share rose or fell ----
 UP, DOWN = "#6f9cc4", "#de8d6e"
@@ -366,3 +366,99 @@ c6 = {
   "config": CONFIG}
 save(6, c6)
 print("all six specs written")
+
+# =============================== Final touches (titles, interactions) ===============================
+def load(n): return json.load(open(f"project_chart{n}.json"))
+def sub(*lines): return list(lines)
+
+# ---- Chart 1 ----
+c = load(1)
+c["title"]["text"] = "Bank Indonesia’s and foreign investors’ share of Indonesia’s government bonds"
+c["title"]["subtitle"] = sub("Share of tradable rupiah government bonds held, % (end of each month). Hover over the chart to see any month",
+                             "Source: DJPPR, Ministry of Finance of Indonesia. Bank Indonesia’s holdings are gross")
+save(1, c)
+
+# ---- Chart 2: click the size legend to highlight one debt band ----
+c = load(2)
+c["title"]["text"] = "Change in foreign and central bank ownership of government debt, 61 emerging markets"
+c["title"]["subtitle"] = sub("Percentage points, 2019 to 2025: foreign investors’ share (across) and the central bank’s share (up)",
+                             "Click a circle for details, click the size legend to highlight a debt band, or use the menu below",
+                             SRC_IMF)
+for l in c["layer"]:
+    names = [p["name"] for p in l.get("params", [])]
+    if "picked" in names:                                     # the interactive circles
+        l["params"].append({"name": "band", "select": {"type": "point", "fields": ["debt_size"]}, "bind": "legend"})
+        l["encoding"]["opacity"] = {"condition": {"param": "band", "value": 0.92}, "value": 0.12}
+legend2 = None
+for l in c["layer"]:
+    if "band" in [p["name"] for p in l.get("params", [])]:
+        l["encoding"]["size"]["legend"].update({"symbolStrokeWidth": 0, "labelFontSize": 11.5, "title": "Government debt, 2025", "titleLimit": 260})
+        legend2 = l["encoding"]["size"]["legend"]
+for l in c["layer"]:                                          # the faded layer shares the same legend, so the two merge into one
+    if l.get("mark", {}).get("type") == "circle" and "size" in l.get("encoding", {}):
+        l["encoding"]["size"]["legend"] = dict(legend2)
+save(2, c)
+
+# ---- Chart 3: hover a line, or click a name on the right to pin it ----
+c = load(3)
+c["title"]["text"] = "Central bank’s share of government debt: Indonesia and its Asian peers"
+c["title"]["subtitle"] = sub("%, 2015–2025. Indonesia, its neighbours and the other large emerging Asian economies",
+                             "Hover over a line, or click a name on the right, to compare it with Indonesia",
+                             "No usable IMF data for Singapore, Brunei, Laos or Myanmar", SRC_IMF)
+SHOWN = {"or": [{"param": "hov", "empty": False},
+                {"and": [{"param": "clk", "empty": False}, "length(data('hov_store')) == 0"]}]}
+for l in c["layer"]:
+    for p in l.get("params", []):
+        if p["name"] == "pick":                               # invisible points: hovering only shows while the pointer is there
+            p.update({"name": "hov", "select": {"type": "point", "fields": ["country"], "on": "pointerover", "nearest": True, "clear": "pointerout"}})
+            p.pop("value", None)
+    tr = l.get("transform", [])
+    for i, t in enumerate(tr):
+        if t.get("filter") == {"param": "pick"}: tr[i] = {"filter": SHOWN}
+    op = l.get("encoding", {}).get("opacity", {})
+    if isinstance(op, dict) and op.get("condition", {}).get("param") == "pick":
+        l["encoding"]["opacity"] = {"condition": {"test": SHOWN, "value": 0}, "value": 1}
+        l["params"] = [{"name": "clk", "select": {"type": "point", "fields": ["country"], "on": "click", "clear": "dblclick"},
+                        "value": [{"country": "Philippines"}]}]
+        l["mark"]["cursor"] = "pointer"
+save(3, c)
+
+# ---- Chart 4: hover shows shares and rupiah amounts ----
+c = load(4)
+c["title"]["text"] = "Who holds Indonesia’s government bonds, 2002–2026"
+c["title"]["subtitle"] = sub("Share of tradable rupiah government bonds by owner. Dashed lines mark four eras found by k-means clustering",
+                             "Hover to see each owner’s share and holdings in rupiah",
+                             "Source: DJPPR, Ministry of Finance of Indonesia. Bank Indonesia’s holdings are net")
+owners4 = ["Banks", "Bank Indonesia", "Insurers and pension funds", "Mutual funds", "Foreign investors", "Others"]
+for l in c["layer"]:
+    if any(p.get("name") == "hover3" for p in l.get("params", [])):
+        l["data"] = {"url": "project_chart4_amounts.csv", "format": {"type": "csv", "parse": {"Date": "date"}}}
+        l.pop("transform", None)
+        tips = [{"field": "Date", "type": "temporal", "title": "Month", "format": "%B %Y"},
+                {"field": "Total_rp", "type": "quantitative", "title": "All bonds (Rp trillion)", "format": ",.0f"}]
+        for o in owners4:
+            tips.append({"field": o + "_share", "type": "quantitative", "title": o + " (%)", "format": ".0%"})
+            tips.append({"field": o + "_rp", "type": "quantitative", "title": o + " (Rp trillion)", "format": ",.0f"})
+        l["encoding"]["tooltip"] = tips
+save(4, c)
+
+# ---- Chart 5 ----
+c = load(5)
+c["title"]["text"] = "Domestic non-bank ownership of government debt, 49 emerging markets"
+c["title"]["subtitle"] = sub("Share held by local insurers, pension and investment funds and other non-banks, 2015 and 2025, %. Sorted by 2015 share",
+                             "Use the menu below to highlight a region", SRC_IMF)
+save(5, c)
+
+# ---- Chart 6: medians a little stronger (still quieter than Indonesia) ----
+c = load(6)
+c["title"]["text"] = "Tax collection around the world, by type of economy"
+c["title"]["subtitle"] = sub("Taxes as % of GDP, latest year (2022–24). Each dot is a country; dark lines mark each group’s median",
+                             "Excludes social security contributions. Click a dot for details, or use the menu below to highlight a region",
+                             "Source: IMF World Revenue Longitudinal Data")
+for l in c["layer"]:
+    for inner in l.get("layer", []):
+        m = inner.get("mark", {})
+        if m.get("type") == "tick": m.update({"color": "#4b4b3c", "thickness": 3, "opacity": 1})
+        if m.get("type") == "text" and m.get("dy") == -37: m.update({"color": "#4b4b3c", "fontWeight": "bold", "fontSize": 12})
+save(6, c)
+print("final touches applied")

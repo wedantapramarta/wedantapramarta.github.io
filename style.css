@@ -162,3 +162,9 @@ figcaption, .source { font-size: 0.9rem; margin-top: 8px; }
 .story .data-box h3 { margin: 0 0 10px; font-size: 1.25rem; }
 .story .data-box p { margin: 0 0 10px; }
 .story .data-box p:last-child { margin-bottom: 0; }
+
+/* Project page: question kickers, the question list, and "bad" numbers in tables */
+.story .kicker { margin: 56px 0 -18px; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--olive); }
+.story .questions { margin: 4px 0 18px 1.4em; padding: 0; }
+.story .questions li { margin: 4px 0; font-weight: 700; color: var(--ink); }
+.compare .bad { color: var(--clay); }

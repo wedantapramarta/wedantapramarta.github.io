@@ -2,10 +2,10 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "Line chart, December 2015 to December 2026, of the share of Indonesia's rupiah government bonds held by foreign investors and by Bank Indonesia. Foreign investors held 38.6% at the end of 2019 and 13.2% in December 2026. Bank Indonesia held 9.9% and then 25.1%, passing the foreign share in March 2021. A dashed line marks March 2020, when Covid-19 was declared a pandemic.",
   "title": {
-    "text": "Foreign investors and Bank Indonesia have almost swapped places",
+    "text": "Bank Indonesia’s and foreign investors’ share of Indonesia’s government bonds",
     "subtitle": [
-      "Share of rupiah government bonds held, % (end of each month). Hover over the chart to see any month",
-      "Source: DJPPR, Ministry of Finance of Indonesia"
+      "Share of tradable rupiah government bonds held, % (end of each month). Hover over the chart to see any month",
+      "Source: DJPPR, Ministry of Finance of Indonesia. Bank Indonesia’s holdings are gross"
     ],
     "anchor": "start",
     "fontSize": 17,

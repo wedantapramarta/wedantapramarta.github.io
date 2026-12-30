@@ -1,533 +1,235 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Interactive line chart, 2015 to 2025, of the central bank's share of government debt in Indonesia and 11 Asian neighbours and peers. Pakistan's central bank held 23% in 2019 and 5% in 2025, after a 2022 law banned lending to the government. Indonesia's rose from 9% in 2019 to 20% in 2022 and 18% in 2025, three times the next highest. The Philippines rose to 16% in 2020 and fell back to 6%. The others stayed below 8%: India 5%, Thailand 4%, Papua New Guinea 3%, China 2%, Malaysia 1%, Cambodia and Timor-Leste 0%; Vietnam 3% in 2022, its latest year.",
-  "title": {
-    "text": "Among its Asian neighbours and peers, only Indonesia’s central bank stepped in and stayed",
-    "subtitle": [
-      "Central bank’s share of government debt, %. Indonesia, its neighbours and the other large emerging Asian economies.",
-      "Hover over a line to compare it with Indonesia. No usable IMF data for Singapore, Brunei, Laos or Myanmar",
-      "Source: IMF, Sovereign Debt Investor Base for Emerging Markets (Arslanalp and Tsuda), December 2026"
-    ],
-    "anchor": "start",
-    "fontSize": 17,
-    "offset": 14,
-    "color": "#2e2f24",
-    "subtitleColor": "#666",
-    "subtitleFontSize": 13
-  },
-  "width": "container",
-  "height": 380,
-  "padding": {
-    "left": 0,
-    "top": 5,
-    "right": 2,
-    "bottom": 5
-  },
-  "data": {
-    "url": "project_chart4.csv",
-    "format": {
-      "type": "csv",
-      "parse": {
-        "year": "number",
-        "cb_share": "number",
-        "rank": "number",
-        "n": "number",
-        "debt_usd_bn": "number",
-        "label_y": "number"
-      }
-    }
-  },
-  "encoding": {
-    "x": {
-      "field": "year",
-      "type": "quantitative",
-      "title": null,
-      "scale": {
-        "domain": [
-          2015,
-          2025
-        ],
-        "zero": false,
-        "nice": false
-      },
-      "axis": {
-        "values": [
-          2015,
-          2016,
-          2017,
-          2018,
-          2019,
-          2020,
-          2021,
-          2022,
-          2023,
-          2024,
-          2025
-        ],
-        "format": "d",
-        "grid": false,
-        "domain": true,
-        "ticks": true
-      }
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": null
     },
-    "y": {
-      "field": "cb_share",
-      "type": "quantitative",
-      "title": "Central bank’s share of government debt (%)",
-      "scale": {
-        "domain": [
-          0,
-          25
-        ],
-        "nice": false
-      },
-      "axis": {
-        "values": [
-          0,
-          5,
-          10,
-          15,
-          20
-        ],
-        "labelExpr": "datum.value + '%'",
-        "gridColor": "#ece5d6",
-        "domain": true,
-        "ticks": true,
-        "minExtent": 36,
-        "maxExtent": 36
-      }
+    "font": "'Source Sans 3', 'Segoe UI', Arial, sans-serif",
+    "legend": {
+      "labelLimit": 220
     },
-    "detail": {
-      "field": "country",
-      "type": "nominal"
+    "axis": {
+      "labelColor": "#4b4b3c",
+      "labelFontSize": 12,
+      "domainColor": "#b5b09a",
+      "tickColor": "#b5b09a",
+      "titleColor": "#4b4b3c",
+      "titleFontWeight": "normal",
+      "titleFontSize": 12.5
     }
   },
   "layer": [
     {
-      "transform": [
-        {
-          "filter": "datum.country == 'Indonesia' && datum.year == 2015"
-        }
-      ],
-      "mark": {
-        "type": "rect",
-        "color": "#f3ecdd"
-      },
-      "encoding": {
-        "x": {
-          "datum": 2020,
-          "type": "quantitative"
-        },
-        "x2": {
-          "datum": 2022
-        },
-        "y": {
-          "value": 0
-        },
-        "y2": {
-          "value": "height"
-        },
-        "detail": null
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "datum.country == 'Indonesia' && datum.year == 2015"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "top",
-        "dx": 4,
-        "fontSize": 11,
-        "color": "#8a7a55",
-        "text": "Covid-19"
-      },
-      "encoding": {
-        "x": {
-          "datum": 2020,
-          "type": "quantitative"
-        },
-        "y": {
-          "value": 4
-        },
-        "detail": null
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "datum.country != 'Indonesia'"
-        }
-      ],
-      "mark": {
-        "type": "line",
-        "color": "#c9c4b2",
-        "strokeWidth": 1.6
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "datum.country != 'Indonesia' && datum.label_y != null"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "dx": 7,
-        "fontSize": 11,
-        "color": "#8d8a75"
-      },
-      "encoding": {
-        "y": {
-          "field": "label_y",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "country"
-        },
-        "opacity": {
-          "condition": {
-            "param": "pick",
-            "value": 0,
-            "empty": false
-          },
-          "value": 1
-        }
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "datum.country == 'Pakistan' && datum.year == 2019"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "dx": 7,
-        "dy": -2,
-        "fontSize": 11,
-        "color": "#8d8a75",
-        "text": "Pakistan"
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": {
-            "param": "pick"
+      "data": {
+        "url": "project_chart4.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "Date": "date",
+            "share": "number",
+            "place": "number"
           }
-        },
-        {
-          "filter": "datum.country != 'Indonesia'"
         }
-      ],
-      "mark": {
-        "type": "line",
-        "color": "#3f6a8a",
-        "strokeWidth": 3
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": {
-            "param": "pick"
-          }
-        },
-        {
-          "filter": "datum.country != 'Indonesia' && datum.label_y != null"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "dx": 7,
-        "fontSize": 12,
-        "fontWeight": "bold",
-        "color": "#3f6a8a"
       },
-      "encoding": {
-        "y": {
-          "field": "label_y",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "country"
-        }
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "datum.country == 'Indonesia' && datum.year >= 2019"
-        }
-      ],
       "mark": {
         "type": "area",
-        "color": "#56622f",
-        "opacity": 0.18
+        "stroke": "white",
+        "strokeWidth": 0.5
       },
       "encoding": {
-        "y": {
-          "field": "cb_share",
+        "color": {
+          "field": "owner",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Banks",
+              "Foreign investors",
+              "Bank Indonesia",
+              "Insurers and pension funds",
+              "Mutual funds",
+              "Others"
+            ],
+            "range": [
+              "#c9c4ad",
+              "#96402b",
+              "#56622f",
+              "#dcd8c6",
+              "#e8e4d6",
+              "#f1eee4"
+            ]
+          },
+          "sort": [
+            "Banks",
+            "Foreign investors",
+            "Bank Indonesia",
+            "Insurers and pension funds",
+            "Mutual funds",
+            "Others"
+          ],
+          "title": null,
+          "type": "nominal"
+        },
+        "order": {
+          "field": "place",
           "type": "quantitative"
         },
-        "y2": {
-          "datum": 9.0
+        "x": {
+          "field": "Date",
+          "type": "temporal",
+          "title": null,
+          "scale": {
+            "domain": [
+              {
+                "year": 2002,
+                "month": 12,
+                "date": 1
+              },
+              {
+                "year": 2026,
+                "month": 12,
+                "date": 31
+              }
+            ]
+          },
+          "axis": {
+            "values": [
+              {
+                "year": 2004,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2006,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2008,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2010,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2012,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2014,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2016,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2018,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2020,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2022,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2024,
+                "month": 1,
+                "date": 1
+              },
+              {
+                "year": 2026,
+                "month": 1,
+                "date": 1
+              }
+            ],
+            "format": "%Y",
+            "grid": false,
+            "domain": true,
+            "ticks": true,
+            "labelFontSize": 12
+          }
         },
-        "detail": null
+        "y": {
+          "axis": {
+            "values": [
+              0,
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1
+            ],
+            "format": ".0%",
+            "grid": true,
+            "gridColor": "#ece5d6",
+            "domain": true,
+            "ticks": true,
+            "minExtent": 36,
+            "maxExtent": 36
+          },
+          "field": "share",
+          "stack": "normalize",
+          "title": "Share of bonds held (%)",
+          "type": "quantitative"
+        }
       }
     },
     {
-      "transform": [
-        {
-          "filter": "datum.country == 'Indonesia' && datum.year == 2019"
-        }
-      ],
+      "data": {
+        "name": "data-884d2b11de0ade05a5b5209ee180a197"
+      },
       "mark": {
         "type": "rule",
-        "color": "#56622f",
+        "color": "#2e2f24",
         "strokeDash": [
-          3,
-          3
+          5,
+          4
         ],
-        "strokeWidth": 1.2
-      },
-      "encoding": {
-        "x2": {
-          "datum": 2025
-        },
-        "y": {
-          "datum": 9.0
-        },
-        "detail": null
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "datum.country == 'Indonesia' && datum.year == 2024"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "center",
-        "fontSize": 13,
-        "fontWeight": "bold",
-        "color": "#56622f",
-        "text": "+9 points since 2019"
-      },
-      "encoding": {
-        "y": {
-          "datum": 12.950000000000001
-        },
-        "detail": null
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "datum.country == 'Indonesia'"
-        }
-      ],
-      "mark": {
-        "type": "line",
-        "color": "#56622f",
-        "strokeWidth": 4
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "datum.country == 'Indonesia'"
-        },
-        {
-          "joinaggregate": [
-            {
-              "op": "max",
-              "field": "year",
-              "as": "last"
-            }
-          ],
-          "groupby": [
-            "country"
-          ]
-        },
-        {
-          "filter": "datum.year == datum.last"
-        },
-        {
-          "calculate": "'Indonesia, ' + format(datum.cb_share, '.0f') + '%'",
-          "as": "t"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "dx": 7,
-        "fontSize": 13,
-        "fontWeight": "bold",
-        "color": "#56622f"
-      },
-      "encoding": {
-        "text": {
-          "field": "t"
-        }
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": {
-            "param": "pick"
-          }
-        },
-        {
-          "filter": "datum.country != 'Indonesia'"
-        },
-        {
-          "joinaggregate": [
-            {
-              "op": "max",
-              "field": "year",
-              "as": "last"
-            }
-          ],
-          "groupby": [
-            "country"
-          ]
-        },
-        {
-          "filter": "datum.year == datum.last"
-        },
-        {
-          "calculate": "datum.country + ': ' + format(datum.cb_share, '.1f') + '% in ' + datum.year + ', ' + (datum.rank == 1 ? 'highest' : datum.rank + (datum.rank == 2 ? 'nd' : datum.rank == 3 ? 'rd' : 'th') + ' of ' + datum.n)",
-          "as": "readout"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "right",
-        "baseline": "top",
-        "fontSize": 14.5,
-        "fontWeight": "bold",
-        "color": "#3f6a8a"
+        "strokeWidth": 1.5
       },
       "encoding": {
         "x": {
-          "value": {
-            "expr": "width - 4"
-          }
-        },
-        "y": {
-          "value": 6
-        },
-        "text": {
-          "field": "readout"
-        },
-        "detail": null
+          "field": "min",
+          "type": "temporal"
+        }
       }
     },
     {
-      "transform": [
-        {
-          "filter": "datum.country == 'Indonesia'"
-        },
-        {
-          "joinaggregate": [
-            {
-              "op": "max",
-              "field": "year",
-              "as": "last"
-            }
-          ],
-          "groupby": [
-            "country"
-          ]
-        },
-        {
-          "filter": "datum.year == datum.last"
-        },
-        {
-          "calculate": "'Indonesia: ' + format(datum.cb_share, '.1f') + '% in ' + datum.year + ', ' + (datum.rank == 1 ? 'highest' : datum.rank + (datum.rank == 2 ? 'nd' : datum.rank == 3 ? 'rd' : 'th') + ' of ' + datum.n)",
-          "as": "readout"
-        }
-      ],
+      "data": {
+        "name": "data-950821a76ce95bf3ee16c10f59abef87"
+      },
       "mark": {
         "type": "text",
-        "align": "right",
-        "baseline": "top",
-        "fontSize": 14.5,
-        "fontWeight": "bold",
-        "color": "#56622f"
+        "color": "#8d8a75",
+        "fontSize": 12.5,
+        "fontWeight": "normal",
+        "lineBreak": "\n"
       },
       "encoding": {
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        },
         "x": {
-          "value": {
-            "expr": "width - 4"
-          }
+          "field": "Date",
+          "type": "temporal"
         },
         "y": {
-          "value": 27
-        },
-        "text": {
-          "field": "readout"
-        },
-        "detail": null
-      }
-    },
-    {
-      "params": [
-        {
-          "name": "pick",
-          "select": {
-            "type": "point",
-            "fields": [
-              "country"
-            ],
-            "on": "pointerover",
-            "nearest": true,
-            "clear": false
-          },
-          "value": [
-            {
-              "country": "Philippines"
-            }
-          ]
+          "value": -9
         }
-      ],
-      "mark": {
-        "type": "point",
-        "size": 70,
-        "opacity": 0
-      },
-      "encoding": {
-        "tooltip": [
-          {
-            "field": "country",
-            "title": "Country"
-          },
-          {
-            "field": "year",
-            "title": "Year",
-            "format": "d"
-          },
-          {
-            "field": "cb_share",
-            "title": "Central bank share of debt (%)",
-            "format": ".1f"
-          },
-          {
-            "field": "debt_usd_bn",
-            "title": "Government debt (US$ bn)",
-            "format": ",.0f"
-          }
-        ]
       }
     },
     {
@@ -552,24 +254,308 @@
         },
         "y2": {
           "value": 1
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "Date": "2026-12-22",
+            "mid": 0.0918,
+            "t": "Banks\n18%",
+            "c": "#6f6c5c",
+            "b": "bold",
+            "y": 0.0918
+          },
+          {
+            "Date": "2026-12-22",
+            "mid": 0.2496,
+            "t": "Foreign investors\n13%",
+            "c": "#96402b",
+            "b": "bold",
+            "y": 0.2496
+          },
+          {
+            "Date": "2026-12-22",
+            "mid": 0.4447,
+            "t": "Bank Indonesia\n26%",
+            "c": "#56622f",
+            "b": "bold",
+            "y": 0.4447
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 8,
+        "lineBreak": "\n",
+        "lineHeight": 14,
+        "fontSize": 12.5,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "field": "Date",
+          "type": "temporal"
         },
-        "detail": null
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "t"
+        },
+        "color": {
+          "field": "c",
+          "type": "nominal",
+          "scale": null
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "Date": "2026-12-22",
+            "mid": 0.6751,
+            "t": "Insurers and\npension funds",
+            "c": "#8d8a75",
+            "b": "normal",
+            "y": 0.6751
+          },
+          {
+            "Date": "2026-12-22",
+            "mid": 0.7925,
+            "t": "Mutual funds",
+            "c": "#8d8a75",
+            "b": "normal",
+            "y": 0.7925
+          },
+          {
+            "Date": "2026-12-22",
+            "mid": 0.9044,
+            "t": "Others",
+            "c": "#8d8a75",
+            "b": "normal",
+            "y": 0.9044
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 8,
+        "lineBreak": "\n",
+        "lineHeight": 14,
+        "fontSize": 11.5,
+        "fontWeight": "normal"
+      },
+      "encoding": {
+        "x": {
+          "field": "Date",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "t"
+        },
+        "color": {
+          "field": "c",
+          "type": "nominal",
+          "scale": null
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "project_chart4_amounts.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "Date": "date"
+          }
+        }
+      },
+      "params": [
+        {
+          "name": "hover3",
+          "select": {
+            "type": "point",
+            "fields": [
+              "Date"
+            ],
+            "nearest": true,
+            "on": "pointerover",
+            "clear": "pointerout"
+          }
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#2e2f24",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "Date",
+          "type": "temporal"
+        },
+        "opacity": {
+          "condition": {
+            "param": "hover3",
+            "value": 0.5,
+            "empty": false
+          },
+          "value": 0
+        },
+        "tooltip": [
+          {
+            "field": "Date",
+            "type": "temporal",
+            "title": "Month",
+            "format": "%B %Y"
+          },
+          {
+            "field": "Total_rp",
+            "type": "quantitative",
+            "title": "All bonds (Rp trillion)",
+            "format": ",.0f"
+          },
+          {
+            "field": "Banks_share",
+            "type": "quantitative",
+            "title": "Banks (%)",
+            "format": ".0%"
+          },
+          {
+            "field": "Banks_rp",
+            "type": "quantitative",
+            "title": "Banks (Rp trillion)",
+            "format": ",.0f"
+          },
+          {
+            "field": "Bank Indonesia_share",
+            "type": "quantitative",
+            "title": "Bank Indonesia (%)",
+            "format": ".0%"
+          },
+          {
+            "field": "Bank Indonesia_rp",
+            "type": "quantitative",
+            "title": "Bank Indonesia (Rp trillion)",
+            "format": ",.0f"
+          },
+          {
+            "field": "Insurers and pension funds_share",
+            "type": "quantitative",
+            "title": "Insurers and pension funds (%)",
+            "format": ".0%"
+          },
+          {
+            "field": "Insurers and pension funds_rp",
+            "type": "quantitative",
+            "title": "Insurers and pension funds (Rp trillion)",
+            "format": ",.0f"
+          },
+          {
+            "field": "Mutual funds_share",
+            "type": "quantitative",
+            "title": "Mutual funds (%)",
+            "format": ".0%"
+          },
+          {
+            "field": "Mutual funds_rp",
+            "type": "quantitative",
+            "title": "Mutual funds (Rp trillion)",
+            "format": ",.0f"
+          },
+          {
+            "field": "Foreign investors_share",
+            "type": "quantitative",
+            "title": "Foreign investors (%)",
+            "format": ".0%"
+          },
+          {
+            "field": "Foreign investors_rp",
+            "type": "quantitative",
+            "title": "Foreign investors (Rp trillion)",
+            "format": ",.0f"
+          },
+          {
+            "field": "Others_share",
+            "type": "quantitative",
+            "title": "Others (%)",
+            "format": ".0%"
+          },
+          {
+            "field": "Others_rp",
+            "type": "quantitative",
+            "title": "Others (Rp trillion)",
+            "format": ",.0f"
+          }
+        ]
       }
     }
   ],
-  "config": {
-    "font": "'Source Sans 3', 'Segoe UI', Arial, sans-serif",
-    "view": {
-      "stroke": null
-    },
-    "axis": {
-      "labelColor": "#4b4b3c",
-      "labelFontSize": 11,
-      "domainColor": "#c9c4ad",
-      "tickColor": "#c9c4ad",
-      "titleColor": "#4b4b3c",
-      "titleFontWeight": "normal",
-      "titleFontSize": 12
-    }
+  "height": 360,
+  "title": {
+    "text": "Who holds Indonesia’s government bonds, 2002–2026",
+    "anchor": "start",
+    "fontSize": 17,
+    "offset": 26,
+    "subtitle": [
+      "Share of tradable rupiah government bonds by owner. Dashed lines mark four eras found by k-means clustering",
+      "Hover to see each owner’s share and holdings in rupiah",
+      "Source: DJPPR, Ministry of Finance of Indonesia. Bank Indonesia’s holdings are net"
+    ],
+    "subtitleColor": "#666",
+    "subtitleFontSize": 13,
+    "color": "#2e2f24"
+  },
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-884d2b11de0ade05a5b5209ee180a197": [
+      {
+        "min": "2005-07-31T00:00:00"
+      },
+      {
+        "min": "2010-01-29T00:00:00"
+      },
+      {
+        "min": "2021-06-30T00:00:00"
+      }
+    ],
+    "data-950821a76ce95bf3ee16c10f59abef87": [
+      {
+        "Date": "2004-03-31T00:00:00",
+        "label": "Post-Asian\ncrisis"
+      },
+      {
+        "Date": "2007-10-16T00:00:00",
+        "label": "Stabilising"
+      },
+      {
+        "Date": "2015-09-30T00:00:00",
+        "label": "Foreign inflows"
+      },
+      {
+        "Date": "2024-03-26T12:00:00",
+        "label": "Post-pandemic"
+      }
+    ]
+  },
+  "width": "container",
+  "padding": {
+    "left": 0,
+    "top": 5,
+    "right": 2,
+    "bottom": 5
   }
 }

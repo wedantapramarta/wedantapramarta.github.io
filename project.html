@@ -4,8 +4,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Who lends to Indonesia’s government? | Anak Agung Made Wedanta Pramarta</title>
-    <meta name="description" content="Covid pushed foreign investors out of Indonesia’s government bonds. The central bank filled the gap, and it still holds a quarter of them.">
+    <title>Understanding Indonesia’s reliance on its central bank | Anak Agung Made Wedanta Pramarta</title>
+    <meta name="description" content="Comparing who holds Indonesia’s government bonds with other emerging markets and with its own history.">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:wght@600&display=swap">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
@@ -28,74 +28,64 @@
 
         <!-- ============ OPENING ============ -->
         <header class="opening">
-            <h1>When foreign investors pull back, who lends to Indonesia’s government?</h1>
-            <p class="standfirst">Covid pushed foreign investors out of Indonesia’s government bonds. The central bank filled the gap, and six years later it still holds a quarter of them.</p>
-                </header>
+            <h1>Understanding Indonesia’s reliance on its central bank since the pandemic</h1>
+            <p class="standfirst">Comparing who holds Indonesia’s government bonds with other emerging markets and with its own history</p>
+        </header>
 
-        <p>In March 2020, as Covid-19 spread, investors around the world sold anything that looked risky. Indonesia was hit hard. By 19 March, foreign investors had sold Rp 92.8 trillion of its government bonds that year, and the central bank had bought about Rp 163 trillion to steady the market (<a href="https://www.thejakartapost.com/news/2020/03/20/bi-injects-10-1b-to-stabilize-bond-markets-as-investors-dump-indonesian-assets.html">Jakarta Post</a>). The rupiah fell to its weakest level since the 1998 crisis (<a href="https://www.thejakartapost.com/news/2020/03/21/rupiah-at-1998-crisis-level-pressures-reserves-foreign-denominated-debt">Jakarta Post</a>).</p>
+        <p>The Covid-19 pandemic was a global crisis, but it hit every country differently, and the years since have been far from calm. This page asks a narrower question: how sustainable is the way Indonesia has relied on its central bank to get through them?</p>
 
-        <p>Foreign selling makes the news, but what replaces it matters just as much. When the central bank buys government bonds, it creates new money to fund the government. That helps in an emergency. If it lasts, it could raise inflation and leave less room to act in the next crisis.</p>
+        <p>The lens is simple: how much of the government’s bonds its own central bank owns. When a central bank buys government bonds, the government is in effect funding part of its spending with money the central bank creates. That is a legitimate policy tool, and often a useful one in an emergency. Left unchecked, it can feed inflation, weaken trust in the currency and leave less room to act in the next crisis.</p>
 
-        <p>This page asks who lends to Indonesia’s government now, whether that is unusual in Asia, and what would make Indonesia safer next time.</p>
-        <div class="data-box">
-            <h3>The data</h3>
-            <p>Indonesia’s figures come from the Ministry of Finance’s debt office (DJPPR), which publishes who owns the government’s tradable rupiah bonds; I combined its files from 2002 to December 2026. Comparisons with other countries use the IMF’s Sovereign Debt Investor Base for Emerging Markets and its World Revenue Longitudinal Data.</p>
-            <p>I cleaned and combined the data in Python (pandas) and drew the charts in Vega-Lite. Notes for replication sit under each chart, and all code and data are in the <a href="https://github.com/wedantapramarta/wedantapramarta.github.io/tree/main/project_data">repository</a>.</p>
-        </div>
+        <p>This is an exploratory analysis rather than a formal study. It starts with who has been buying Indonesia’s government bonds: foreign investors and Bank Indonesia, the central bank.</p>
 
-
-        <!-- ============ CHART 1: foreign investors and Bank Indonesia ============ -->
+        <!-- ============ CHART 1 ============ -->
         <section id="swap">
-            <h2>Foreign investors left, and the central bank took their place</h2>
+            <h2>Bank Indonesia’s share of government bonds rose sharply after the pandemic</h2>
+            <figure><div id="chart1" class="chart"></div></figure>
 
-            <figure>
-                <div id="chart1" class="chart"></div>
-                <figcaption>Hover over the chart to see any month.</figcaption>
-            </figure>
+            <p>Within a year of the pandemic, Bank Indonesia’s share of the government’s rupiah bonds more than doubled, from 10% to 23%. Within two years, foreign investors’ share halved, from 39% to 19%. In March 2020 alone, foreigners sold Rp 121 trillion of bonds while the central bank bought Rp 76 trillion.</p>
 
-            <p>At the end of 2019, foreign investors held 39% of Indonesia’s rupiah government bonds and Bank Indonesia 10%. In March 2020 alone, foreigners sold Rp 121 trillion while the central bank bought Rp 76 trillion. By March 2021, the central bank held more than all foreign investors combined.</p>
-
-            <p>Six years on, neither line has gone back. Foreign investors did not sell everything, though: they still hold nearly 90% as many rupiah bonds as in 2019. Their share fell because the debt more than doubled, and the central bank and local investors bought most of the new bonds.</p>
+            <p>Both lines point the same way. A rising central bank share means the government is leaning on money created at home rather than on savings or a deep financial market; a falling foreign share suggests investors came to see Indonesia’s bonds as riskier. Foreigners did not sell everything: they still hold nearly 90% as many bonds as in 2019. But the debt has more than doubled since then, and the central bank and local investors bought most of the new bonds. That raises three questions:</p>
+            <ol class="questions">
+                <li>How does Indonesia compare with other emerging markets?</li>
+                <li>Has Indonesia been here before?</li>
+                <li>What can Indonesia do?</li>
+            </ol>
 
             <details class="notes">
                 <summary>Notes for replication</summary>
                 <ul>
                     <li>Data: DJPPR, Ministry of Finance, ownership of tradable rupiah government bonds, last published day of each month, December 2015 to December 2026.</li>
-                    <li>Bank Indonesia: the gross figure, every bond it holds, published from 31 December 2015, which is why the chart starts there. It is steady because day-to-day monetary operations with banks do not move it.</li>
-                    <li>Chart 3 uses the net figure, which leaves out bonds lent to banks, because its owners must add up to 100%. So it shows 26% for December 2026 against 25% here.</li>
+                    <li>Bank Indonesia: the gross figure, every bond it holds, published from 31 December 2015, which is why the chart starts there. It is steady because day-to-day monetary operations with banks do not move it. Chart 4 uses the net figure instead (see its notes).</li>
                     <li>Code: <a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/project_data/make_chart1_data.py">make_chart1_data.py</a>.</li>
                 </ul>
             </details>
         </section>
 
+        <!-- ============ CHART 2 ============ -->
+        <p class="kicker">1. How does Indonesia compare with other emerging markets?</p>
+        <section id="emerging-markets">
+            <h2>Indonesia’s pattern looks more like that of emerging markets under strain</h2>
+            <figure><div id="chart2" class="chart"></div></figure>
 
-        <!-- ============ CHART 2: who replaced foreign investors ============ -->
-        <section id="swap-compared">
-            <h2>Indonesia is in uncomfortable company</h2>
-
-            <figure>
-                <div id="chart2" class="chart"></div>
-                <figcaption>Click a circle for its details, or pick a region in the menu under the chart.</figcaption>
-            </figure>
-
-            <p>Each circle is an emerging market. Further left means foreign investors held a smaller share of its government debt in 2025 than in 2019; higher up means its central bank held a larger one. Most countries cluster near the middle, where little changed. The shaded corner is where foreigners left and the central bank filled the gap, and four of 61 went much further into it than the rest.</p>
+            <p>Each circle is an emerging market. Further left means foreign investors held a smaller share of its government debt in 2025 than in 2019; higher up means its central bank held a larger one. As in the first chart, a falling foreign share is read as investors growing warier, and a rising central bank share as the government leaning on its central bank. Within Asia and the Pacific, no country moved as far left as Indonesia. Across all 61, only three moved further into the top-left corner, and Indonesia’s government debt is more than four times the size of any of theirs.</p>
 
             <div class="table-wrap">
                 <table class="compare">
-                    <caption>The four furthest in: change in share of government debt, 2019–2025</caption>
+                    <caption>The four furthest into the top-left corner: change in share of government debt, 2019–2025</caption>
                     <thead>
-                        <tr><th scope="col">Country</th><th scope="col">Foreign</th><th scope="col">Central bank</th><th scope="col">Where it stands</th></tr>
+                        <tr><th scope="col">Country</th><th scope="col">Government debt, 2025</th><th scope="col">Foreign</th><th scope="col">Central bank</th><th scope="col">Where it stands</th></tr>
                     </thead>
                     <tbody>
-                        <tr><th scope="row">Bolivia</th><td class="num down">−21 pts</td><td class="num up">+29 pts</td><td><strong>Needed a rescue.</strong> Its central bank funded the deficit until dollars ran out; an IMF loan now bans this.</td></tr>
-                        <tr><th scope="row">Iraq</th><td class="num down">−12 pts</td><td class="num up">+15 pts</td><td><strong>Oil shock.</strong> Oil is 90% of revenue; when war closed Hormuz in 2026, the central bank helped pay salaries.</td></tr>
-                        <tr><th scope="row">Tunisia</th><td class="num down">−33 pts</td><td class="num up">+10 pts</td><td><strong>A yearly habit.</strong> Central bank loans every year since a 2024 law change; rated B-, below investment grade.</td></tr>
-                        <tr class="highlight"><th scope="row">Indonesia</th><td class="num down">−21 pts</td><td class="num up">+9 pts</td><td><strong>No crisis yet.</strong> Investment grade, debt near 40% of GDP, but two of three rating agencies now have a negative outlook.</td></tr>
+                        <tr><th scope="row">Bolivia</th><td class="num">US$57bn</td><td class="num bad">−21 pts</td><td class="num bad">+29 pts</td><td><strong>Needed an IMF rescue.</strong> Its central bank funded the deficit until dollars ran out; a new IMF loan bans this (<a href="https://www.latintimes.com/bolivia-clears-first-imf-review-unlock-214-million-recession-tougher-reforms-loom-603025">Latin Times</a>).</td></tr>
+                        <tr><th scope="row">Iraq</th><td class="num">US$129bn</td><td class="num bad">−12 pts</td><td class="num bad">+15 pts</td><td><strong>Oil shock.</strong> Oil is 90% of revenue; when the 2026 war closed the Strait of Hormuz, the central bank helped pay public salaries (<a href="https://www.dw.com/en/iraq-iran-war-payments-salaries-oil-strait-of-hormuz-shipping-graphic/a-78341409">DW</a>).</td></tr>
+                        <tr><th scope="row">Tunisia</th><td class="num">US$49bn</td><td class="num bad">−33 pts</td><td class="num bad">+10 pts</td><td><strong>Political turmoil.</strong> After the president seized sweeping powers in 2021, foreign investors pulled back; Tunisia turned down an IMF bailout in 2023 and changed the law in 2024 so its central bank could fund the budget (<a href="https://carnegieendowment.org/middle-east/research/2024/12/independence-usurped-tunisias-central-bank-under-kais-saieds-rule">Carnegie</a>).</td></tr>
+                        <tr class="highlight"><th scope="row">Indonesia</th><td class="num">US$576bn</td><td class="num bad">−21 pts</td><td class="num bad">+9 pts</td><td><strong>No crisis yet.</strong> Investment grade, with debt near 40% of GDP. But its debt is more than four times Iraq’s, so any rescue would have to be far larger.</td></tr>
                     </tbody>
                 </table>
             </div>
 
-            <p class="takeaway">Indonesia can still hold. If its central bank keeps funding the government, the risk of a financial crisis grows.</p>
+            <p>On this measure, Indonesia shows symptoms usually seen in countries under strain, yet it is not in crisis. That raises a further question: why has its central bank not stepped back since the pandemic, and did Indonesia’s Asian neighbours behave differently?</p>
 
             <details class="notes">
                 <summary>Notes for replication</summary>
@@ -104,120 +94,118 @@
                     <li>Countries: the IMF’s dataset covers 85 emerging markets; the 61 shown are all those with figures for total debt, foreign holdings and central bank holdings in both 2019 and 2025. The IMF classes economies as advanced, emerging or low-income by income per head, how diversified their exports are and how open their finances are.</li>
                     <li>The other 24 are left out for missing figures, not by choice. Their figures stop before 2025: Antigua and Barbuda, Azerbaijan, Belarus, Iran, Lebanon, Montenegro, Nigeria, Palau, Panama, Sri Lanka, Venezuela, Vietnam. No central bank figure for 2019 or 2025: Botswana, Gabon, Mongolia, Russia, Saudi Arabia, Turkmenistan. No usable total-debt series: Brunei, Equatorial Guinea, Libya, St. Kitts and Nevis, Syria, and the Bahamas (zero recorded for 2025).</li>
                     <li>Low-income countries, which the IMF lists separately because their governments borrow mainly through official loans rather than bonds, are not included (such as Bangladesh, Cambodia and Nepal). Advanced economies are not in this dataset.</li>
-                    <li>Share = each group’s holdings divided by all government debt; circle size is total government debt in US dollars, 2025. These figures include foreign-currency bonds and loans, so Indonesia’s shares differ from chart 1, which covers tradable rupiah bonds only.</li>
-                    <li>Shaded area: foreign share fell and central bank share rose.</li>
-                    <li>Sources for the table. Bolivia: <a href="https://www.imf.org/en/news/articles/2026/10/02/pr26317-bolivia-imf-approves-36-month-eff-arrangement">IMF, October 2026</a>; <a href="https://www.imf.org/-/media/files/publications/cr/2025/english/1bolea2025002-print-pdf.pdf">IMF, 2025</a>. Iraq: <a href="https://www.agbi.com/economy/2026/10/oil-revenue-slump-leaves-iraq-facing-23bn-budget-deficit/">AGBI, October 2026</a>; <a href="https://shafaq.com/en/Report/Iraq-turns-to-bank-borrowing-to-cover-August-salaries-amid-oil-revenue-collapse">Shafaq News, 2026</a>. Tunisia: <a href="https://documents1.worldbank.org/curated/en/099159009182658945/pdf/IDU-538cdb5d-b4d8-4bfb-8425-26000e34cee1.pdf">World Bank, 2026</a>; <a href="https://www.lapresse.tn/2026/09/08/fitch-maintient-la-note-de-la-tunisie-a-b-avec-une-perspective-stable/">Fitch via La Presse, September 2026</a>. Indonesia: <a href="https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_285526.aspx">Fitch, March 2026</a>; Moody’s, February 2026; S&amp;P kept a stable outlook in July 2026.</li>
-                    <li>Regions: Asia and Pacific (East, South, Southeast and Central Asia and the Pacific); Europe (including Türkiye, Russia and the Caucasus); Latin America and Caribbean; Middle East and Africa (North Africa, the Middle East and Sub-Saharan Africa) (<a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/project_data/regions.py">regions.py</a>).</li>
+                    <li>Shares are of all government debt, including foreign-currency bonds and loans, so Indonesia’s figures differ from chart 1. Circle size: total government debt in US dollars, 2025, in three bands.</li>
+                    <li>Regions: Asia and Pacific (East, South, Southeast and Central Asia and the Pacific); Europe (including Türkiye, Russia and the Caucasus); Latin America and Caribbean; Middle East and Africa (<a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/project_data/regions.py">regions.py</a>).</li>
+                    <li>Indonesia’s rating: investment grade at all three main agencies, though Moody’s and Fitch cut their outlooks to negative in 2026 (<a href="https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_285526.aspx">Fitch, March 2026</a>).</li>
                     <li>Code: <a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/project_data/make_chart2_data.py">make_chart2_data.py</a>.</li>
                 </ul>
             </details>
         </section>
 
+        <!-- ============ CHART 3 ============ -->
+        <section id="asian-peers">
+            <h2>Among its Asian peers, only Indonesia’s central bank stayed in, even as the debt grew about 12% a year</h2>
+            <figure><div id="chart3" class="chart"></div></figure>
 
-        <!-- ============ CHART 3: four eras of who funds Indonesia ============ -->
+            <p>Before Covid, Bank Indonesia held about 9% of all government debt; by 2025 it held 18%, the highest share among these Asian economies. The Philippines stepped in almost as far in 2020 and has since stepped back. Pakistan’s central bank held even more before Covid, until a 2022 law banned it from lending to the government.</p>
+
+            <p>A steady share does not mean the central bank has stopped buying. The debt grew by about 12% a year in rupiah, so holding the same share means holding ever more bonds: Bank Indonesia’s holdings roughly quadrupled, from about Rp 430 trillion in 2019 to Rp 1,750 trillion in 2025.</p>
+
+            <p>These shares are lower than in the first chart because the IMF measures differently. It divides by all government debt, including foreign-currency bonds and loans, while DJPPR counts only tradable rupiah bonds. Its 2019 starting point is also higher, probably because it includes bonds the central bank holds that are not traded. Both sources show the same jump.</p>
+
+            <details class="notes">
+                <summary>Notes for replication</summary>
+                <ul>
+                    <li>Same IMF dataset as chart 2, annual, 2015 to 2025: the central bank’s share of all government debt. Rupiah amounts use the IMF’s end-year exchange rates.</li>
+                    <li>Group: Indonesia’s neighbours with data (Malaysia, the Philippines, Thailand, Vietnam, Cambodia, Timor-Leste, Papua New Guinea), plus the other large emerging Asian economies, with government debt above US$100 billion (China, India, Bangladesh, Pakistan). This chart compares neighbours rather than peers, so it takes countries from both the IMF’s emerging-market and low-income tables; that is why it differs from the Asian countries in chart 2. Vietnam’s data end in 2022.</li>
+                    <li>Not shown, for lack of data, not by choice: Singapore and Australia are advanced economies, which this dataset does not cover; Brunei has no total government debt; Laos’s central bank figures stop in 2010 and Myanmar’s in 2020.</li>
+                    <li>Pakistan: the 2022 amendment to the State Bank of Pakistan Act bans direct central bank credit to the government (<a href="https://www.dawn.com/news/1748601">Dawn</a>; <a href="https://www.brecorder.com/news/40238290">State Bank statement via Business Recorder</a>).</li>
+                    <li>Code: <a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/project_data/make_chart3_5_data.py">make_chart3_5_data.py</a>.</li>
+                </ul>
+            </details>
+        </section>
+
+        <!-- ============ CHART 4 ============ -->
+        <p class="kicker">2. Has Indonesia been here before?</p>
         <section id="eras">
-            <h2>Four eras, and a new one since 2021</h2>
+            <h2>Since the Asian financial crisis, the bond market has gone through four eras, and the latest has the most central bank ownership</h2>
+            <figure><div id="chart4" class="chart"></div></figure>
 
-            <figure>
-                <div id="chart3" class="chart"></div>
-                <figcaption>Hover over the chart to see every owner’s share in any month.</figcaption>
-            </figure>
+            <p>To see whether this is new, I grouped every month since 2002 by its mix of owners using k-means clustering. After the Asian financial crisis, banks held almost everything. As Indonesia stabilised, foreigners moved in, and from 2010 to mid-2021 they were the main lenders. Since the pandemic, a new era has begun: Bank Indonesia’s share has risen to a level never seen before in these records, while foreign investors’ share is about a third of its peak.</p>
 
-            <p>Clustering the months by k-means finds four eras. After the Asian crisis, banks held almost everything. As markets stabilised, foreigners moved in, and from 2010 to mid-2021 they were the main lenders. Since the pandemic, a new mix has formed: Bank Indonesia holds a quarter, and local insurers, pension funds and individuals hold more than ever.</p>
+            <p>Not every owner matters equally. Pension funds and insurers are the steadiest buyers of government bonds: they need safe, long-term assets and rarely sell in a panic. Their share has grown only slowly, from 17% in 2019 to 20%, while other local investors, mostly individuals, grew faster, from 9% to 19%. Banks’ share fell, although their holdings more than doubled; arguably that is healthier, as banks are better used lending to businesses.</p>
 
             <details class="notes">
                 <summary>Notes for replication</summary>
                 <ul>
                     <li>Data: DJPPR, Ministry of Finance, ownership of tradable rupiah government bonds, end of each month, December 2002 to December 2026.</li>
-                    <li>Eras: k-means clustering on each month’s mix of owners, four groups (from my <a href="https://colab.research.google.com/drive/1l_QPZKlSsvV36HP-RYrgt_DyqlLcJYov">CC10 notebook</a>). The era names are mine.</li>
+                    <li>Bank Indonesia: the single figure DJPPR published until 2015, then the net figure, which leaves out bonds lent to banks in day-to-day operations. The net figure is used here because all owners must add up to 100%; so this chart shows 26% for December 2026, against 25% (gross) in chart 1.</li>
+                    <li>Eras: k-means clustering on each month’s mix of owners, four groups (from my <a href="https://colab.research.google.com/drive/1l_QPZKlSsvV36HP-RYrgt_DyqlLcJYov">CC10 notebook</a>). The era names are mine. “Others” is mostly individuals.</li>
+                    <li>Code: rupiah amounts in the hover, <a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/project_data/make_chart4_data.py">make_chart4_data.py</a>.</li>
                 </ul>
             </details>
         </section>
 
-
-
-        <!-- ============ CHART 4: did central banks step back ============ -->
-        <section id="step-back">
-            <h2>Among its Asian peers, only Indonesia’s central bank stayed in</h2>
-
-            <figure>
-                <div id="chart4" class="chart"></div>
-                <figcaption>Hover over a line to compare that country with Indonesia.</figcaption>
-            </figure>
-
-            <p>Before Covid, Indonesia’s central bank held 9% of government debt. It now holds 18%, three times any other in the group. The Philippines stepped in almost as far, then gave most of it back. Pakistan went the other way: its central bank held 23% in 2019, until a 2022 law banned lending to the government.</p>
-
-            <details class="notes">
-                <summary>Notes for replication</summary>
-                <ul>
-                    <li>Same IMF dataset as chart 2, annual, 2015 to 2025: the central bank’s share of all government debt.</li>
-                    <li>Group: Indonesia’s neighbours with data (Malaysia, the Philippines, Thailand, Vietnam, Cambodia, Timor-Leste, Papua New Guinea), plus the other large emerging Asian economies, with government debt above US$100 billion (China, India, Bangladesh, Pakistan). Cambodia, Timor-Leste, Papua New Guinea and Bangladesh come from the IMF’s low-income table. Vietnam’s data end in 2022.</li>
-                    <li>Not shown, for lack of data, not by choice: Singapore and Australia are advanced economies, which this IMF dataset does not cover; Brunei has central bank figures but no total government debt; Laos’s central bank figures stop in 2010 and Myanmar’s in 2020.</li>
-                    <li>Pakistan: the 2022 amendment to the State Bank of Pakistan Act bans direct central bank credit to the government (<a href="https://www.dawn.com/news/1748601">Dawn</a>; <a href="https://www.brecorder.com/news/40238290">State Bank statement via Business Recorder</a>).</li>
-                    <li>End labels are spaced so they do not overlap, so some sit slightly above their line.</li>
-                    <li>Code: <a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/project_data/make_chart4_5_data.py">make_chart4_5_data.py</a>.</li>
-                </ul>
-            </details>
-        </section>
-
-
-        <!-- ============ CHART 5: steady local lenders ============ -->
+        <!-- ============ CHART 5 ============ -->
+        <p class="kicker">3. What can Indonesia do?</p>
         <section id="local-lenders">
-            <h2>A steadier lender is growing, but the gap is still wide</h2>
+            <h2>Indonesia’s local non-bank lenders grew quickly, but the gap is still wide</h2>
+            <figure><div id="chart5" class="chart"></div></figure>
 
-            <figure>
-                <div id="chart5" class="chart"></div>
-                <figcaption>Hover over a dot for details, or pick a region in the menu under the chart.</figcaption>
-            </figure>
+            <p>Insurers, pension funds and other local investors tend to stay when foreigners leave. Indonesia started near the bottom: 12% in 2015, 38th of 49 emerging markets. Its share has since risen to 28%, one of the fastest rises, but that only brings it to the middle, while more stable economies such as India, Malaysia and South Africa have held 40% or more for a decade.</p>
 
-            <p>Insurers, pension funds and other local investors tend to stay when foreigners leave. Indonesia started near the bottom: 12% in 2015, 38th of 49 emerging markets. Its share has since risen to 28%, one of the fastest rises, but that only brings it to the middle. Stable economies such as India, Malaysia and South Africa have held 40% or more for a decade.</p>
+            <p>The fourth chart shows where Indonesia’s growth came from: more from individuals than from pension funds. That is still far better than relying on the central bank, but individual savers tend to sell faster in a crisis. The more durable reform is to grow pension funds and steer more of their savings into government bonds.</p>
 
             <details class="notes">
                 <summary>Notes for replication</summary>
                 <ul>
-                    <li>Same IMF table as chart 2: domestic non-banks (insurers, pension funds, investment funds and other local non-bank holders). The chart compares 2015 with 2025, a longer window than chart 2, because local investors build up slowly.</li>
+                    <li>Same IMF table as chart 2: domestic non-banks (insurers, pension funds, investment funds and other local holders, including individuals). The chart compares 2015 with 2025, a longer window than chart 2, because local investors build up slowly.</li>
                     <li>49 countries: the 61 from chart 2, minus 12 that have no usable figure for local non-bank investors: five have none for 2015 or 2025 (Bahrain, Qatar, the United Arab Emirates, Oman, Kosovo) and seven are recorded at exactly 0%, which usually means the figure was not collected (Algeria, Kuwait, the Dominican Republic, Nauru, Ecuador, Seychelles, Fiji).</li>
                     <li>Sorted by 2015 share. Blue: the share rose between 2015 and 2025; orange: it fell. Indonesia’s rise of 15.7 points is the 8th largest of the 49.</li>
-                    <li>Regions: Asia (East, South, Southeast and Central Asia; no Pacific country has a usable figure); Europe (including Türkiye, Russia and the Caucasus); Latin America and Caribbean; Middle East and Africa (North Africa, the Middle East and Sub-Saharan Africa) (<a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/project_data/regions.py">regions.py</a>).</li>
-                    <li>Code: <a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/project_data/make_chart4_5_data.py">make_chart4_5_data.py</a>.</li>
+                    <li>Regions: Asia (East, South, Southeast and Central Asia; no Pacific country has a usable figure); Europe; Latin America and Caribbean; Middle East and Africa (<a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/project_data/regions.py">regions.py</a>).</li>
+                    <li>Code: <a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/project_data/make_chart3_5_data.py">make_chart3_5_data.py</a>.</li>
                 </ul>
             </details>
         </section>
 
-
-        <!-- ============ CHART 6: tax ============ -->
+        <!-- ============ CHART 6 ============ -->
         <section id="tax">
-            <h2>The real limit is tax</h2>
+            <h2>Tax, the government’s main source of income, is another limit: Indonesia is in the bottom fifth of the world</h2>
+            <figure><div id="chart6" class="chart"></div></figure>
 
-            <figure>
-                <div id="chart6" class="chart"></div>
-                <figcaption>Click a dot for its details, or pick a region in the menu under the chart.</figcaption>
-            </figure>
+            <p>Indonesia’s government debt, at around 40% of GDP, is often called low. The tighter limit is income: it collects taxes worth only 10% of GDP, and just 32 of 192 countries collect less, most of them oil exporters or fragile states. A large population is no excuse: India collects 18%, above the median for emerging and developing economies, and China collects 13% even though its government also raises money from state firms and land sales.</p>
 
-            <p>At 40% of GDP, Indonesia’s debt is often called low. The tighter limit is income: it collects taxes worth just 10% of GDP. Only 32 of 192 countries collect less, mostly oil exporters or fragile states. The biggest gap is taxes on spending, such as VAT: 4.6% of GDP, about half of Thailand’s. And with 58% of workers informal, personal income tax raises under 2% of GDP.</p>
+            <p>Indonesia’s biggest gaps are value-added tax (VAT) and personal income tax. Almost six in ten workers are informal, and small firms with turnover below Rp 4.8 billion a year pay a simple 0.5% tax on sales and do not have to charge VAT. Both the World Bank and the OECD have flagged that threshold as unusually high.</p>
 
             <details class="notes">
                 <summary>Notes for replication</summary>
                 <ul>
-                    <li>Data: IMF World Revenue Longitudinal Data, taxes as % of GDP, latest year available (2022 to 2024). General government where published, otherwise central government, which is lower.</li>
-                    <li>Social security contributions are excluded: none are recorded for Indonesia, so including them would make the comparison unfair.</li>
-                    <li>Groups: IMF advanced economies; oil and gas exporters whose budgets rely on resource revenue (an approximate list, in the code); all other emerging and developing economies.</li>
-                    <li>Regions: Southeast Asia (ASEAN and Timor-Leste); rest of Asia (East, South and Central Asia); Pacific; Europe (including Türkiye, Russia and the Caucasus); Latin America and Caribbean; Middle East and North Africa; Sub-Saharan Africa (<a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/project_data/regions.py">regions.py</a>).</li>
+                    <li>Data: IMF World Revenue Longitudinal Data, taxes as % of GDP, latest year available (2022 to 2024). General government where published, otherwise central government, which is lower. Social security contributions are excluded, as none are recorded for Indonesia.</li>
+                    <li>Groups: IMF advanced economies (including Bulgaria and Liechtenstein, reclassified in 2026); oil and gas exporters whose budgets rely on resource revenue (an approximate list, in the code); all other emerging and developing economies.</li>
+                    <li>Tax breakdown, 2024 (same dataset): Indonesia raises 4.6% of GDP from taxes on goods and services such as VAT (Thailand 8.9%, Philippines 7.6%) and 1.8% from personal income tax.</li>
+                    <li>Informal workers: 57.93% of employed people in August 2026 (<a href="https://www.bps.go.id/en/news/2026/12/11/957/kepala-bps-ri-dan-menteri-ketenagakerjaan-bahas-tantangan-pekerjaan-informal.html">BPS</a>). VAT threshold: <a href="https://news.ddtc.co.id/en/news/1821331/world-bank-flags-taxable-person-threshold-and-vat-exemption-facility">World Bank, July 2026</a>; <a href="https://news.ddtc.co.id/en/news/1824664/oecd-flags-major-loophole-in-indonesias-tax-system-over-vat-threshold">OECD, December 2026</a> (both via DDTCNews).</li>
+                    <li>Regions: Southeast Asia; rest of Asia; Pacific; Europe; Latin America and Caribbean; Middle East and North Africa; Sub-Saharan Africa; North America (<a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/project_data/regions.py">regions.py</a>).</li>
                     <li>Code: <a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/project_data/make_chart6_data.py">make_chart6_data.py</a>.</li>
                 </ul>
             </details>
         </section>
 
-
         <!-- ============ CONCLUSION ============ -->
         <section id="conclusion">
-            <h2>What would make Indonesia safer next time</h2>
-            <p>Indonesia is not in crisis. But since Covid its central bank has become a lender the government relies on, and few emerging markets have gone as far.</p>
-            <p>Three steps would help. Collect more tax, so the government needs to borrow less. Let Bank Indonesia step back gradually, so it has room to act in the next crisis. And grow pension funds and insurers, the local lenders that stay when foreigners leave.</p>
-            <p>This analysis has limits. Ownership data show who holds the debt, not why: much of Bank Indonesia’s buying began as an emergency agreement with the government in 2020. The IMF’s 2025 figures are preliminary, and the comparisons put very different economies side by side. A fuller study would add interest costs and inflation.</p>
-            <p>None of this is easy: Indonesia has tried to raise tax for years. But the longer the central bank stays in, the harder it will be to step out.</p>
+            <h2>Conclusion</h2>
+            <p>Since the pandemic, Indonesia has come to rely on its central bank in a way few emerging markets have, and in a way it never has before. Its low tax take narrows the alternatives. The pattern resembles that of countries under strain, though Indonesia itself is not in crisis: the economy still functions without obvious stress, even as investors question the transparency of its stock market (<a href="https://www.thestar.com.my/business/business-news/2026/06/19/msci-raises-new-indonesia-transparency-concerns-ahead-of-emerging-markets-verdict">The Star</a>) and ambitious government programmes stretch the budget. The trend can still be reversed: by letting Bank Indonesia step back gradually, so it has room to act in the next crisis; by growing pension funds and insurers, the local lenders that stay when foreigners leave; and by widening the tax base, bringing more firms into VAT and more workers into formal jobs.</p>
+
+            <p>This analysis has limits. Central bank support takes many forms, from buying bonds directly from the government, as Indonesia did under its 2020 burden-sharing agreement, to buying them in the market, and ownership shares capture only part of it. There is no single indicator of a coming crisis, and every country has its own history and institutions, so the comparisons are suggestive rather than conclusive. The findings rest on correlations; more data, such as interest costs and inflation, would sharpen them.</p>
+
+            <p>Even so, one thing is hard to dispute. Since Covid, Indonesia has moved away from most of its peers and towards countries in trouble, and its own history offers no guide to how this ends. That alone is reason to start changing direction, gradually, before a crisis forces the lesson.</p>
         </section>
 
+        <!-- ============ THE DATA ============ -->
+        <div class="data-box">
+            <h3>The data</h3>
+            <p>Indonesia’s figures come from the Ministry of Finance’s debt office (DJPPR), which publishes who owns the government’s tradable rupiah bonds; I combined its files from December 2002 to December 2026. Comparisons with other countries use two IMF datasets: the Sovereign Debt Investor Base for Emerging Markets (charts 2, 3 and 5) and the World Revenue Longitudinal Data (chart 6), including its breakdown of taxes by type. Informal employment comes from Statistics Indonesia (BPS), and the four-country table draws on the reports linked in it.</p>
+            <p>I cleaned and combined the data in Python (pandas) and drew the interactive charts in Vega-Lite. Notes for replication sit under each chart, and all code and data are in the <a href="https://github.com/wedantapramarta/wedantapramarta.github.io/tree/main/project_data">repository</a>.</p>
+        </div>
 
     </main>
 
