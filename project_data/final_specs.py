@@ -382,12 +382,15 @@ save(1, c)
 c = load(2)
 c["title"]["text"] = "Change in foreign and central bank ownership of government debt, 61 emerging markets"
 c["title"]["subtitle"] = sub("Percentage points, 2019 to 2025: foreign investors’ share (across) and the central bank’s share (up)",
-                             "Click a circle for details, click the size legend to highlight a debt band, or use the menu below",
+                             "Click a circle for details. Click a size in the legend to highlight it; click it again, or double-click, to show all",
                              SRC_IMF)
 for l in c["layer"]:
     names = [p["name"] for p in l.get("params", [])]
     if "picked" in names:                                     # the interactive circles
-        l["params"].append({"name": "band", "select": {"type": "point", "fields": ["debt_size"]}, "bind": "legend"})
+        # toggle: clicking a band again removes it, so the chart goes back to showing everything;
+        # double-clicking anywhere on the chart also clears it
+        l["params"].append({"name": "band", "select": {"type": "point", "fields": ["debt_size"], "toggle": "true"},
+                            "bind": "legend"})
         l["encoding"]["opacity"] = {"condition": {"param": "band", "value": 0.92}, "value": 0.12}
 legend2 = None
 for l in c["layer"]:
@@ -397,7 +400,7 @@ for l in c["layer"]:
         lg = l["encoding"]["size"]["legend"]
         for k in ("fillColor", "padding"): lg.pop(k, None)
         lg.update({"orient": "bottom", "direction": "horizontal", "symbolStrokeWidth": 0, "labelFontSize": 12, "titleFontSize": 12,
-                   "title": "Government debt, 2025 (click to highlight):", "titleLimit": 320, "titleOrient": "left",
+                   "title": "Government debt, 2025 (click to highlight, again to reset):", "titleLimit": 320, "titleOrient": "left",
                    "columnPadding": 18, "offset": 14, "symbolFillColor": "#a9a693", "symbolStrokeColor": "#a9a693"})
         legend2 = l["encoding"]["size"]["legend"]
 for l in c["layer"]:                                          # only the clickable layer draws the legend

@@ -184,6 +184,11 @@ figcaption, .source { font-size: 0.9rem; margin-top: 8px; }
 @media (max-width: 700px) { .question-cards { grid-template-columns: 1fr; } }
 
 /* Project page: photo under the headline */
-.story .hero { margin: 8px 0 28px; overflow: visible; }
-.story .hero img { display: block; width: 100%; height: auto; border-radius: 4px; }
-.story .hero figcaption { margin-top: 6px; font-size: 0.85rem; color: var(--text); }
+.story .lead-photo { margin: 8px 0 28px; overflow: visible; }
+.story .lead-photo img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.story .lead-photo figcaption { margin-top: 6px; font-size: 0.85rem; color: var(--text); text-align: center; }
+
+/* Project page: centred headline and standfirst; the note on data sources */
+.story .opening { text-align: center; }
+.story .numbers-note { margin: 24px 0 8px; padding: 14px 18px; border-left: 3px solid var(--olive); background: var(--shade); border-radius: 0 4px 4px 0; }
+.story .numbers-note p { margin: 0; font-size: 0.95rem; line-height: 1.5; }

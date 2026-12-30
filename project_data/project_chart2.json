@@ -5,7 +5,7 @@
     "text": "Change in foreign and central bank ownership of government debt, 61 emerging markets",
     "subtitle": [
       "Percentage points, 2019 to 2025: foreign investors’ share (across) and the central bank’s share (up)",
-      "Click a circle for details, click the size legend to highlight a debt band, or use the menu below",
+      "Click a circle for details. Click a size in the legend to highlight it; click it again, or double-click, to show all",
       "Source: IMF, Sovereign Debt Investor Base for Emerging Markets (Arslanalp and Tsuda), December 2026"
     ],
     "anchor": "start",
@@ -305,7 +305,8 @@
             "type": "point",
             "fields": [
               "debt_size"
-            ]
+            ],
+            "toggle": "true"
           },
           "bind": "legend"
         }
@@ -394,7 +395,7 @@
             "labelFontSize": 12,
             "direction": "horizontal",
             "symbolStrokeWidth": 0,
-            "title": "Government debt, 2025 (click to highlight):",
+            "title": "Government debt, 2025 (click to highlight, again to reset):",
             "titleLimit": 320,
             "titleOrient": "left",
             "columnPadding": 18,
