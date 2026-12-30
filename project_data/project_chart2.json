@@ -386,17 +386,19 @@
             ]
           },
           "legend": {
-            "orient": "bottom-right",
-            "symbolFillColor": "#bdb9a5",
-            "symbolStrokeColor": "#bdb9a5",
+            "orient": "bottom",
+            "symbolFillColor": "#a9a693",
+            "symbolStrokeColor": "#a9a693",
             "titleFontWeight": "normal",
-            "titleFontSize": 11.5,
-            "labelFontSize": 11.5,
-            "fillColor": "#fdfaf4",
-            "padding": 6,
+            "titleFontSize": 12,
+            "labelFontSize": 12,
+            "direction": "horizontal",
             "symbolStrokeWidth": 0,
-            "title": "Government debt, 2025",
-            "titleLimit": 260
+            "title": "Government debt, 2025 (click to highlight):",
+            "titleLimit": 320,
+            "titleOrient": "left",
+            "columnPadding": 18,
+            "offset": 14
           }
         },
         "color": {

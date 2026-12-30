@@ -7,13 +7,14 @@
     <title>Understanding Indonesia’s reliance on its central bank | Anak Agung Made Wedanta Pramarta</title>
     <meta name="description" content="Comparing who holds Indonesia’s government bonds with other emerging markets and with its own history.">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:wght@600&display=swap">
-    <link rel="stylesheet" href="style.css?v=20261230">
+    <link rel="stylesheet" href="style.css?v=20261230b">
     <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
-    <script src="charts.js?v=20261230"></script>
+    <script src="charts.js?v=20261230b"></script>
     <style id="full-width">
         .story h1, .story h2, .story h3, .story p, .story li, .story .standfirst, .story .kicker, .story .notes { max-width: none; }
+        .story h1, .story h2, .story h3 { text-wrap: wrap; }
     </style>
 </head>
 
@@ -34,6 +35,12 @@
             <h1>Understanding Indonesia’s reliance on its central bank since the pandemic</h1>
             <p class="standfirst">Comparing who holds Indonesia’s government bonds with other emerging markets and with its own history</p>
         </header>
+
+        <figure class="hero">
+            <img src="project_data/bank_indonesia.webp" width="1280" height="720" style="display:block;width:100%;height:auto"
+                 alt="The Bank Indonesia sign and logo on the front of a grey office building">
+            <figcaption>Bank Indonesia, the country’s central bank</figcaption>
+        </figure>
 
         <p>The Covid-19 pandemic was a global crisis, but it hit every country differently, and the years after that have also been far from calm. This project starts from a single question: how sustainable is the way Indonesia has relied on its central bank to get through them?</p>
 
@@ -66,12 +73,12 @@
         </section>
 
         <!-- ============ CHART 2 ============ -->
-        <p class="kicker">1. How does Indonesia compare with other emerging markets?</p>
         <section id="emerging-markets">
+            <p class="kicker">1. How does Indonesia compare with other emerging markets?</p>
             <h2>Indonesia’s pattern looks more like that of emerging markets under strain</h2>
             <figure><div id="chart2" class="chart"></div></figure>
 
-            <p>Each circle is an emerging market. Further left means foreign investors held a smaller share of its government debt in 2025 than in 2019; higher up means its central bank held a larger one. Within Asia and the Pacific, no country moved as far left as Indonesia. Across all 61, only three moved further into the top-left corner, and Indonesia’s government debt is more than four times the size of any of theirs.</p>
+            <p>Each circle is an emerging market. Further left means foreign investors’ share of its government debt dropped from 2019 to 2025; higher up means its central bank’s ownership increased. Within Asia and the Pacific, no country moved as far up and to the left as Indonesia. Across all 61, only three moved further into the top-left corner, and Indonesia’s government debt is more than four times the size of any of theirs.</p>
 
             <div class="table-wrap">
                 <table class="compare">
@@ -124,12 +131,12 @@
         </section>
 
         <!-- ============ CHART 4 ============ -->
-        <p class="kicker">2. Has Indonesia been in this situation before?</p>
         <section id="eras">
+            <p class="kicker">2. Has Indonesia been in this situation before?</p>
             <h2>Since the Asian financial crisis, the bond market has gone through four eras, and the latest has the most central bank ownership</h2>
             <figure><div id="chart4" class="chart"></div></figure>
 
-            <p>To see whether this is new, the project grouped every month since 2002 by its mix of owners using k-means clustering. After the Asian financial crisis, banks held almost everything. As Indonesia stabilised, foreigners moved in, and from 2010 to mid-2021 they were the main lenders. Since the pandemic, a new era has begun: Bank Indonesia’s share has risen to a level never seen before in these records, while foreign investors’ share is about a third of its peak.</p>
+            <p>To see if this is new, the project uses k-means clustering to group the months by their mix of owners. After the Asian financial crisis, banks held almost everything. Then, as the economy stabilised, foreigners gradually moved in and became the main lenders from 2010 to mid-2021. Since the pandemic, a new era has begun: Bank Indonesia’s share has risen to a level never seen before in these records, while foreign investors’ share is about a third of its peak.</p>
 
             <p>Not every owner matters equally. Pension funds and insurers are the steadiest buyers of government bonds: they need safe, long-term assets and rarely sell in a panic. Banks’ share fell; arguably that is healthier, as banks are better used lending to businesses.</p>
 
@@ -145,8 +152,8 @@
         </section>
 
         <!-- ============ CHART 5 ============ -->
-        <p class="kicker">3. What can Indonesia do?</p>
         <section id="local-lenders">
+            <p class="kicker">3. What can Indonesia do?</p>
             <h2>Indonesia’s local non-bank lenders grew quickly, but the gap is still wide</h2>
             <figure><div id="chart5" class="chart"></div></figure>
 

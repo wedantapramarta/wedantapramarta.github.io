@@ -392,7 +392,13 @@ for l in c["layer"]:
 legend2 = None
 for l in c["layer"]:
     if "band" in [p["name"] for p in l.get("params", [])]:
-        l["encoding"]["size"]["legend"].update({"symbolStrokeWidth": 0, "labelFontSize": 11.5, "title": "Government debt, 2025", "titleLimit": 260})
+        # The legend sits BELOW the plot: inside the plot, the "nearest circle" hover area covered it, so a click
+        # on the legend picked a nearby country (e.g. Suriname) instead of a debt band.
+        lg = l["encoding"]["size"]["legend"]
+        for k in ("fillColor", "padding"): lg.pop(k, None)
+        lg.update({"orient": "bottom", "direction": "horizontal", "symbolStrokeWidth": 0, "labelFontSize": 12, "titleFontSize": 12,
+                   "title": "Government debt, 2025 (click to highlight):", "titleLimit": 320, "titleOrient": "left",
+                   "columnPadding": 18, "offset": 14, "symbolFillColor": "#a9a693", "symbolStrokeColor": "#a9a693"})
         legend2 = l["encoding"]["size"]["legend"]
 for l in c["layer"]:                                          # only the clickable layer draws the legend
     if l.get("mark", {}).get("type") == "circle" and "size" in l.get("encoding", {}) and "band" not in [p["name"] for p in l.get("params", [])]:
