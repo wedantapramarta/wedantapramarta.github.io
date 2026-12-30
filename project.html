@@ -7,7 +7,7 @@
     <title>Understanding Indonesia’s reliance on its central bank | Anak Agung Made Wedanta Pramarta</title>
     <meta name="description" content="Comparing who holds Indonesia’s government bonds with other emerging markets and with its own history.">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:wght@600&display=swap">
-    <link rel="stylesheet" href="style.css?v=20261230c">
+    <link rel="stylesheet" href="style.css?v=20261230e">
     <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
@@ -42,12 +42,11 @@
             <figcaption>Bank Indonesia, the country’s central bank</figcaption>
         </figure>
 
-        <p>The Covid-19 pandemic was a global crisis, but it hit every country differently, and the years after that have also been far from calm. This project starts from a single question: how sustainable is the way Indonesia has relied on its central bank to get through them?</p>
+        <p>The Covid-19 pandemic was a global crisis, but it hit every country differently, and the years after have also been far from calm. This project starts from a single question: how sustainable is Indonesia’s reliance on its central bank?</p>
 
-        <p>In analysing this question, I use a simple point of view: how much of the government’s bonds is owned by its central bank. When a central bank buys government bonds, the government is technically funding part of its spending with its own money. That is a legitimate policy tool, and often a useful one in an emergency. Left unchecked, it can feed inflation, weaken trust in the currency and leave less room to act in the next crisis.</p>
+        <p>When a central bank buys government bonds, the government is technically funding part of its spending with its own money. This is a legitimate policy tool, and often a useful one in an emergency. Left unchecked, it can feed inflation, weaken trust in the currency and leave less room to act in the next crisis.</p>
 
-        <p>This is an exploratory analysis rather than a formal study. It starts with who has been buying Indonesia’s government bonds: foreign investors and Bank Indonesia, the central bank.</p>
-
+        <p>This is an exploratory analysis of who holds Indonesia’s government bonds, comparing foreign investors and Bank Indonesia with other emerging markets and Indonesia’s own history.</p>
 
         <aside class="numbers-note">
             <p><strong>A note on the numbers.</strong> Charts 1 and 4 use Indonesia’s Ministry of Finance (DJPPR) figures for tradable rupiah bonds. Charts 2, 3 and 5 use IMF figures, which cover all government debt, including foreign-currency bonds and loans, so the same country can show different shares: Bank Indonesia holds about a quarter of rupiah bonds but 18% of all debt. Chart 1 also counts every bond the central bank holds (gross), while chart 4 leaves out bonds lent to banks (net) so that owners add up to 100%. The sources differ in level, but they show the same jump.</p>
@@ -58,13 +57,19 @@
             <h2>Bank Indonesia’s share of government bonds rose sharply after the pandemic</h2>
             <figure><div id="chart1" class="chart"></div></figure>
 
-            <p>Within a year of the pandemic, Bank Indonesia’s share of the government’s rupiah bonds doubled (10% to 23%), while foreign investors’ share fell by a third (39% to 25%). In March 2020 alone, foreigners sold Rp 121 trillion of bonds while the central bank bought Rp 76 trillion.</p>
+            <div class="finding">
+                <p class="finding-label">Main finding</p>
+                <p>Within a year of the pandemic, Bank Indonesia’s share of the government’s rupiah bonds doubled (10% to 23%), while foreign investors’ share fell by a third (39% to 25%).</p>
+            </div>
+            <div class="finding">
+                <p class="finding-label">Why it matters</p>
+                <p>A rising central bank share means the government is leaning more on central bank financing. A falling foreign share may reflect changing investor perceptions, although other factors can also explain the shift.</p>
+            </div>
 
-            <p>Both lines point the same way. A rising central bank share means the government is leaning on money created by the central bank, while a falling foreign share suggests investors see Indonesia’s bonds as riskier. Foreigners still hold nearly 90% as many bonds as in 2019. However, the debt has more than doubled since then, and the central bank’s ownership remains high. That raises three questions:</p>
             <nav class="question-cards" aria-label="The three questions this page answers">
-                <a class="question-card" href="#emerging-markets"><span class="qnum">1</span><span class="qtext">How does Indonesia compare with other emerging markets?</span><span class="qgo">Charts 2 and 3 ↓</span></a>
-                <a class="question-card" href="#eras"><span class="qnum">2</span><span class="qtext">Has Indonesia been in this situation before?</span><span class="qgo">Chart 4 ↓</span></a>
-                <a class="question-card" href="#local-lenders"><span class="qnum">3</span><span class="qtext">What can Indonesia do?</span><span class="qgo">Charts 5 and 6 ↓</span></a>
+                <a class="question-card" href="#emerging-markets"><span class="qnum">01</span><span class="qtext">Is Indonesia an outlier?</span><span class="qgo">Charts 2 and 3 ↓</span></a>
+                <a class="question-card" href="#eras"><span class="qnum">02</span><span class="qtext">Has this happened before?</span><span class="qgo">Chart 4 ↓</span></a>
+                <a class="question-card" href="#local-lenders"><span class="qnum">03</span><span class="qtext">What are the alternatives?</span><span class="qgo">Charts 5 and 6 ↓</span></a>
             </nav>
 
             <details class="notes">
@@ -79,7 +84,7 @@
 
         <!-- ============ CHART 2 ============ -->
         <section id="emerging-markets">
-            <p class="kicker">1. How does Indonesia compare with other emerging markets?</p>
+            <p class="kicker">01 · Is Indonesia an outlier?</p>
             <h2>Indonesia’s pattern looks more like that of emerging markets under strain</h2>
             <figure><div id="chart2" class="chart"></div></figure>
 
@@ -92,10 +97,10 @@
                         <tr><th scope="col">Country</th><th scope="col">Government debt, 2025</th><th scope="col">Foreign</th><th scope="col">Central bank</th><th scope="col">Where it stands</th></tr>
                     </thead>
                     <tbody>
-                        <tr><th scope="row">Bolivia</th><td class="num">US$57bn</td><td class="num bad">−21 pts</td><td class="num bad">+29 pts</td><td><strong>Needed an IMF rescue.</strong> Its central bank funded the deficit until dollars ran out; a new IMF loan bans this (<a href="https://www.latintimes.com/bolivia-clears-first-imf-review-unlock-214-million-recession-tougher-reforms-loom-603025">Latin Times</a>).</td></tr>
-                        <tr><th scope="row">Iraq</th><td class="num">US$129bn</td><td class="num bad">−12 pts</td><td class="num bad">+15 pts</td><td><strong>Oil shock.</strong> Oil is 90% of revenue; when the 2026 war closed the Strait of Hormuz, the central bank helped pay public salaries (<a href="https://www.dw.com/en/iraq-iran-war-payments-salaries-oil-strait-of-hormuz-shipping-graphic/a-78341409">DW</a>).</td></tr>
-                        <tr><th scope="row">Tunisia</th><td class="num">US$49bn</td><td class="num bad">−33 pts</td><td class="num bad">+10 pts</td><td><strong>Political turmoil.</strong> The president seized powers in 2021, and foreign investors pulled back. It turned down an IMF bailout in 2023 and changed the law in 2024 so its central bank could fund the budget (<a href="https://carnegieendowment.org/middle-east/research/2024/12/independence-usurped-tunisias-central-bank-under-kais-saieds-rule">Carnegie</a>).</td></tr>
-                        <tr class="highlight"><th scope="row">Indonesia</th><td class="num">US$576bn</td><td class="num bad">−21 pts</td><td class="num bad">+9 pts</td><td><strong>No crisis yet.</strong> Investment grade, with debt near 40% of GDP. But its debt is large, so any rescue would have to be enormous.</td></tr>
+                        <tr><th scope="row">Bolivia</th><td class="num">US$57bn</td><td class="num bad">−21 pts</td><td class="num bad">+29 pts</td><td class="why"><strong>Needed an IMF rescue.</strong> Its central bank funded the deficit until dollars ran out; a new IMF loan bans this (<a href="https://www.latintimes.com/bolivia-clears-first-imf-review-unlock-214-million-recession-tougher-reforms-loom-603025">Latin Times</a>).</td></tr>
+                        <tr><th scope="row">Iraq</th><td class="num">US$129bn</td><td class="num bad">−12 pts</td><td class="num bad">+15 pts</td><td class="why"><strong>Oil shock.</strong> Oil is 90% of revenue; when the 2026 war closed the Strait of Hormuz, the central bank helped pay public salaries (<a href="https://www.dw.com/en/iraq-iran-war-payments-salaries-oil-strait-of-hormuz-shipping-graphic/a-78341409">DW</a>).</td></tr>
+                        <tr><th scope="row">Tunisia</th><td class="num">US$49bn</td><td class="num bad">−33 pts</td><td class="num bad">+10 pts</td><td class="why"><strong>Political turmoil.</strong> The president seized powers in 2021, and foreign investors pulled back. It turned down an IMF bailout in 2023 and changed the law in 2024 so its central bank could fund the budget (<a href="https://carnegieendowment.org/middle-east/research/2024/12/independence-usurped-tunisias-central-bank-under-kais-saieds-rule">Carnegie</a>).</td></tr>
+                        <tr class="highlight"><th scope="row">Indonesia</th><td class="num">US$576bn</td><td class="num bad">−21 pts</td><td class="num bad">+9 pts</td><td class="why"><strong>No crisis yet.</strong> Investment grade, with debt near 40% of GDP. But its debt is large, so any rescue would have to be enormous.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -117,6 +122,7 @@
 
         <!-- ============ CHART 3 ============ -->
         <section id="asian-peers">
+            <p class="kicker">A closer look at Asia-Pacific</p>
             <h2>Among its Asian peers, only Indonesia’s central bank stayed in, even as the debt grew about 12% a year</h2>
             <figure><div id="chart3" class="chart"></div></figure>
 
@@ -137,7 +143,7 @@
 
         <!-- ============ CHART 4 ============ -->
         <section id="eras">
-            <p class="kicker">2. Has Indonesia been in this situation before?</p>
+            <p class="kicker">02 · Has this happened before?</p>
             <h2>Since the Asian financial crisis, the bond market has gone through four eras, and the latest has the most central bank ownership</h2>
             <figure><div id="chart4" class="chart"></div></figure>
 
@@ -158,7 +164,7 @@
 
         <!-- ============ CHART 5 ============ -->
         <section id="local-lenders">
-            <p class="kicker">3. What can Indonesia do?</p>
+            <p class="kicker">03 · What are the alternatives?</p>
             <h2>Indonesia’s local non-bank lenders grew quickly, but the gap is still wide</h2>
             <figure><div id="chart5" class="chart"></div></figure>
 
@@ -178,12 +184,13 @@
 
         <!-- ============ CHART 6 ============ -->
         <section id="tax">
+            <p class="kicker">Beyond the bond market: the government’s ability to raise revenue</p>
             <h2>Tax, the government’s main source of income, is another limit: Indonesia is in the bottom fifth of the world</h2>
             <figure><div id="chart6" class="chart"></div></figure>
 
             <p>Indonesia’s government debt, at around 40% of GDP, is often called low. The tighter limit is income: it collects taxes worth only 10% of GDP. A large population is no excuse: India collects 18%, above the median, and China collects 13% even though its government also raises money from state firms and land sales.</p>
 
-            <p>Indonesia’s biggest gaps are value-added tax (VAT) and personal income tax. Almost six in ten workers are informal, and small firms with turnover below Rp 4.8 billion a year pay a simple 0.5% tax on sales and do not have to charge VAT. Both the World Bank and the OECD have flagged that threshold as unusually high.</p>
+            <p class="supporting">Indonesia’s biggest gaps are value-added tax (VAT) and personal income tax. Almost six in ten workers are informal, and small firms with turnover below Rp 4.8 billion a year pay a simple 0.5% tax on sales and do not have to charge VAT. Both the World Bank and the OECD have flagged that threshold as unusually high.</p>
 
             <details class="notes">
                 <summary>Notes for replication</summary>
@@ -201,11 +208,13 @@
         <!-- ============ CONCLUSION ============ -->
         <section id="conclusion">
             <h2>Conclusion</h2>
-            <p>Since the pandemic, Indonesia has come to rely on its central bank in a way few emerging markets have, and in a way it never has before. Its low tax take narrows the alternatives. The pattern resembles that of countries under strain, though Indonesia itself is not in crisis yet. The trend can still be reversed: by letting Bank Indonesia step back gradually, so it has room to act in the next crisis; by growing pension funds and insurers, the local lenders that stay when foreigners leave; and by widening the tax base, bringing more firms into VAT and more workers into formal jobs.</p>
+            <p>Since the pandemic, Indonesia has come to rely on its central bank in a way few emerging markets have, and in a way it never has before. Its low tax take narrows the alternatives. The pattern resembles that of countries under strain, though Indonesia itself is not in crisis yet.</p>
 
-            <p>This analysis has limits. Central bank support takes many forms, from buying bonds directly from the government to buying them in the market, and ownership shares capture only part of it. There is no single indicator of a coming crisis, and every country has its own history and institutions, so the comparisons are suggestive rather than conclusive. The findings rest on correlations; more analysis, such as of interest costs, productivity levels and inflation, would sharpen them.</p>
+            <p>The trend can still be reversed: by letting Bank Indonesia step back gradually, growing pension funds and insurers as local lenders, and widening the tax base.</p>
 
-            <p>Even so, one thing is hard to dispute. Since Covid, Indonesia has moved away from most of its peers and towards countries under strain, and its own history offers no guide to how this ends. That alone is reason to start changing direction, gradually, before a crisis forces the lesson.</p>
+            <p>This analysis has limits. Central bank support takes many forms, and ownership shares capture only part of it. There is no single indicator of a coming crisis, and every country has its own history and institutions. These comparisons are therefore suggestive rather than conclusive. Further analysis of interest costs, productivity and inflation would sharpen the findings.</p>
+
+            <p>The direction, though, is clear: Indonesia needs to diversify its sources of government financing before another crisis makes the choice for it.</p>
         </section>
 
         <!-- ============ THE DATA ============ -->
