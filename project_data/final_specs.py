@@ -105,7 +105,7 @@ c2 = {
   "title": title("Four of 61 emerging markets swapped foreign lenders for their central bank far more than the rest",
                  ["Change in share of government debt held, percentage points, 2019 to 2025. Shaded: foreign share fell and central bank share rose",
                   "Click a circle for details, or use the menu below to highlight a region", SRC_IMF]),
-  "width": "container", "height": 440, "padding": {"left": 0, "top": 30, "right": 5, "bottom": 5},
+  "width": "container", "height": 440, "padding": {"left": 0, "top": 48, "right": 5, "bottom": 5},
   "params": [region_param(options=BROAD)],
   "data": {"url": "project_chart2.csv", "format": {"type": "csv", "parse": {k: "number" for k in
            ["foreign_2019", "foreign_2025", "cb_2019", "cb_2025", "debt_usd_bn_2025", "foreign_change", "cb_change"]}}},
@@ -146,9 +146,9 @@ c2 = {
     {"transform": [{"filter": {"param": "hover", "empty": False}}, {"filter": "datum.country != 'Indonesia'"}],
      "mark": {"type": "text", "align": "center", "dy": -14, "fontSize": 11.5, "fontWeight": "bold", "color": INK}, "encoding": {**xy, "text": {"field": "country"}}},
     {"transform": [{"filter": {"param": "picked", "empty": False}},
-                   {"calculate": "datum.country + ': foreign share ' + format(datum.foreign_2019, '.0f') + '% → ' + format(datum.foreign_2025, '.0f') + '%, central bank ' + format(datum.cb_2019, '.0f') + '% → ' + format(datum.cb_2025, '.0f') + '% (2019 → 2025); debt US$' + format(datum.debt_usd_bn_2025, ',.0f') + 'bn'", "as": "t"}],
-     "mark": {"type": "text", "align": "left", "baseline": "bottom", "fontSize": 13.5, "fontWeight": "bold", "color": CLAY},
-     "encoding": {"x": {"value": 0}, "y": {"value": -8}, "text": {"field": "t"}}}
+                   {"calculate": "datum.country + ': foreign share ' + format(datum.foreign_2019, '.0f') + '% → ' + format(datum.foreign_2025, '.0f') + '%, central bank ' + format(datum.cb_2019, '.0f') + '% → ' + format(datum.cb_2025, '.0f') + '%\\n2019 → 2025; government debt US$' + format(datum.debt_usd_bn_2025, ',.0f') + 'bn'", "as": "t"}],
+     "mark": {"type": "text", "align": "left", "baseline": "top", "fontSize": 13.5, "fontWeight": "bold", "color": CLAY, "lineBreak": "\n", "lineHeight": 17},
+     "encoding": {"x": {"value": 0}, "y": {"value": -44}, "text": {"field": "t"}}}
   ],
   "config": CONFIG}
 save(2, c2)
@@ -283,7 +283,7 @@ c5 = {
                               {"field": "change", "title": "Change (points)", "format": "+.1f"}, {"field": "rank_2025", "title": "Rank in 2025 (of 49)", "format": "d"}]}},
     {"transform": [{"filter": "datum.country == 'Indonesia'"}],
      "mark": {"type": "text", "align": "left", "dx": 9, "fontSize": 12, "fontWeight": "bold", "color": OLIVE},
-     "encoding": {"x": {"field": "y2025", "type": "quantitative"}, "text": {"value": "12% → 28%: 8th-largest rise, now exactly mid-table"}}},
+     "encoding": {"x": {"field": "y2025", "type": "quantitative"}, "text": {"value": "12% → 28%, now mid-table"}}},
     {"transform": [{"filter": "datum.country == 'Indonesia'"}], "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 12, "fontWeight": "bold", "color": OLIVE},
      "encoding": {"x": {"value": -8}, "text": {"field": "label"}}},
     {"transform": [{"filter": "datum.country != 'Indonesia'"}], "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 10.5},
@@ -321,7 +321,7 @@ c6 = {
   "title": title("Indonesia collects less tax than four in five countries",
                  ["Taxes as % of GDP, latest year (2022–24). Each dot is a country; lines mark each group’s median. Excludes social security contributions",
                   "Click a dot for details, or use the menu below to highlight a region. Source: IMF World Revenue Longitudinal Data"]),
-  "width": "container", "height": 300, "padding": {"left": 0, "top": 34, "right": 10, "bottom": 5},
+  "width": "container", "height": 300, "padding": {"left": 0, "top": 52, "right": 10, "bottom": 5},
   "params": [region_param(["North America"])],
   "data": {"url": "project_chart6.csv", "format": {"type": "csv", "parse": {"tax": "number", "offset": "number", "year": "number"}}},
   "encoding": {"y": Y6},
@@ -359,9 +359,9 @@ c6 = {
     {"transform": [{"filter": "datum.country == 'Indonesia'"}],
      "mark": {"type": "text", "align": "right", "dx": -10, "dy": -18, "fontSize": 13.5, "fontWeight": "bold", "color": INK}, "encoding": {"x": X6, "yOffset": YOFF, "text": {"value": "Indonesia, 10%"}}},
     {"transform": [{"filter": {"param": "picked", "empty": False}},
-                   {"calculate": "datum.country + ': taxes ' + format(datum.tax, '.1f') + '% of GDP in ' + datum.year + ' (' + datum.region + '; ' + (datum.coverage == 'General government' ? 'general' : 'central') + ' government)'", "as": "t"}],
-     "mark": {"type": "text", "align": "left", "baseline": "bottom", "fontSize": 14, "fontWeight": "bold", "color": CLAY},
-     "encoding": {"x": {"value": 0}, "y": {"value": -10}, "yOffset": None, "text": {"field": "t"}}}
+                   {"calculate": "datum.country + ': taxes ' + format(datum.tax, '.1f') + '% of GDP in ' + datum.year + '\\n' + datum.region + '; ' + (datum.coverage == 'General government' ? 'general' : 'central') + ' government'", "as": "t"}],
+     "mark": {"type": "text", "align": "left", "baseline": "top", "fontSize": 14, "fontWeight": "bold", "color": CLAY, "lineBreak": "\n", "lineHeight": 17},
+     "encoding": {"x": {"value": 0}, "y": {"value": -46}, "yOffset": None, "text": {"field": "t"}}}
   ],
   "config": CONFIG}
 save(6, c6)
@@ -400,7 +400,7 @@ for l in c["layer"]:
         lg = l["encoding"]["size"]["legend"]
         for k in ("fillColor", "padding"): lg.pop(k, None)
         lg.update({"orient": "bottom", "direction": "horizontal", "symbolStrokeWidth": 0, "labelFontSize": 12, "titleFontSize": 12,
-                   "title": "Government debt, 2025 (click to highlight, again to reset):", "titleLimit": 320, "titleOrient": "left",
+                   "title": "Government debt, 2025 (click a size; click again to reset)", "titleLimit": 420, "titleOrient": "top",
                    "columnPadding": 18, "offset": 14, "symbolFillColor": "#a9a693", "symbolStrokeColor": "#a9a693"})
         legend2 = l["encoding"]["size"]["legend"]
 for l in c["layer"]:                                          # only the clickable layer draws the legend

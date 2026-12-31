@@ -207,3 +207,21 @@ figcaption, .source { font-size: 0.9rem; margin-top: 8px; }
 /* Chart 2 table: the "where it stands" explanations in smaller text, so the numbers read first */
 .compare td.why { font-size: 0.86rem; line-height: 1.45; color: var(--text); }
 .compare td.why strong { color: var(--ink); }
+
+/* Project page: data table, references and AI statement */
+.story .data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 4px 0 14px; background: transparent; }
+.story .data-table th, .story .data-table td { text-align: left; vertical-align: top; padding: 7px 10px 7px 0; border-top: 1px solid var(--line); }
+.story .data-table thead th { border-top: 0; border-bottom: 2px solid var(--ink); font-size: 0.85rem; }
+.story .end-matter { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 28px; }
+.story .end-matter h3 { margin: 0 0 10px; font-size: 1.15rem; }
+.story .refs { margin: 0 0 22px; padding-left: 1.1em; font-size: 0.88rem; line-height: 1.5; }
+.story .refs li { margin: 0 0 6px; }
+.story .end-matter p { font-size: 0.92rem; }
+
+/* Project charts on phones: titles as text, sideways scrolling (set up by charts.js) */
+.chart-head { margin: 0 0 8px; }
+.chart-head .chart-title { margin: 0 0 4px; font-weight: 700; font-size: 1.05rem; line-height: 1.3; color: var(--ink); }
+.chart-head .chart-sub { margin: 0; font-size: 0.85rem; line-height: 1.4; color: #666; }
+.chart.chart-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; min-height: 0; }
+.chart-hint { margin: 4px 0 0; font-size: 0.8rem; color: var(--text); font-style: italic; }
+@media (max-width: 700px) { .story .chart { min-height: 0; } }

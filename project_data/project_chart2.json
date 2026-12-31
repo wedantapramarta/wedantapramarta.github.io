@@ -19,7 +19,7 @@
   "height": 440,
   "padding": {
     "left": 0,
-    "top": 30,
+    "top": 48,
     "right": 5,
     "bottom": 5
   },
@@ -395,9 +395,9 @@
             "labelFontSize": 12,
             "direction": "horizontal",
             "symbolStrokeWidth": 0,
-            "title": "Government debt, 2025 (click to highlight, again to reset):",
-            "titleLimit": 320,
-            "titleOrient": "left",
+            "title": "Government debt, 2025 (click a size; click again to reset)",
+            "titleLimit": 420,
+            "titleOrient": "top",
             "columnPadding": 18,
             "offset": 14
           }
@@ -611,24 +611,26 @@
           }
         },
         {
-          "calculate": "datum.country + ': foreign share ' + format(datum.foreign_2019, '.0f') + '% → ' + format(datum.foreign_2025, '.0f') + '%, central bank ' + format(datum.cb_2019, '.0f') + '% → ' + format(datum.cb_2025, '.0f') + '% (2019 → 2025); debt US$' + format(datum.debt_usd_bn_2025, ',.0f') + 'bn'",
+          "calculate": "datum.country + ': foreign share ' + format(datum.foreign_2019, '.0f') + '% → ' + format(datum.foreign_2025, '.0f') + '%, central bank ' + format(datum.cb_2019, '.0f') + '% → ' + format(datum.cb_2025, '.0f') + '%\\n2019 → 2025; government debt US$' + format(datum.debt_usd_bn_2025, ',.0f') + 'bn'",
           "as": "t"
         }
       ],
       "mark": {
         "type": "text",
         "align": "left",
-        "baseline": "bottom",
+        "baseline": "top",
         "fontSize": 13.5,
         "fontWeight": "bold",
-        "color": "#96402b"
+        "color": "#96402b",
+        "lineBreak": "\n",
+        "lineHeight": 17
       },
       "encoding": {
         "x": {
           "value": 0
         },
         "y": {
-          "value": -8
+          "value": -44
         },
         "text": {
           "field": "t"

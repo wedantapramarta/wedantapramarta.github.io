@@ -7,11 +7,11 @@
     <title>Understanding Indonesia’s reliance on its central bank | Anak Agung Made Wedanta Pramarta</title>
     <meta name="description" content="Comparing who holds Indonesia’s government bonds with other emerging markets and with its own history.">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&family=Source+Serif+4:wght@600&display=swap">
-    <link rel="stylesheet" href="style.css?v=20261230e">
+    <link rel="stylesheet" href="style.css?v=20261231b">
     <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
-    <script src="charts.js?v=20261230b"></script>
+    <script src="charts.js?v=20261231b"></script>
     <style id="full-width">
         .story h1, .story h2, .story h3, .story p, .story li, .story .standfirst, .story .kicker, .story .notes { max-width: none; }
         .story h1, .story h2, .story h3 { text-wrap: wrap; }
@@ -47,6 +47,8 @@
         <p>When a central bank buys government bonds, the government is technically funding part of its spending with its own money. This is a legitimate policy tool, and often a useful one in an emergency. Left unchecked, it can feed inflation, weaken trust in the currency and leave less room to act in the next crisis.</p>
 
         <p>This is an exploratory analysis of who holds Indonesia’s government bonds, comparing foreign investors and Bank Indonesia with other emerging markets and Indonesia’s own history.</p>
+
+        <p>When I started, I expected Indonesia to be one of many emerging markets whose central banks bought government bonds during the pandemic and still hold them. The data showed otherwise: most stepped back, and the few that went as far as Indonesia are mostly countries under strain.</p>
 
         <aside class="numbers-note">
             <p><strong>A note on the numbers.</strong> Charts 1 and 4 use Indonesia’s Ministry of Finance (DJPPR) figures for tradable rupiah bonds. Charts 2, 3 and 5 use IMF figures, which cover all government debt, including foreign-currency bonds and loans, so the same country can show different shares: Bank Indonesia holds about a quarter of rupiah bonds but 18% of all debt. Chart 1 also counts every bond the central bank holds (gross), while chart 4 leaves out bonds lent to banks (net) so that owners add up to 100%. The sources differ in level, but they show the same jump.</p>
@@ -156,7 +158,7 @@
                 <ul>
                     <li>Data: DJPPR, Ministry of Finance, ownership of tradable rupiah government bonds, end of each month, December 2002 to December 2026.</li>
                     <li>Bank Indonesia: the single figure DJPPR published until 2015, then the net figure, which leaves out bonds lent to banks in day-to-day operations. The net figure is used here because all owners must add up to 100%; so this chart shows 26% for December 2026, against 25% (gross) in chart 1.</li>
-                    <li>Eras: k-means clustering on each month’s mix of owners, four groups (from my <a href="https://colab.research.google.com/drive/1l_QPZKlSsvV36HP-RYrgt_DyqlLcJYov">CC10 notebook</a>). The era names are mine. “Others” is mostly individuals.</li>
+                    <li>Eras: k-means clustering (scikit-learn) on each month’s mix of six owner groups, standardised, for two to seven groups; four had the highest silhouette score (0.56, against 0.55 for three), from my <a href="https://colab.research.google.com/drive/1l_QPZKlSsvV36HP-RYrgt_DyqlLcJYov">CC10 notebook</a>. The algorithm never saw the dates, yet each group forms one continuous period. The era names are mine. “Others” is mostly individuals.</li>
                     <li>Code: rupiah amounts in the hover, <a href="https://github.com/wedantapramarta/wedantapramarta.github.io/blob/main/project_data/make_chart4_data.py">make_chart4_data.py</a>.</li>
                 </ul>
             </details>
@@ -220,9 +222,43 @@
         <!-- ============ THE DATA ============ -->
         <div class="data-box">
             <h3>The data</h3>
-            <p>Indonesia’s figures come from the Ministry of Finance’s debt office (DJPPR), which publishes who owns the government’s tradable rupiah bonds; I combined its files from December 2002 to December 2026. Comparisons with other countries use two IMF datasets: the Sovereign Debt Investor Base for Emerging Markets (charts 2, 3 and 5) and the World Revenue Longitudinal Data (chart 6), including its breakdown of taxes by type. Informal employment comes from Statistics Indonesia (BPS), and the four-country table draws on the reports linked in it.</p>
-            <p>I cleaned and combined the data in Python (pandas) and drew the interactive charts in Vega-Lite. Notes for replication sit under each chart, and all code and data are in the <a href="https://github.com/wedantapramarta/wedantapramarta.github.io/tree/main/project_data">repository</a>.</p>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th scope="col">Data</th><th scope="col">Source</th><th scope="col">How accessed</th></tr></thead>
+                    <tbody>
+                        <tr><td>Ownership of tradable rupiah government bonds, 2002–2026 (charts 1 and 4)</td><td>DJPPR, Ministry of Finance</td><td>Excel files downloaded from DJPPR and combined in Python</td></tr>
+                        <tr><td>Who holds government debt: 85 emerging markets and 69 low-income countries, 1989–2025 (charts 2, 3 and 5)</td><td>IMF, Sovereign Debt Investor Base (Arslanalp and Tsuda), December 2026</td><td>Excel file downloaded from the IMF</td></tr>
+                        <tr><td>Taxes as % of GDP and by type, 192 countries (chart 6)</td><td>IMF, World Revenue Longitudinal Data</td><td>CSV downloaded from the IMF data portal</td></tr>
+                        <tr><td>Government debt as % of GDP</td><td>IMF, World Economic Outlook, October 2026</td><td>CSV downloaded from the IMF data portal</td></tr>
+                        <tr><td>Informal employment, August 2026</td><td>Statistics Indonesia (BPS)</td><td>Published figure</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>I cleaned and combined the data in Python (pandas), grouped the months with k-means (scikit-learn) and drew the interactive charts in Vega-Lite. Notes for replication sit under each chart, and all code and data are in the <a href="https://github.com/wedantapramarta/wedantapramarta.github.io/tree/main/project_data">repository</a>.</p>
+            <p><strong>Challenges.</strong> DJPPR publishes bond ownership in three sets of files (2003–2006, 2007–2015, and daily from 2016) with different layouts, which I combined into one monthly series. Bank Indonesia’s holdings come in gross and net versions: chart 1 uses gross, which is steadier, and chart 4 uses net, so that all owners add up to 100%. The IMF and DJPPR measure different debt, so the two are never mixed in one chart. Of the IMF’s 85 emerging markets, 24 lack figures for 2019 or 2025 and are listed in the notes. For the eras, I tested two to seven groups and kept four, which had the highest silhouette score (0.56), though three came close (0.55).</p>
         </div>
+
+
+        <section id="references" class="end-matter">
+            <h3>References</h3>
+            <ul class="refs">
+                <li>Arslanalp, S. and Tsuda, T. (2014) ‘Tracking global demand for emerging market sovereign debt’, IMF Working Paper WP/14/39. Washington, DC: International Monetary Fund. Data: Sovereign Debt Investor Base for Emerging Markets, December 2026 update.</li>
+                <li>Business Recorder (n.d.) ‘SBP says it has not extended any fresh loan to govt since promulgation of SBP Amendment Act, 2022’. <a href="https://www.brecorder.com/news/40238290">brecorder.com</a></li>
+                <li>Carnegie Endowment for International Peace (2024) ‘Independence usurped: Tunisia’s central bank under Kais Saied’s rule’. <a href="https://carnegieendowment.org/middle-east/research/2024/12/independence-usurped-tunisias-central-bank-under-kais-saieds-rule">carnegieendowment.org</a></li>
+                <li>Dawn (n.d.) Report on the State Bank of Pakistan (Amendment) Act 2022. <a href="https://www.dawn.com/news/1748601">dawn.com</a></li>
+                <li>DDTCNews (2026) ‘World Bank flags taxable person threshold and VAT exemption facility’, July 2026; ‘OECD flags major loophole in Indonesia’s tax system over VAT threshold’, December 2026. <a href="https://news.ddtc.co.id/en/news/1821331/world-bank-flags-taxable-person-threshold-and-vat-exemption-facility">news.ddtc.co.id</a></li>
+                <li>DJPPR, Ministry of Finance of Indonesia (2026) Ownership of tradable domestic government securities (Kepemilikan SBN Domestik yang Dapat Diperdagangkan), 2003–2026.</li>
+                <li>DW (2026) Report on Iraq’s oil revenue and public salaries after the closure of the Strait of Hormuz. <a href="https://www.dw.com/en/iraq-iran-war-payments-salaries-oil-strait-of-hormuz-shipping-graphic/a-78341409">dw.com</a></li>
+                <li>Fitch Ratings (2026) Indonesia rating action, March 2026, via Bank Indonesia news release. <a href="https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_285526.aspx">bi.go.id</a></li>
+                <li>International Monetary Fund (2026) World Economic Outlook database, October 2026; World Revenue Longitudinal Data.</li>
+                <li>Latin Times (2026) ‘Bolivia clears first IMF review, unlocks $214 million as recession, tougher reforms loom’. <a href="https://www.latintimes.com/bolivia-clears-first-imf-review-unlock-214-million-recession-tougher-reforms-loom-603025">latintimes.com</a></li>
+                <li>Satyanarayan, A., Moritz, D., Wongsuphasawat, K. and Heer, J. (2017) ‘Vega-Lite: a grammar of interactive graphics’, <em>IEEE Transactions on Visualization and Computer Graphics</em>, 23(1), pp. 341–350.</li>
+                <li>Statistics Indonesia (BPS) (2026) Informal employment, August 2026, news release of 11 December 2026. <a href="https://www.bps.go.id/en/news/2026/12/11/957/kepala-bps-ri-dan-menteri-ketenagakerjaan-bahas-tantangan-pekerjaan-informal.html">bps.go.id</a></li>
+            </ul>
+
+            <h3>Use of AI</h3>
+            <p>I used an AI assistant (Claude, by Anthropic) to help write and debug code, build the website, process and check data, suggest chart designs, and draft and edit text. The research question, the choice of comparisons, the structure of the story and the interpretation are my own, and I checked the data and outputs.</p>
+        </section>
 
     </main>
 

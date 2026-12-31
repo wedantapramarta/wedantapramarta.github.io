@@ -19,7 +19,7 @@
   "height": 300,
   "padding": {
     "left": 0,
-    "top": 34,
+    "top": 52,
     "right": 10,
     "bottom": 5
   },
@@ -551,24 +551,26 @@
           }
         },
         {
-          "calculate": "datum.country + ': taxes ' + format(datum.tax, '.1f') + '% of GDP in ' + datum.year + ' (' + datum.region + '; ' + (datum.coverage == 'General government' ? 'general' : 'central') + ' government)'",
+          "calculate": "datum.country + ': taxes ' + format(datum.tax, '.1f') + '% of GDP in ' + datum.year + '\\n' + datum.region + '; ' + (datum.coverage == 'General government' ? 'general' : 'central') + ' government'",
           "as": "t"
         }
       ],
       "mark": {
         "type": "text",
         "align": "left",
-        "baseline": "bottom",
+        "baseline": "top",
         "fontSize": 14,
         "fontWeight": "bold",
-        "color": "#96402b"
+        "color": "#96402b",
+        "lineBreak": "\n",
+        "lineHeight": 17
       },
       "encoding": {
         "x": {
           "value": 0
         },
         "y": {
-          "value": -10
+          "value": -46
         },
         "yOffset": null,
         "text": {
