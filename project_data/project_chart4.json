@@ -1,541 +1,1232 @@
 {
-  "config": {
-    "view": {
-      "continuousWidth": 300,
-      "continuousHeight": 300,
-      "stroke": null
-    },
-    "font": "'Source Sans 3', 'Segoe UI', Arial, sans-serif",
-    "legend": {
-      "labelLimit": 220
-    },
-    "axis": {
-      "labelColor": "#4b4b3c",
-      "labelFontSize": 12,
-      "domainColor": "#b5b09a",
-      "tickColor": "#b5b09a",
-      "titleColor": "#4b4b3c",
-      "titleFontWeight": "normal",
-      "titleFontSize": 12.5
-    }
-  },
-  "layer": [
-    {
-      "data": {
-        "url": "project_chart4.csv",
-        "format": {
-          "type": "csv",
-          "parse": {
-            "Date": "date",
-            "share": "number",
-            "place": "number"
-          }
-        }
-      },
-      "mark": {
-        "type": "area",
-        "stroke": "white",
-        "strokeWidth": 0.5
-      },
-      "encoding": {
-        "color": {
-          "field": "owner",
-          "legend": null,
-          "scale": {
-            "domain": [
-              "Banks",
-              "Foreign investors",
-              "Bank Indonesia",
-              "Insurers and pension funds",
-              "Mutual funds",
-              "Others"
-            ],
-            "range": [
-              "#c9c4ad",
-              "#96402b",
-              "#56622f",
-              "#dcd8c6",
-              "#e8e4d6",
-              "#f1eee4"
-            ]
-          },
-          "sort": [
-            "Banks",
-            "Foreign investors",
-            "Bank Indonesia",
-            "Insurers and pension funds",
-            "Mutual funds",
-            "Others"
-          ],
-          "title": null,
-          "type": "nominal"
-        },
-        "order": {
-          "field": "place",
-          "type": "quantitative"
-        },
-        "x": {
-          "field": "Date",
-          "type": "temporal",
-          "title": null,
-          "scale": {
-            "domain": [
-              {
-                "year": 2002,
-                "month": 12,
-                "date": 1
-              },
-              {
-                "year": 2026,
-                "month": 12,
-                "date": 31
-              }
-            ]
-          },
-          "axis": {
-            "values": [
-              {
-                "year": 2004,
-                "month": 1,
-                "date": 1
-              },
-              {
-                "year": 2006,
-                "month": 1,
-                "date": 1
-              },
-              {
-                "year": 2008,
-                "month": 1,
-                "date": 1
-              },
-              {
-                "year": 2010,
-                "month": 1,
-                "date": 1
-              },
-              {
-                "year": 2012,
-                "month": 1,
-                "date": 1
-              },
-              {
-                "year": 2014,
-                "month": 1,
-                "date": 1
-              },
-              {
-                "year": 2016,
-                "month": 1,
-                "date": 1
-              },
-              {
-                "year": 2018,
-                "month": 1,
-                "date": 1
-              },
-              {
-                "year": 2020,
-                "month": 1,
-                "date": 1
-              },
-              {
-                "year": 2022,
-                "month": 1,
-                "date": 1
-              },
-              {
-                "year": 2024,
-                "month": 1,
-                "date": 1
-              },
-              {
-                "year": 2026,
-                "month": 1,
-                "date": 1
-              }
-            ],
-            "format": "%Y",
-            "grid": false,
-            "domain": true,
-            "ticks": true,
-            "labelFontSize": 12
-          }
-        },
-        "y": {
-          "axis": {
-            "values": [
-              0,
-              0.2,
-              0.4,
-              0.6,
-              0.8,
-              1
-            ],
-            "format": ".0%",
-            "grid": true,
-            "gridColor": "#ece5d6",
-            "domain": true,
-            "ticks": true,
-            "minExtent": 36,
-            "maxExtent": 36
-          },
-          "field": "share",
-          "stack": "normalize",
-          "title": "Share of bonds held (%)",
-          "type": "quantitative"
-        }
-      }
-    },
-    {
-      "data": {
-        "name": "data-884d2b11de0ade05a5b5209ee180a197"
-      },
-      "mark": {
-        "type": "rule",
-        "color": "#2e2f24",
-        "strokeDash": [
-          5,
-          4
-        ],
-        "strokeWidth": 1.5
-      },
-      "encoding": {
-        "x": {
-          "field": "min",
-          "type": "temporal"
-        }
-      }
-    },
-    {
-      "data": {
-        "name": "data-950821a76ce95bf3ee16c10f59abef87"
-      },
-      "mark": {
-        "type": "text",
-        "color": "#8d8a75",
-        "fontSize": 12.5,
-        "fontWeight": "normal",
-        "lineBreak": "\n"
-      },
-      "encoding": {
-        "text": {
-          "field": "label",
-          "type": "nominal"
-        },
-        "x": {
-          "field": "Date",
-          "type": "temporal"
-        },
-        "y": {
-          "value": -9
-        }
-      }
-    },
-    {
-      "data": {
-        "values": [
-          {}
-        ]
-      },
-      "mark": {
-        "type": "rule",
-        "opacity": 0,
-        "strokeWidth": 0
-      },
-      "encoding": {
-        "x": {
-          "value": {
-            "expr": "width + 136"
-          }
-        },
-        "y": {
-          "value": 0
-        },
-        "y2": {
-          "value": 1
-        }
-      }
-    },
-    {
-      "data": {
-        "values": [
-          {
-            "Date": "2026-12-22",
-            "mid": 0.0918,
-            "t": "Banks\n18%",
-            "c": "#6f6c5c",
-            "b": "bold",
-            "y": 0.0918
-          },
-          {
-            "Date": "2026-12-22",
-            "mid": 0.2496,
-            "t": "Foreign investors\n13%",
-            "c": "#96402b",
-            "b": "bold",
-            "y": 0.2496
-          },
-          {
-            "Date": "2026-12-22",
-            "mid": 0.4447,
-            "t": "Bank Indonesia\n26%",
-            "c": "#56622f",
-            "b": "bold",
-            "y": 0.4447
-          }
-        ]
-      },
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "middle",
-        "dx": 8,
-        "lineBreak": "\n",
-        "lineHeight": 14,
-        "fontSize": 12.5,
-        "fontWeight": "bold"
-      },
-      "encoding": {
-        "x": {
-          "field": "Date",
-          "type": "temporal"
-        },
-        "y": {
-          "field": "y",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "t"
-        },
-        "color": {
-          "field": "c",
-          "type": "nominal",
-          "scale": null
-        }
-      }
-    },
-    {
-      "data": {
-        "values": [
-          {
-            "Date": "2026-12-22",
-            "mid": 0.6751,
-            "t": "Insurers and\npension funds",
-            "c": "#8d8a75",
-            "b": "normal",
-            "y": 0.6751
-          },
-          {
-            "Date": "2026-12-22",
-            "mid": 0.7925,
-            "t": "Mutual funds",
-            "c": "#8d8a75",
-            "b": "normal",
-            "y": 0.7925
-          },
-          {
-            "Date": "2026-12-22",
-            "mid": 0.9044,
-            "t": "Others",
-            "c": "#8d8a75",
-            "b": "normal",
-            "y": 0.9044
-          }
-        ]
-      },
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "middle",
-        "dx": 8,
-        "lineBreak": "\n",
-        "lineHeight": 14,
-        "fontSize": 11.5,
-        "fontWeight": "normal"
-      },
-      "encoding": {
-        "x": {
-          "field": "Date",
-          "type": "temporal"
-        },
-        "y": {
-          "field": "y",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "t"
-        },
-        "color": {
-          "field": "c",
-          "type": "nominal",
-          "scale": null
-        }
-      }
-    },
-    {
-      "data": {
-        "url": "project_chart4_amounts.csv",
-        "format": {
-          "type": "csv",
-          "parse": {
-            "Date": "date"
-          }
-        }
-      },
-      "params": [
-        {
-          "name": "hover3",
-          "select": {
-            "type": "point",
-            "fields": [
-              "Date"
-            ],
-            "nearest": true,
-            "on": "pointerover",
-            "clear": "pointerout"
-          }
-        }
-      ],
-      "mark": {
-        "type": "rule",
-        "color": "#2e2f24",
-        "strokeWidth": 1
-      },
-      "encoding": {
-        "x": {
-          "field": "Date",
-          "type": "temporal"
-        },
-        "opacity": {
-          "condition": {
-            "param": "hover3",
-            "value": 0.5,
-            "empty": false
-          },
-          "value": 0
-        },
-        "tooltip": [
-          {
-            "field": "Date",
-            "type": "temporal",
-            "title": "Month",
-            "format": "%B %Y"
-          },
-          {
-            "field": "All bonds",
-            "type": "nominal"
-          },
-          {
-            "field": "Banks",
-            "type": "nominal"
-          },
-          {
-            "field": "Bank Indonesia",
-            "type": "nominal"
-          },
-          {
-            "field": "Insurers and pension funds",
-            "type": "nominal"
-          },
-          {
-            "field": "Mutual funds",
-            "type": "nominal"
-          },
-          {
-            "field": "Foreign investors",
-            "type": "nominal"
-          },
-          {
-            "field": "Others",
-            "type": "nominal"
-          }
-        ]
-      },
-      "transform": [
-        {
-          "calculate": "'Rp ' + format(datum.Total_rp, ',.0f') + ' trillion'",
-          "as": "All bonds"
-        },
-        {
-          "calculate": "format(datum['Banks_share'], '.0%') + '   ·   Rp ' + format(datum['Banks_rp'], ',.0f') + ' trillion'",
-          "as": "Banks"
-        },
-        {
-          "calculate": "format(datum['Bank Indonesia_share'], '.0%') + '   ·   Rp ' + format(datum['Bank Indonesia_rp'], ',.0f') + ' trillion'",
-          "as": "Bank Indonesia"
-        },
-        {
-          "calculate": "format(datum['Insurers and pension funds_share'], '.0%') + '   ·   Rp ' + format(datum['Insurers and pension funds_rp'], ',.0f') + ' trillion'",
-          "as": "Insurers and pension funds"
-        },
-        {
-          "calculate": "format(datum['Mutual funds_share'], '.0%') + '   ·   Rp ' + format(datum['Mutual funds_rp'], ',.0f') + ' trillion'",
-          "as": "Mutual funds"
-        },
-        {
-          "calculate": "format(datum['Foreign investors_share'], '.0%') + '   ·   Rp ' + format(datum['Foreign investors_rp'], ',.0f') + ' trillion'",
-          "as": "Foreign investors"
-        },
-        {
-          "calculate": "format(datum['Others_share'], '.0%') + '   ·   Rp ' + format(datum['Others_rp'], ',.0f') + ' trillion'",
-          "as": "Others"
-        }
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "width": "container",
+ "autosize": {
+  "type": "fit-x",
+  "contains": "padding"
+ },
+ "title": {
+  "text": "Who holds Indonesia’s rupiah government bonds, 2002 to 2026",
+  "anchor": "start",
+  "fontSize": 16,
+  "fontWeight": "normal",
+  "color": "#6f6c5c",
+  "offset": 34,
+  "frame": "group"
+ },
+ "height": 370,
+ "padding": {
+  "right": 60,
+  "left": 5,
+  "top": 5,
+  "bottom": 5
+ },
+ "data": {
+  "values": [
+   {
+    "year": 2002,
+    "owner": "Banks",
+    "v": 88.4,
+    "o": 0
+   },
+   {
+    "year": 2003,
+    "owner": "Banks",
+    "v": 82.3,
+    "o": 0
+   },
+   {
+    "year": 2004,
+    "owner": "Banks",
+    "v": 72.0,
+    "o": 0
+   },
+   {
+    "year": 2005,
+    "owner": "Banks",
+    "v": 72.4,
+    "o": 0
+   },
+   {
+    "year": 2006,
+    "owner": "Banks",
+    "v": 64.3,
+    "o": 0
+   },
+   {
+    "year": 2007,
+    "owner": "Banks",
+    "v": 56.2,
+    "o": 0
+   },
+   {
+    "year": 2008,
+    "owner": "Banks",
+    "v": 49.2,
+    "o": 0
+   },
+   {
+    "year": 2009,
+    "owner": "Banks",
+    "v": 43.7,
+    "o": 0
+   },
+   {
+    "year": 2010,
+    "owner": "Banks",
+    "v": 33.9,
+    "o": 0
+   },
+   {
+    "year": 2011,
+    "owner": "Banks",
+    "v": 36.6,
+    "o": 0
+   },
+   {
+    "year": 2012,
+    "owner": "Banks",
+    "v": 36.5,
+    "o": 0
+   },
+   {
+    "year": 2013,
+    "owner": "Banks",
+    "v": 33.7,
+    "o": 0
+   },
+   {
+    "year": 2014,
+    "owner": "Banks",
+    "v": 31.0,
+    "o": 0
+   },
+   {
+    "year": 2015,
+    "owner": "Banks",
+    "v": 24.0,
+    "o": 0
+   },
+   {
+    "year": 2016,
+    "owner": "Banks",
+    "v": 22.5,
+    "o": 0
+   },
+   {
+    "year": 2017,
+    "owner": "Banks",
+    "v": 23.4,
+    "o": 0
+   },
+   {
+    "year": 2018,
+    "owner": "Banks",
+    "v": 20.3,
+    "o": 0
+   },
+   {
+    "year": 2019,
+    "owner": "Banks",
+    "v": 21.1,
+    "o": 0
+   },
+   {
+    "year": 2020,
+    "owner": "Banks",
+    "v": 35.5,
+    "o": 0
+   },
+   {
+    "year": 2021,
+    "owner": "Banks",
+    "v": 34.0,
+    "o": 0
+   },
+   {
+    "year": 2022,
+    "owner": "Banks",
+    "v": 32.0,
+    "o": 0
+   },
+   {
+    "year": 2023,
+    "owner": "Banks",
+    "v": 26.5,
+    "o": 0
+   },
+   {
+    "year": 2024,
+    "owner": "Banks",
+    "v": 17.4,
+    "o": 0
+   },
+   {
+    "year": 2025,
+    "owner": "Banks",
+    "v": 20.2,
+    "o": 0
+   },
+   {
+    "year": 2026,
+    "owner": "Banks",
+    "v": 18.4,
+    "o": 0
+   },
+   {
+    "year": 2002,
+    "owner": "Bank Indonesia",
+    "v": 0.2,
+    "o": 2
+   },
+   {
+    "year": 2003,
+    "owner": "Bank Indonesia",
+    "v": 0.0,
+    "o": 2
+   },
+   {
+    "year": 2004,
+    "owner": "Bank Indonesia",
+    "v": 0.0,
+    "o": 2
+   },
+   {
+    "year": 2005,
+    "owner": "Bank Indonesia",
+    "v": 2.6,
+    "o": 2
+   },
+   {
+    "year": 2006,
+    "owner": "Bank Indonesia",
+    "v": 1.8,
+    "o": 2
+   },
+   {
+    "year": 2007,
+    "owner": "Bank Indonesia",
+    "v": 3.1,
+    "o": 2
+   },
+   {
+    "year": 2008,
+    "owner": "Bank Indonesia",
+    "v": 4.4,
+    "o": 2
+   },
+   {
+    "year": 2009,
+    "owner": "Bank Indonesia",
+    "v": 3.9,
+    "o": 2
+   },
+   {
+    "year": 2010,
+    "owner": "Bank Indonesia",
+    "v": 2.7,
+    "o": 2
+   },
+   {
+    "year": 2011,
+    "owner": "Bank Indonesia",
+    "v": 1.1,
+    "o": 2
+   },
+   {
+    "year": 2012,
+    "owner": "Bank Indonesia",
+    "v": 0.4,
+    "o": 2
+   },
+   {
+    "year": 2013,
+    "owner": "Bank Indonesia",
+    "v": 4.5,
+    "o": 2
+   },
+   {
+    "year": 2014,
+    "owner": "Bank Indonesia",
+    "v": 3.4,
+    "o": 2
+   },
+   {
+    "year": 2015,
+    "owner": "Bank Indonesia",
+    "v": 10.2,
+    "o": 2
+   },
+   {
+    "year": 2016,
+    "owner": "Bank Indonesia",
+    "v": 7.6,
+    "o": 2
+   },
+   {
+    "year": 2017,
+    "owner": "Bank Indonesia",
+    "v": 6.8,
+    "o": 2
+   },
+   {
+    "year": 2018,
+    "owner": "Bank Indonesia",
+    "v": 10.7,
+    "o": 2
+   },
+   {
+    "year": 2019,
+    "owner": "Bank Indonesia",
+    "v": 9.5,
+    "o": 2
+   },
+   {
+    "year": 2020,
+    "owner": "Bank Indonesia",
+    "v": 11.7,
+    "o": 2
+   },
+   {
+    "year": 2021,
+    "owner": "Bank Indonesia",
+    "v": 17.1,
+    "o": 2
+   },
+   {
+    "year": 2022,
+    "owner": "Bank Indonesia",
+    "v": 19.2,
+    "o": 2
+   },
+   {
+    "year": 2023,
+    "owner": "Bank Indonesia",
+    "v": 19.4,
+    "o": 2
+   },
+   {
+    "year": 2024,
+    "owner": "Bank Indonesia",
+    "v": 26.8,
+    "o": 2
+   },
+   {
+    "year": 2025,
+    "owner": "Bank Indonesia",
+    "v": 25.0,
+    "o": 2
+   },
+   {
+    "year": 2026,
+    "owner": "Bank Indonesia",
+    "v": 25.8,
+    "o": 2
+   },
+   {
+    "year": 2002,
+    "owner": "Mutual funds",
+    "v": 9.1,
+    "o": 4
+   },
+   {
+    "year": 2003,
+    "owner": "Mutual funds",
+    "v": 10.6,
+    "o": 4
+   },
+   {
+    "year": 2004,
+    "owner": "Mutual funds",
+    "v": 13.5,
+    "o": 4
+   },
+   {
+    "year": 2005,
+    "owner": "Mutual funds",
+    "v": 2.3,
+    "o": 4
+   },
+   {
+    "year": 2006,
+    "owner": "Mutual funds",
+    "v": 5.1,
+    "o": 4
+   },
+   {
+    "year": 2007,
+    "owner": "Mutual funds",
+    "v": 5.5,
+    "o": 4
+   },
+   {
+    "year": 2008,
+    "owner": "Mutual funds",
+    "v": 6.3,
+    "o": 4
+   },
+   {
+    "year": 2009,
+    "owner": "Mutual funds",
+    "v": 7.8,
+    "o": 4
+   },
+   {
+    "year": 2010,
+    "owner": "Mutual funds",
+    "v": 8.0,
+    "o": 4
+   },
+   {
+    "year": 2011,
+    "owner": "Mutual funds",
+    "v": 6.5,
+    "o": 4
+   },
+   {
+    "year": 2012,
+    "owner": "Mutual funds",
+    "v": 5.3,
+    "o": 4
+   },
+   {
+    "year": 2013,
+    "owner": "Mutual funds",
+    "v": 4.3,
+    "o": 4
+   },
+   {
+    "year": 2014,
+    "owner": "Mutual funds",
+    "v": 3.8,
+    "o": 4
+   },
+   {
+    "year": 2015,
+    "owner": "Mutual funds",
+    "v": 4.2,
+    "o": 4
+   },
+   {
+    "year": 2016,
+    "owner": "Mutual funds",
+    "v": 4.8,
+    "o": 4
+   },
+   {
+    "year": 2017,
+    "owner": "Mutual funds",
+    "v": 5.0,
+    "o": 4
+   },
+   {
+    "year": 2018,
+    "owner": "Mutual funds",
+    "v": 5.0,
+    "o": 4
+   },
+   {
+    "year": 2019,
+    "owner": "Mutual funds",
+    "v": 4.8,
+    "o": 4
+   },
+   {
+    "year": 2020,
+    "owner": "Mutual funds",
+    "v": 4.2,
+    "o": 4
+   },
+   {
+    "year": 2021,
+    "owner": "Mutual funds",
+    "v": 3.4,
+    "o": 4
+   },
+   {
+    "year": 2022,
+    "owner": "Mutual funds",
+    "v": 2.8,
+    "o": 4
+   },
+   {
+    "year": 2023,
+    "owner": "Mutual funds",
+    "v": 3.2,
+    "o": 4
+   },
+   {
+    "year": 2024,
+    "owner": "Mutual funds",
+    "v": 3.1,
+    "o": 4
+   },
+   {
+    "year": 2025,
+    "owner": "Mutual funds",
+    "v": 3.7,
+    "o": 4
+   },
+   {
+    "year": 2026,
+    "owner": "Mutual funds",
+    "v": 3.2,
+    "o": 4
+   },
+   {
+    "year": 2002,
+    "owner": "Insurers and pension funds",
+    "v": 1.7,
+    "o": 3
+   },
+   {
+    "year": 2003,
+    "owner": "Insurers and pension funds",
+    "v": 5.2,
+    "o": 3
+   },
+   {
+    "year": 2004,
+    "owner": "Insurers and pension funds",
+    "v": 10.9,
+    "o": 3
+   },
+   {
+    "year": 2005,
+    "owner": "Insurers and pension funds",
+    "v": 13.6,
+    "o": 3
+   },
+   {
+    "year": 2006,
+    "owner": "Insurers and pension funds",
+    "v": 13.9,
+    "o": 3
+   },
+   {
+    "year": 2007,
+    "owner": "Insurers and pension funds",
+    "v": 14.4,
+    "o": 3
+   },
+   {
+    "year": 2008,
+    "owner": "Insurers and pension funds",
+    "v": 16.9,
+    "o": 3
+   },
+   {
+    "year": 2009,
+    "owner": "Insurers and pension funds",
+    "v": 18.9,
+    "o": 3
+   },
+   {
+    "year": 2010,
+    "owner": "Insurers and pension funds",
+    "v": 18.1,
+    "o": 3
+   },
+   {
+    "year": 2011,
+    "owner": "Insurers and pension funds",
+    "v": 17.6,
+    "o": 3
+   },
+   {
+    "year": 2012,
+    "owner": "Insurers and pension funds",
+    "v": 17.0,
+    "o": 3
+   },
+   {
+    "year": 2013,
+    "owner": "Insurers and pension funds",
+    "v": 17.0,
+    "o": 3
+   },
+   {
+    "year": 2014,
+    "owner": "Insurers and pension funds",
+    "v": 16.0,
+    "o": 3
+   },
+   {
+    "year": 2015,
+    "owner": "Insurers and pension funds",
+    "v": 15.2,
+    "o": 3
+   },
+   {
+    "year": 2016,
+    "owner": "Insurers and pension funds",
+    "v": 18.4,
+    "o": 3
+   },
+   {
+    "year": 2017,
+    "owner": "Insurers and pension funds",
+    "v": 16.6,
+    "o": 3
+   },
+   {
+    "year": 2018,
+    "owner": "Insurers and pension funds",
+    "v": 17.5,
+    "o": 3
+   },
+   {
+    "year": 2019,
+    "owner": "Insurers and pension funds",
+    "v": 17.1,
+    "o": 3
+   },
+   {
+    "year": 2020,
+    "owner": "Insurers and pension funds",
+    "v": 14.0,
+    "o": 3
+   },
+   {
+    "year": 2021,
+    "owner": "Insurers and pension funds",
+    "v": 14.0,
+    "o": 3
+   },
+   {
+    "year": 2022,
+    "owner": "Insurers and pension funds",
+    "v": 16.4,
+    "o": 3
+   },
+   {
+    "year": 2023,
+    "owner": "Insurers and pension funds",
+    "v": 18.5,
+    "o": 3
+   },
+   {
+    "year": 2024,
+    "owner": "Insurers and pension funds",
+    "v": 19.0,
+    "o": 3
+   },
+   {
+    "year": 2025,
+    "owner": "Insurers and pension funds",
+    "v": 19.7,
+    "o": 3
+   },
+   {
+    "year": 2026,
+    "owner": "Insurers and pension funds",
+    "v": 20.2,
+    "o": 3
+   },
+   {
+    "year": 2002,
+    "owner": "Foreign investors",
+    "v": 0.5,
+    "o": 1
+   },
+   {
+    "year": 2003,
+    "owner": "Foreign investors",
+    "v": 1.6,
+    "o": 1
+   },
+   {
+    "year": 2004,
+    "owner": "Foreign investors",
+    "v": 2.7,
+    "o": 1
+   },
+   {
+    "year": 2005,
+    "owner": "Foreign investors",
+    "v": 7.8,
+    "o": 1
+   },
+   {
+    "year": 2006,
+    "owner": "Foreign investors",
+    "v": 13.1,
+    "o": 1
+   },
+   {
+    "year": 2007,
+    "owner": "Foreign investors",
+    "v": 16.4,
+    "o": 1
+   },
+   {
+    "year": 2008,
+    "owner": "Foreign investors",
+    "v": 16.7,
+    "o": 1
+   },
+   {
+    "year": 2009,
+    "owner": "Foreign investors",
+    "v": 18.6,
+    "o": 1
+   },
+   {
+    "year": 2010,
+    "owner": "Foreign investors",
+    "v": 30.5,
+    "o": 1
+   },
+   {
+    "year": 2011,
+    "owner": "Foreign investors",
+    "v": 30.8,
+    "o": 1
+   },
+   {
+    "year": 2012,
+    "owner": "Foreign investors",
+    "v": 33.0,
+    "o": 1
+   },
+   {
+    "year": 2013,
+    "owner": "Foreign investors",
+    "v": 32.5,
+    "o": 1
+   },
+   {
+    "year": 2014,
+    "owner": "Foreign investors",
+    "v": 38.1,
+    "o": 1
+   },
+   {
+    "year": 2015,
+    "owner": "Foreign investors",
+    "v": 38.2,
+    "o": 1
+   },
+   {
+    "year": 2016,
+    "owner": "Foreign investors",
+    "v": 37.6,
+    "o": 1
+   },
+   {
+    "year": 2017,
+    "owner": "Foreign investors",
+    "v": 39.8,
+    "o": 1
+   },
+   {
+    "year": 2018,
+    "owner": "Foreign investors",
+    "v": 37.7,
+    "o": 1
+   },
+   {
+    "year": 2019,
+    "owner": "Foreign investors",
+    "v": 38.6,
+    "o": 1
+   },
+   {
+    "year": 2020,
+    "owner": "Foreign investors",
+    "v": 25.2,
+    "o": 1
+   },
+   {
+    "year": 2021,
+    "owner": "Foreign investors",
+    "v": 19.0,
+    "o": 1
+   },
+   {
+    "year": 2022,
+    "owner": "Foreign investors",
+    "v": 14.4,
+    "o": 1
+   },
+   {
+    "year": 2023,
+    "owner": "Foreign investors",
+    "v": 14.9,
+    "o": 1
+   },
+   {
+    "year": 2024,
+    "owner": "Foreign investors",
+    "v": 14.5,
+    "o": 1
+   },
+   {
+    "year": 2025,
+    "owner": "Foreign investors",
+    "v": 13.4,
+    "o": 1
+   },
+   {
+    "year": 2026,
+    "owner": "Foreign investors",
+    "v": 13.2,
+    "o": 1
+   },
+   {
+    "year": 2002,
+    "owner": "Others",
+    "v": 0.1,
+    "o": 5
+   },
+   {
+    "year": 2003,
+    "owner": "Others",
+    "v": 0.3,
+    "o": 5
+   },
+   {
+    "year": 2004,
+    "owner": "Others",
+    "v": 0.9,
+    "o": 5
+   },
+   {
+    "year": 2005,
+    "owner": "Others",
+    "v": 1.3,
+    "o": 5
+   },
+   {
+    "year": 2006,
+    "owner": "Others",
+    "v": 1.8,
+    "o": 5
+   },
+   {
+    "year": 2007,
+    "owner": "Others",
+    "v": 4.4,
+    "o": 5
+   },
+   {
+    "year": 2008,
+    "owner": "Others",
+    "v": 6.5,
+    "o": 5
+   },
+   {
+    "year": 2009,
+    "owner": "Others",
+    "v": 7.2,
+    "o": 5
+   },
+   {
+    "year": 2010,
+    "owner": "Others",
+    "v": 6.8,
+    "o": 5
+   },
+   {
+    "year": 2011,
+    "owner": "Others",
+    "v": 7.4,
+    "o": 5
+   },
+   {
+    "year": 2012,
+    "owner": "Others",
+    "v": 7.8,
+    "o": 5
+   },
+   {
+    "year": 2013,
+    "owner": "Others",
+    "v": 8.0,
+    "o": 5
+   },
+   {
+    "year": 2014,
+    "owner": "Others",
+    "v": 7.6,
+    "o": 5
+   },
+   {
+    "year": 2015,
+    "owner": "Others",
+    "v": 8.3,
+    "o": 5
+   },
+   {
+    "year": 2016,
+    "owner": "Others",
+    "v": 9.2,
+    "o": 5
+   },
+   {
+    "year": 2017,
+    "owner": "Others",
+    "v": 8.5,
+    "o": 5
+   },
+   {
+    "year": 2018,
+    "owner": "Others",
+    "v": 8.8,
+    "o": 5
+   },
+   {
+    "year": 2019,
+    "owner": "Others",
+    "v": 8.9,
+    "o": 5
+   },
+   {
+    "year": 2020,
+    "owner": "Others",
+    "v": 9.4,
+    "o": 5
+   },
+   {
+    "year": 2021,
+    "owner": "Others",
+    "v": 12.4,
+    "o": 5
+   },
+   {
+    "year": 2022,
+    "owner": "Others",
+    "v": 15.3,
+    "o": 5
+   },
+   {
+    "year": 2023,
+    "owner": "Others",
+    "v": 17.5,
+    "o": 5
+   },
+   {
+    "year": 2024,
+    "owner": "Others",
+    "v": 19.2,
+    "o": 5
+   },
+   {
+    "year": 2025,
+    "owner": "Others",
+    "v": 18.1,
+    "o": 5
+   },
+   {
+    "year": 2026,
+    "owner": "Others",
+    "v": 19.1,
+    "o": 5
+   }
+  ]
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "area",
+    "stroke": "#fdfaf4",
+    "strokeWidth": 1
+   },
+   "encoding": {
+    "x": {
+     "field": "year",
+     "type": "quantitative",
+     "title": null,
+     "scale": {
+      "domain": [
+       2002,
+       2026
       ]
-    }
-  ],
-  "height": 360,
-  "title": {
-    "text": "Who holds Indonesia’s government bonds, 2002–2026",
-    "anchor": "start",
-    "fontSize": 17,
-    "offset": 26,
-    "subtitle": [
-      "Share of tradable rupiah government bonds by owner. Dashed lines mark four eras found by k-means clustering",
-      "Hover to see each owner’s share and holdings in rupiah",
-      "Source: DJPPR, Ministry of Finance of Indonesia. Bank Indonesia’s holdings are net"
-    ],
-    "subtitleColor": "#666",
-    "subtitleFontSize": 13,
-    "color": "#2e2f24"
-  },
-  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
-  "datasets": {
-    "data-884d2b11de0ade05a5b5209ee180a197": [
-      {
-        "min": "2005-07-31T00:00:00"
-      },
-      {
-        "min": "2010-01-29T00:00:00"
-      },
-      {
-        "min": "2021-06-30T00:00:00"
-      }
-    ],
-    "data-950821a76ce95bf3ee16c10f59abef87": [
-      {
-        "Date": "2004-03-31T00:00:00",
-        "label": "Post-Asian\ncrisis"
-      },
-      {
-        "Date": "2007-10-16T00:00:00",
-        "label": "Stabilising"
-      },
-      {
-        "Date": "2015-09-30T00:00:00",
-        "label": "Foreign inflows"
-      },
-      {
-        "Date": "2024-03-26T12:00:00",
-        "label": "Post-pandemic"
-      }
+     },
+     "axis": {
+      "format": "d",
+      "grid": false,
+      "tickCount": 8
+     }
+    },
+    "y": {
+     "field": "v",
+     "type": "quantitative",
+     "title": null,
+     "scale": {
+      "domain": [
+       0,
+       100
+      ]
+     },
+     "axis": {
+      "values": [
+       0,
+       25,
+       50,
+       75,
+       100
+      ],
+      "labelExpr": "datum.value+'%'",
+      "domain": false,
+      "ticks": false,
+      "grid": false
+     },
+     "stack": "zero"
+    },
+    "order": {
+     "field": "o"
+    },
+    "color": {
+     "field": "owner",
+     "type": "nominal",
+     "legend": null,
+     "scale": {
+      "domain": [
+       "Banks",
+       "Foreign investors",
+       "Bank Indonesia",
+       "Insurers and pension funds",
+       "Mutual funds",
+       "Others"
+      ],
+      "range": [
+       "#cfcab5",
+       "#96402b",
+       "#56622f",
+       "#dedac9",
+       "#e8e5d8",
+       "#f0ede3"
+      ]
+     }
+    },
+    "tooltip": [
+     {
+      "field": "year",
+      "title": "Year"
+     },
+     {
+      "field": "owner",
+      "title": "Owner"
+     },
+     {
+      "field": "v",
+      "title": "Share (%)"
+     }
     ]
+   }
   },
-  "width": "container",
-  "padding": {
-    "left": 0,
-    "top": 5,
-    "right": 2,
-    "bottom": 5
+  {
+   "data": {
+    "values": [
+     {
+      "v": 2005.6
+     },
+     {
+      "v": 2010.1
+     },
+     {
+      "v": 2021.5
+     }
+    ]
+   },
+   "mark": {
+    "type": "rule",
+    "color": "#2e2f24",
+    "strokeDash": [
+     5,
+     4
+    ],
+    "strokeWidth": 1.4
+   },
+   "encoding": {
+    "x": {
+     "field": "v",
+     "type": "quantitative",
+     "title": null,
+     "scale": {
+      "domain": [
+       2002,
+       2026
+      ]
+     },
+     "axis": {
+      "format": "d",
+      "grid": false,
+      "tickCount": 8
+     }
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "v": 2003.8,
+      "t": "Post-crisis"
+     },
+     {
+      "v": 2007.8,
+      "t": "Stabilising"
+     },
+     {
+      "v": 2015.8,
+      "t": "Foreign inflows"
+     },
+     {
+      "v": 2023.75,
+      "t": "Post-pandemic"
+     }
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "fontSize": 14.5,
+    "color": "#2e2f24"
+   },
+   "encoding": {
+    "x": {
+     "field": "v",
+     "type": "quantitative",
+     "title": null,
+     "scale": {
+      "domain": [
+       2002,
+       2026
+      ]
+     },
+     "axis": {
+      "format": "d",
+      "grid": false,
+      "tickCount": 8
+     }
+    },
+    "y": {
+     "value": -12
+    },
+    "text": {
+     "field": "t"
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "y": 9.2,
+      "t": [
+       "Banks",
+       "18%"
+      ],
+      "c": "#6f6c5c",
+      "x": 2026
+     },
+     {
+      "y": 25.0,
+      "t": [
+       "Foreign investors",
+       "13%"
+      ],
+      "c": "#96402b",
+      "x": 2026
+     },
+     {
+      "y": 44.5,
+      "t": [
+       "Bank Indonesia",
+       "26%"
+      ],
+      "c": "#56622f",
+      "x": 2026
+     },
+     {
+      "y": 67.5,
+      "t": [
+       "Insurers and",
+       "pension funds",
+       "20%"
+      ],
+      "c": "#6f6c5c",
+      "x": 2026
+     }
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 10,
+    "dy": -6,
+    "fontSize": 15,
+    "lineHeight": 17,
+    "fontWeight": "bold"
+   },
+   "encoding": {
+    "x": {
+     "field": "x",
+     "type": "quantitative",
+     "title": null,
+     "scale": {
+      "domain": [
+       2002,
+       2026
+      ]
+     },
+     "axis": {
+      "format": "d",
+      "grid": false,
+      "tickCount": 8
+     }
+    },
+    "y": {
+     "field": "y",
+     "type": "quantitative",
+     "title": null,
+     "scale": {
+      "domain": [
+       0,
+       100
+      ]
+     },
+     "axis": {
+      "values": [
+       0,
+       25,
+       50,
+       75,
+       100
+      ],
+      "labelExpr": "datum.value+'%'",
+      "domain": false,
+      "ticks": false,
+      "grid": false
+     }
+    },
+    "text": {
+     "field": "t"
+    },
+    "color": {
+     "field": "c",
+     "type": "nominal",
+     "scale": null
+    }
+   }
   }
+ ],
+ "config": {
+  "font": "\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif",
+  "background": "transparent",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelFontSize": 14,
+   "titleFontSize": 14,
+   "titleFontWeight": "normal",
+   "labelColor": "#6f6c5c",
+   "titleColor": "#6f6c5c",
+   "gridColor": "#ece5d6",
+   "domainColor": "#bdb79f",
+   "tickColor": "#bdb79f"
+  }
+ }
 }

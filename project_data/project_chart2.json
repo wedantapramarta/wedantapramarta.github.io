@@ -1,659 +1,1551 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Interactive scatter of 61 emerging markets, 2019 to 2025: change in foreign investors' share of government debt (across) against change in the central bank's share (up), with circle size showing government debt in three bands. The top-left area is shaded: foreigners left and the central bank filled the gap. Four countries are far inside it: Bolivia, Iraq, Tunisia and Indonesia. Clicking a circle shows its details; a menu highlights one region.",
-  "title": {
-    "text": "Change in foreign and central bank ownership of government debt, 61 emerging markets",
-    "subtitle": [
-      "Percentage points, 2019 to 2025: foreign investors’ share (across) and the central bank’s share (up)",
-      "Click a circle for details. Click a size in the legend to highlight it; click it again, or double-click, to show all",
-      "Source: IMF, Sovereign Debt Investor Base for Emerging Markets (Arslanalp and Tsuda), December 2026"
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "width": "container",
+ "autosize": {
+  "type": "fit-x",
+  "contains": "padding"
+ },
+ "title": {
+  "text": "Change in who holds government debt, 61 emerging markets, 2019 to 2025",
+  "anchor": "start",
+  "fontSize": 16,
+  "fontWeight": "normal",
+  "color": "#6f6c5c",
+  "offset": 14,
+  "frame": "group"
+ },
+ "height": 430,
+ "data": {
+  "values": [
+   {
+    "country": "Argentina",
+    "foreign_2019": 53.8,
+    "foreign_2025": 38.4,
+    "cb_2019": 22.0,
+    "cb_2025": 17.7,
+    "debt_usd_bn_2025": 455.4,
+    "foreign_change": -15.4,
+    "cb_change": -4.2,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": -15.4,
+    "b": -4.2
+   },
+   {
+    "country": "Brazil",
+    "foreign_2019": 11.1,
+    "foreign_2025": 10.9,
+    "cb_2019": 29.3,
+    "cb_2025": 24.1,
+    "debt_usd_bn_2025": 2160.9,
+    "foreign_change": -0.2,
+    "cb_change": -5.3,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": -0.2,
+    "b": -5.3
+   },
+   {
+    "country": "Bulgaria",
+    "foreign_2019": 44.1,
+    "foreign_2025": 50.0,
+    "cb_2019": 0.0,
+    "cb_2025": 0.0,
+    "debt_usd_bn_2025": 40.9,
+    "foreign_change": 5.9,
+    "cb_change": 0.0,
+    "group": "Emerging market",
+    "region": "Europe",
+    "f": 5.9,
+    "b": 0.0
+   },
+   {
+    "country": "Chile",
+    "foreign_2019": 35.5,
+    "foreign_2025": 43.7,
+    "cb_2019": 0.6,
+    "cb_2025": 0.2,
+    "debt_usd_bn_2025": 155.0,
+    "foreign_change": 8.2,
+    "cb_change": -0.4,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": 8.2,
+    "b": -0.4
+   },
+   {
+    "country": "China",
+    "foreign_2019": 3.1,
+    "foreign_2025": 1.8,
+    "cb_2019": 2.5,
+    "cb_2025": 2.1,
+    "debt_usd_bn_2025": 19770.8,
+    "foreign_change": -1.3,
+    "cb_change": -0.4,
+    "group": "Emerging market",
+    "region": "Asia and Pacific",
+    "f": -1.3,
+    "b": -0.4
+   },
+   {
+    "country": "Colombia",
+    "foreign_2019": 49.7,
+    "foreign_2025": 55.2,
+    "cb_2019": 3.1,
+    "cb_2025": 3.4,
+    "debt_usd_bn_2025": 288.6,
+    "foreign_change": 5.5,
+    "cb_change": 0.3,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": 5.5,
+    "b": 0.3
+   },
+   {
+    "country": "Egypt",
+    "foreign_2019": 26.0,
+    "foreign_2025": 36.9,
+    "cb_2019": 16.1,
+    "cb_2025": 12.4,
+    "debt_usd_bn_2025": 354.8,
+    "foreign_change": 11.0,
+    "cb_change": -3.7,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": 11.0,
+    "b": -3.7
+   },
+   {
+    "country": "Hungary",
+    "foreign_2019": 34.3,
+    "foreign_2025": 36.0,
+    "cb_2019": 0.1,
+    "cb_2025": 3.5,
+    "debt_usd_bn_2025": 197.7,
+    "foreign_change": 1.6,
+    "cb_change": 3.4,
+    "group": "Emerging market",
+    "region": "Europe",
+    "f": 1.6,
+    "b": 3.4
+   },
+   {
+    "country": "India",
+    "foreign_2019": 5.0,
+    "foreign_2025": 4.6,
+    "cb_2019": 7.0,
+    "cb_2025": 5.1,
+    "debt_usd_bn_2025": 3149.7,
+    "foreign_change": -0.3,
+    "cb_change": -1.9,
+    "group": "Emerging market",
+    "region": "Asia and Pacific",
+    "f": -0.3,
+    "b": -1.9
+   },
+   {
+    "country": "Indonesia",
+    "foreign_2019": 58.0,
+    "foreign_2025": 37.2,
+    "cb_2019": 9.0,
+    "cb_2025": 18.1,
+    "debt_usd_bn_2025": 575.5,
+    "foreign_change": -20.8,
+    "cb_change": 9.2,
+    "group": "Emerging market",
+    "region": "Asia and Pacific",
+    "f": -20.8,
+    "b": 9.2
+   },
+   {
+    "country": "Malaysia",
+    "foreign_2019": 24.1,
+    "foreign_2025": 20.6,
+    "cb_2019": 0.2,
+    "cb_2025": 0.9,
+    "debt_usd_bn_2025": 354.4,
+    "foreign_change": -3.4,
+    "cb_change": 0.7,
+    "group": "Emerging market",
+    "region": "Asia and Pacific",
+    "f": -3.4,
+    "b": 0.7
+   },
+   {
+    "country": "Mexico",
+    "foreign_2019": 44.2,
+    "foreign_2025": 24.4,
+    "cb_2019": 0.0,
+    "cb_2025": 0.0,
+    "debt_usd_bn_2025": 1004.6,
+    "foreign_change": -19.8,
+    "cb_change": 0.0,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": -19.8,
+    "b": 0.0
+   },
+   {
+    "country": "Peru",
+    "foreign_2019": 59.9,
+    "foreign_2025": 65.3,
+    "cb_2019": 1.3,
+    "cb_2025": 5.9,
+    "debt_usd_bn_2025": 100.3,
+    "foreign_change": 5.4,
+    "cb_change": 4.6,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": 5.4,
+    "b": 4.6
+   },
+   {
+    "country": "Philippines",
+    "foreign_2019": 26.7,
+    "foreign_2025": 29.5,
+    "cb_2019": 5.0,
+    "cb_2025": 6.1,
+    "debt_usd_bn_2025": 300.1,
+    "foreign_change": 2.8,
+    "cb_change": 1.0,
+    "group": "Emerging market",
+    "region": "Asia and Pacific",
+    "f": 2.8,
+    "b": 1.0
+   },
+   {
+    "country": "Poland",
+    "foreign_2019": 39.2,
+    "foreign_2025": 30.5,
+    "cb_2019": 0.0,
+    "cb_2025": 4.2,
+    "debt_usd_bn_2025": 648.4,
+    "foreign_change": -8.7,
+    "cb_change": 4.2,
+    "group": "Emerging market",
+    "region": "Europe",
+    "f": -8.7,
+    "b": 4.2
+   },
+   {
+    "country": "Romania",
+    "foreign_2019": 47.2,
+    "foreign_2025": 51.4,
+    "cb_2019": 0.0,
+    "cb_2025": 0.1,
+    "debt_usd_bn_2025": 262.0,
+    "foreign_change": 4.1,
+    "cb_change": 0.1,
+    "group": "Emerging market",
+    "region": "Europe",
+    "f": 4.1,
+    "b": 0.1
+   },
+   {
+    "country": "South Africa",
+    "foreign_2019": 38.3,
+    "foreign_2025": 29.8,
+    "cb_2019": 1.2,
+    "cb_2025": 2.1,
+    "debt_usd_bn_2025": 365.2,
+    "foreign_change": -8.5,
+    "cb_change": 0.9,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": -8.5,
+    "b": 0.9
+   },
+   {
+    "country": "Thailand",
+    "foreign_2019": 16.0,
+    "foreign_2025": 8.6,
+    "cb_2019": 6.5,
+    "cb_2025": 4.0,
+    "debt_usd_bn_2025": 355.0,
+    "foreign_change": -7.4,
+    "cb_change": -2.5,
+    "group": "Emerging market",
+    "region": "Asia and Pacific",
+    "f": -7.4,
+    "b": -2.5
+   },
+   {
+    "country": "Türkiye",
+    "foreign_2019": 32.3,
+    "foreign_2025": 18.5,
+    "cb_2019": 1.9,
+    "cb_2025": 3.8,
+    "debt_usd_bn_2025": 349.1,
+    "foreign_change": -13.8,
+    "cb_change": 1.9,
+    "group": "Emerging market",
+    "region": "Europe",
+    "f": -13.8,
+    "b": 1.9
+   },
+   {
+    "country": "Ukraine",
+    "foreign_2019": 50.6,
+    "foreign_2025": 71.9,
+    "cb_2019": 17.4,
+    "cb_2025": 7.3,
+    "debt_usd_bn_2025": 225.7,
+    "foreign_change": 21.3,
+    "cb_change": -10.0,
+    "group": "Emerging market",
+    "region": "Europe",
+    "f": 21.3,
+    "b": -10.0
+   },
+   {
+    "country": "Uruguay",
+    "foreign_2019": 52.1,
+    "foreign_2025": 43.3,
+    "cb_2019": 14.2,
+    "cb_2025": 11.4,
+    "debt_usd_bn_2025": 57.3,
+    "foreign_change": -8.8,
+    "cb_change": -2.8,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": -8.8,
+    "b": -2.8
+   },
+   {
+    "country": "Albania",
+    "foreign_2019": 44.7,
+    "foreign_2025": 34.2,
+    "cb_2019": 5.4,
+    "cb_2025": 4.6,
+    "debt_usd_bn_2025": 15.6,
+    "foreign_change": -10.5,
+    "cb_change": -0.8,
+    "group": "Emerging market",
+    "region": "Europe",
+    "f": -10.5,
+    "b": -0.8
+   },
+   {
+    "country": "Algeria",
+    "foreign_2019": 1.5,
+    "foreign_2025": 0.6,
+    "cb_2019": 69.5,
+    "cb_2025": 43.6,
+    "debt_usd_bn_2025": 144.6,
+    "foreign_change": -1.0,
+    "cb_change": -25.9,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": -1.0,
+    "b": -25.9
+   },
+   {
+    "country": "Angola",
+    "foreign_2019": 61.2,
+    "foreign_2025": 59.9,
+    "cb_2019": 2.5,
+    "cb_2025": 3.4,
+    "debt_usd_bn_2025": 80.8,
+    "foreign_change": -1.3,
+    "cb_change": 0.9,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": -1.3,
+    "b": 0.9
+   },
+   {
+    "country": "Armenia",
+    "foreign_2019": 79.6,
+    "foreign_2025": 47.4,
+    "cb_2019": 0.4,
+    "cb_2025": 0.1,
+    "debt_usd_bn_2025": 13.9,
+    "foreign_change": -32.2,
+    "cb_change": -0.3,
+    "group": "Emerging market",
+    "region": "Europe",
+    "f": -32.2,
+    "b": -0.3
+   },
+   {
+    "country": "Bahrain",
+    "foreign_2019": 53.8,
+    "foreign_2025": 61.2,
+    "cb_2019": 0.0,
+    "cb_2025": 0.0,
+    "debt_usd_bn_2025": 70.4,
+    "foreign_change": 7.4,
+    "cb_change": 0.0,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": 7.4,
+    "b": 0.0
+   },
+   {
+    "country": "Barbados",
+    "foreign_2019": 24.9,
+    "foreign_2025": 39.4,
+    "cb_2019": 6.8,
+    "cb_2025": 6.4,
+    "debt_usd_bn_2025": 7.5,
+    "foreign_change": 14.5,
+    "cb_change": -0.4,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": 14.5,
+    "b": -0.4
+   },
+   {
+    "country": "Belize",
+    "foreign_2019": 66.8,
+    "foreign_2025": 59.6,
+    "cb_2019": 12.2,
+    "cb_2025": 17.7,
+    "debt_usd_bn_2025": 2.3,
+    "foreign_change": -7.3,
+    "cb_change": 5.5,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": -7.3,
+    "b": 5.5
+   },
+   {
+    "country": "Bolivia",
+    "foreign_2019": 45.8,
+    "foreign_2025": 25.0,
+    "cb_2019": 12.4,
+    "cb_2025": 41.0,
+    "debt_usd_bn_2025": 56.8,
+    "foreign_change": -20.8,
+    "cb_change": 28.6,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": -20.8,
+    "b": 28.6
+   },
+   {
+    "country": "Bosnia and Herzegovina",
+    "foreign_2019": 70.3,
+    "foreign_2025": 61.9,
+    "cb_2019": 0.0,
+    "cb_2025": 0.0,
+    "debt_usd_bn_2025": 9.2,
+    "foreign_change": -8.4,
+    "cb_change": 0.0,
+    "group": "Emerging market",
+    "region": "Europe",
+    "f": -8.4,
+    "b": 0.0
+   },
+   {
+    "country": "Costa Rica",
+    "foreign_2019": 26.7,
+    "foreign_2025": 23.6,
+    "cb_2019": 0.0,
+    "cb_2025": 0.0,
+    "debt_usd_bn_2025": 63.1,
+    "foreign_change": -3.1,
+    "cb_change": 0.0,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": -3.1,
+    "b": 0.0
+   },
+   {
+    "country": "Croatia",
+    "foreign_2019": 32.5,
+    "foreign_2025": 29.4,
+    "cb_2019": 0.0,
+    "cb_2025": 2.8,
+    "debt_usd_bn_2025": 61.5,
+    "foreign_change": -3.1,
+    "cb_change": 2.8,
+    "group": "Emerging market",
+    "region": "Europe",
+    "f": -3.1,
+    "b": 2.8
+   },
+   {
+    "country": "Dominican Republic",
+    "foreign_2019": 59.8,
+    "foreign_2025": 66.3,
+    "cb_2019": 30.4,
+    "cb_2025": 21.1,
+    "debt_usd_bn_2025": 68.6,
+    "foreign_change": 6.5,
+    "cb_change": -9.3,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": 6.5,
+    "b": -9.3
+   },
+   {
+    "country": "Ecuador",
+    "foreign_2019": 89.4,
+    "foreign_2025": 86.3,
+    "cb_2019": 6.9,
+    "cb_2025": 8.3,
+    "debt_usd_bn_2025": 59.4,
+    "foreign_change": -3.2,
+    "cb_change": 1.4,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": -3.2,
+    "b": 1.4
+   },
+   {
+    "country": "El Salvador",
+    "foreign_2019": 69.3,
+    "foreign_2025": 66.8,
+    "cb_2019": 6.4,
+    "cb_2025": 5.8,
+    "debt_usd_bn_2025": 21.0,
+    "foreign_change": -2.5,
+    "cb_change": -0.6,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": -2.5,
+    "b": -0.6
+   },
+   {
+    "country": "Eswatini",
+    "foreign_2019": 35.6,
+    "foreign_2025": 47.1,
+    "cb_2019": 14.9,
+    "cb_2025": 7.2,
+    "debt_usd_bn_2025": 2.5,
+    "foreign_change": 11.5,
+    "cb_change": -7.7,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": 11.5,
+    "b": -7.7
+   },
+   {
+    "country": "Fiji",
+    "foreign_2019": 17.5,
+    "foreign_2025": 73.4,
+    "cb_2019": 2.0,
+    "cb_2025": 14.7,
+    "debt_usd_bn_2025": 2.2,
+    "foreign_change": 55.9,
+    "cb_change": 12.7,
+    "group": "Emerging market",
+    "region": "Asia and Pacific",
+    "f": 55.9,
+    "b": 12.7
+   },
+   {
+    "country": "Georgia",
+    "foreign_2019": 79.8,
+    "foreign_2025": 69.3,
+    "cb_2019": 5.1,
+    "cb_2025": 4.2,
+    "debt_usd_bn_2025": 13.3,
+    "foreign_change": -10.6,
+    "cb_change": -0.9,
+    "group": "Emerging market",
+    "region": "Europe",
+    "f": -10.6,
+    "b": -0.9
+   },
+   {
+    "country": "Guatemala",
+    "foreign_2019": 44.7,
+    "foreign_2025": 45.4,
+    "cb_2019": 2.6,
+    "cb_2025": 1.6,
+    "debt_usd_bn_2025": 33.0,
+    "foreign_change": 0.7,
+    "cb_change": -1.0,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": 0.7,
+    "b": -1.0
+   },
+   {
+    "country": "Iraq",
+    "foreign_2019": 20.7,
+    "foreign_2025": 8.7,
+    "cb_2019": 13.9,
+    "cb_2025": 29.1,
+    "debt_usd_bn_2025": 129.0,
+    "foreign_change": -12.0,
+    "cb_change": 15.3,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": -12.0,
+    "b": 15.3
+   },
+   {
+    "country": "Jamaica",
+    "foreign_2019": 50.0,
+    "foreign_2025": 52.8,
+    "cb_2019": 9.1,
+    "cb_2025": 9.4,
+    "debt_usd_bn_2025": 14.9,
+    "foreign_change": 2.8,
+    "cb_change": 0.3,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": 2.8,
+    "b": 0.3
+   },
+   {
+    "country": "Jordan",
+    "foreign_2019": 38.8,
+    "foreign_2025": 38.9,
+    "cb_2019": 1.8,
+    "cb_2025": 1.3,
+    "debt_usd_bn_2025": 54.5,
+    "foreign_change": 0.1,
+    "cb_change": -0.5,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": 0.1,
+    "b": -0.5
+   },
+   {
+    "country": "Kazakhstan",
+    "foreign_2019": 17.2,
+    "foreign_2025": 8.6,
+    "cb_2019": 4.2,
+    "cb_2025": 1.0,
+    "debt_usd_bn_2025": 76.6,
+    "foreign_change": -8.6,
+    "cb_change": -3.3,
+    "group": "Emerging market",
+    "region": "Asia and Pacific",
+    "f": -8.6,
+    "b": -3.3
+   },
+   {
+    "country": "Kosovo",
+    "foreign_2019": 35.4,
+    "foreign_2025": 47.6,
+    "cb_2019": 15.8,
+    "cb_2025": 10.6,
+    "debt_usd_bn_2025": 2.1,
+    "foreign_change": 12.2,
+    "cb_change": -5.2,
+    "group": "Emerging market",
+    "region": "Europe",
+    "f": 12.2,
+    "b": -5.2
+   },
+   {
+    "country": "Kuwait",
+    "foreign_2019": 60.3,
+    "foreign_2025": 62.9,
+    "cb_2019": 0.0,
+    "cb_2025": 0.0,
+    "debt_usd_bn_2025": 25.3,
+    "foreign_change": 2.7,
+    "cb_change": 0.0,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": 2.7,
+    "b": 0.0
+   },
+   {
+    "country": "Mauritius",
+    "foreign_2019": 13.8,
+    "foreign_2025": 15.0,
+    "cb_2019": 0.1,
+    "cb_2025": 0.0,
+    "debt_usd_bn_2025": 12.9,
+    "foreign_change": 1.2,
+    "cb_change": -0.1,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": 1.2,
+    "b": -0.1
+   },
+   {
+    "country": "Morocco",
+    "foreign_2019": 21.9,
+    "foreign_2025": 26.4,
+    "cb_2019": 0.5,
+    "cb_2025": 0.1,
+    "debt_usd_bn_2025": 125.4,
+    "foreign_change": 4.6,
+    "cb_change": -0.4,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": 4.6,
+    "b": -0.4
+   },
+   {
+    "country": "Namibia",
+    "foreign_2019": 38.0,
+    "foreign_2025": 16.0,
+    "cb_2019": 1.3,
+    "cb_2025": 0.8,
+    "debt_usd_bn_2025": 10.7,
+    "foreign_change": -21.9,
+    "cb_change": -0.5,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": -21.9,
+    "b": -0.5
+   },
+   {
+    "country": "Nauru",
+    "foreign_2019": 100.0,
+    "foreign_2025": 100.0,
+    "cb_2019": 0.0,
+    "cb_2025": 0.0,
+    "debt_usd_bn_2025": 0.0,
+    "foreign_change": 0.0,
+    "cb_change": 0.0,
+    "group": "Emerging market",
+    "region": "Asia and Pacific",
+    "f": 0.0,
+    "b": 0.0
+   },
+   {
+    "country": "North Macedonia",
+    "foreign_2019": 76.4,
+    "foreign_2025": 64.7,
+    "cb_2019": 2.8,
+    "cb_2025": 3.8,
+    "debt_usd_bn_2025": 7.4,
+    "foreign_change": -11.7,
+    "cb_change": 0.9,
+    "group": "Emerging market",
+    "region": "Europe",
+    "f": -11.7,
+    "b": 0.9
+   },
+   {
+    "country": "Oman",
+    "foreign_2019": 51.1,
+    "foreign_2025": 73.5,
+    "cb_2019": 4.4,
+    "cb_2025": 0.0,
+    "debt_usd_bn_2025": 37.9,
+    "foreign_change": 22.4,
+    "cb_change": -4.4,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": 22.4,
+    "b": -4.4
+   },
+   {
+    "country": "Pakistan",
+    "foreign_2019": 32.5,
+    "foreign_2025": 29.2,
+    "cb_2019": 23.4,
+    "cb_2025": 5.1,
+    "debt_usd_bn_2025": 296.3,
+    "foreign_change": -3.3,
+    "cb_change": -18.2,
+    "group": "Emerging market",
+    "region": "Asia and Pacific",
+    "f": -3.3,
+    "b": -18.2
+   },
+   {
+    "country": "Paraguay",
+    "foreign_2019": 95.2,
+    "foreign_2025": 90.8,
+    "cb_2019": 0.4,
+    "cb_2025": 0.2,
+    "debt_usd_bn_2025": 18.1,
+    "foreign_change": -4.3,
+    "cb_change": -0.2,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": -4.3,
+    "b": -0.2
+   },
+   {
+    "country": "Qatar",
+    "foreign_2019": 38.3,
+    "foreign_2025": 48.5,
+    "cb_2019": 0.0,
+    "cb_2025": 0.0,
+    "debt_usd_bn_2025": 91.5,
+    "foreign_change": 10.3,
+    "cb_change": 0.0,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": 10.3,
+    "b": 0.0
+   },
+   {
+    "country": "Serbia",
+    "foreign_2019": 52.3,
+    "foreign_2025": 66.4,
+    "cb_2019": 0.0,
+    "cb_2025": 1.8,
+    "debt_usd_bn_2025": 46.7,
+    "foreign_change": 14.1,
+    "cb_change": 1.8,
+    "group": "Emerging market",
+    "region": "Europe",
+    "f": 14.1,
+    "b": 1.8
+   },
+   {
+    "country": "Seychelles",
+    "foreign_2019": 47.8,
+    "foreign_2025": 62.7,
+    "cb_2019": 9.6,
+    "cb_2025": 7.6,
+    "debt_usd_bn_2025": 1.1,
+    "foreign_change": 15.0,
+    "cb_change": -2.1,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": 15.0,
+    "b": -2.1
+   },
+   {
+    "country": "St. Lucia",
+    "foreign_2019": 45.8,
+    "foreign_2025": 57.9,
+    "cb_2019": 0.0,
+    "cb_2025": 0.0,
+    "debt_usd_bn_2025": 1.9,
+    "foreign_change": 12.0,
+    "cb_change": 0.0,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": 12.0,
+    "b": 0.0
+   },
+   {
+    "country": "Suriname",
+    "foreign_2019": 51.1,
+    "foreign_2025": 86.8,
+    "cb_2019": 14.0,
+    "cb_2025": 9.3,
+    "debt_usd_bn_2025": 4.8,
+    "foreign_change": 35.7,
+    "cb_change": -4.7,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": 35.7,
+    "b": -4.7
+   },
+   {
+    "country": "Trinidad and Tobago",
+    "foreign_2019": 36.2,
+    "foreign_2025": 30.3,
+    "cb_2019": 16.1,
+    "cb_2025": 8.3,
+    "debt_usd_bn_2025": 17.3,
+    "foreign_change": -5.9,
+    "cb_change": -7.8,
+    "group": "Emerging market",
+    "region": "Latin America and Caribbean",
+    "f": -5.9,
+    "b": -7.8
+   },
+   {
+    "country": "Tunisia",
+    "foreign_2019": 71.5,
+    "foreign_2025": 38.1,
+    "cb_2019": 2.6,
+    "cb_2025": 12.5,
+    "debt_usd_bn_2025": 48.5,
+    "foreign_change": -33.4,
+    "cb_change": 9.9,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": -33.4,
+    "b": 9.9
+   },
+   {
+    "country": "United Arab Emirates",
+    "foreign_2019": 39.9,
+    "foreign_2025": 70.7,
+    "cb_2019": 0.0,
+    "cb_2025": 0.0,
+    "debt_usd_bn_2025": 187.5,
+    "foreign_change": 30.8,
+    "cb_change": 0.0,
+    "group": "Emerging market",
+    "region": "Middle East and Africa",
+    "f": 30.8,
+    "b": 0.0
+   }
+  ]
+ },
+ "layer": [
+  {
+   "data": {
+    "values": [
+     {
+      "x": -40,
+      "x2": 0,
+      "y": 0,
+      "y2": 44
+     }
+    ]
+   },
+   "mark": {
+    "type": "rect",
+    "color": "#f4e2da"
+   },
+   "encoding": {
+    "x": {
+     "field": "x",
+     "type": "quantitative",
+     "title": "← Foreign share fell  |  Foreign share rose →",
+     "scale": {
+      "domain": [
+       -40,
+       60
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -40,
+       -20,
+       0,
+       20,
+       40,
+       60
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    },
+    "x2": {
+     "field": "x2"
+    },
+    "y": {
+     "field": "y",
+     "type": "quantitative",
+     "title": "Central bank’s share rose  →",
+     "scale": {
+      "domain": [
+       -30,
+       44
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -20,
+       0,
+       20
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    },
+    "y2": {
+     "field": "y2"
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "v": 0
+     }
+    ]
+   },
+   "mark": {
+    "type": "rule",
+    "color": "#a8a38c"
+   },
+   "encoding": {
+    "x": {
+     "field": "v",
+     "type": "quantitative",
+     "title": "← Foreign share fell  |  Foreign share rose →",
+     "scale": {
+      "domain": [
+       -40,
+       60
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -40,
+       -20,
+       0,
+       20,
+       40,
+       60
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "v": 0
+     }
+    ]
+   },
+   "mark": {
+    "type": "rule",
+    "color": "#a8a38c"
+   },
+   "encoding": {
+    "y": {
+     "field": "v",
+     "type": "quantitative",
+     "title": "Central bank’s share rose  →",
+     "scale": {
+      "domain": [
+       -30,
+       44
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -20,
+       0,
+       20
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "top",
+    "fontSize": 15.5,
+    "fontWeight": "bold",
+    "color": "#96402b",
+    "lineHeight": 19,
+    "text": [
+     "Foreigners left,",
+     "central bank stepped in"
+    ]
+   },
+   "data": {
+    "values": [
+     {
+      "x": -39,
+      "y": 43
+     }
+    ]
+   },
+   "encoding": {
+    "x": {
+     "field": "x",
+     "type": "quantitative",
+     "title": "← Foreign share fell  |  Foreign share rose →",
+     "scale": {
+      "domain": [
+       -40,
+       60
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -40,
+       -20,
+       0,
+       20,
+       40,
+       60
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    },
+    "y": {
+     "field": "y",
+     "type": "quantitative",
+     "title": "Central bank’s share rose  →",
+     "scale": {
+      "domain": [
+       -30,
+       44
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -20,
+       0,
+       20
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    }
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum.country!='Indonesia'"
+    }
+   ],
+   "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 75
+   },
+   "encoding": {
+    "x": {
+     "field": "f",
+     "type": "quantitative",
+     "title": "← Foreign share fell  |  Foreign share rose →",
+     "scale": {
+      "domain": [
+       -40,
+       60
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -40,
+       -20,
+       0,
+       20,
+       40,
+       60
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    },
+    "y": {
+     "field": "b",
+     "type": "quantitative",
+     "title": "Central bank’s share rose  →",
+     "scale": {
+      "domain": [
+       -30,
+       44
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -20,
+       0,
+       20
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    },
+    "tooltip": [
+     {
+      "field": "country",
+      "title": "Country"
+     },
+     {
+      "field": "f",
+      "title": "Foreign share (points)",
+      "format": "+.1f"
+     },
+     {
+      "field": "b",
+      "title": "Central bank share (points)",
+      "format": "+.1f"
+     }
     ],
-    "anchor": "start",
-    "fontSize": 17,
-    "offset": 14,
-    "color": "#2e2f24",
-    "subtitleColor": "#666",
-    "subtitleFontSize": 13
+    "color": {
+     "condition": {
+      "test": "region != 'All regions' && datum.region == region",
+      "value": "#96402b"
+     },
+     "value": "#b9b49d"
+    },
+    "opacity": {
+     "condition": {
+      "test": "region == 'All regions' || datum.region == region",
+      "value": 0.9
+     },
+     "value": 0.35
+    }
+   }
   },
-  "width": "container",
-  "height": 440,
-  "padding": {
-    "left": 0,
-    "top": 30,
-    "right": 5,
-    "bottom": 5
+  {
+   "transform": [
+    {
+     "filter": "datum.country=='Indonesia'"
+    }
+   ],
+   "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 330,
+    "color": "#56622f",
+    "opacity": 1
+   },
+   "encoding": {
+    "x": {
+     "field": "f",
+     "type": "quantitative",
+     "title": "← Foreign share fell  |  Foreign share rose →",
+     "scale": {
+      "domain": [
+       -40,
+       60
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -40,
+       -20,
+       0,
+       20,
+       40,
+       60
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    },
+    "y": {
+     "field": "b",
+     "type": "quantitative",
+     "title": "Central bank’s share rose  →",
+     "scale": {
+      "domain": [
+       -30,
+       44
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -20,
+       0,
+       20
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    },
+    "tooltip": [
+     {
+      "field": "country",
+      "title": "Country"
+     },
+     {
+      "field": "f",
+      "title": "Foreign share (points)",
+      "format": "+.1f"
+     },
+     {
+      "field": "b",
+      "title": "Central bank share (points)",
+      "format": "+.1f"
+     }
+    ]
+   }
   },
-  "params": [
+  {
+   "transform": [
     {
-      "name": "region",
-      "value": "All regions",
-      "bind": {
-        "input": "select",
-        "options": [
-          "All regions",
-          "Asia and Pacific",
-          "Europe",
-          "Latin America and Caribbean",
-          "Middle East and Africa"
-        ],
-        "name": "Highlight a region: "
-      }
+     "filter": "datum.country=='Bolivia'"
     }
-  ],
-  "data": {
-    "url": "project_chart2.csv",
-    "format": {
-      "type": "csv",
-      "parse": {
-        "foreign_2019": "number",
-        "foreign_2025": "number",
-        "cb_2019": "number",
-        "cb_2025": "number",
-        "debt_usd_bn_2025": "number",
-        "foreign_change": "number",
-        "cb_change": "number"
-      }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 10,
+    "dy": 0,
+    "fontSize": 14.5,
+    "color": "#2e2f24"
+   },
+   "encoding": {
+    "x": {
+     "field": "f",
+     "type": "quantitative",
+     "title": "← Foreign share fell  |  Foreign share rose →",
+     "scale": {
+      "domain": [
+       -40,
+       60
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -40,
+       -20,
+       0,
+       20,
+       40,
+       60
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    },
+    "y": {
+     "field": "b",
+     "type": "quantitative",
+     "title": "Central bank’s share rose  →",
+     "scale": {
+      "domain": [
+       -30,
+       44
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -20,
+       0,
+       20
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    },
+    "text": {
+     "field": "country"
     }
+   }
   },
-  "transform": [
+  {
+   "transform": [
     {
-      "calculate": "datum.debt_usd_bn_2025 < 100 ? 'Under US$100bn' : datum.debt_usd_bn_2025 < 500 ? 'US$100–500bn' : 'Over US$500bn'",
-      "as": "debt_size"
-    },
-    {
-      "calculate": "datum.country == 'Indonesia' ? 1e9 : -datum.debt_usd_bn_2025",
-      "as": "draw_order"
+     "filter": "datum.country=='Tunisia'"
     }
-  ],
-  "layer": [
-    {
-      "data": {
-        "values": [
-          {
-            "x": -38,
-            "x2": 0,
-            "y": 0,
-            "y2": 34
-          }
-        ]
-      },
-      "transform": [],
-      "mark": {
-        "type": "rect",
-        "color": "#f4e2da"
-      },
-      "encoding": {
-        "x": {
-          "field": "x",
-          "type": "quantitative"
-        },
-        "x2": {
-          "field": "x2"
-        },
-        "y": {
-          "field": "y",
-          "type": "quantitative"
-        },
-        "y2": {
-          "field": "y2"
-        }
-      }
-    },
-    {
-      "data": {
-        "values": [
-          {
-            "v": 0
-          }
-        ]
-      },
-      "transform": [],
-      "mark": {
-        "type": "rule",
-        "color": "#999"
-      },
-      "encoding": {
-        "y": {
-          "field": "v",
-          "type": "quantitative"
-        }
-      }
-    },
-    {
-      "data": {
-        "values": [
-          {
-            "v": 0
-          }
-        ]
-      },
-      "transform": [],
-      "mark": {
-        "type": "rule",
-        "color": "#999"
-      },
-      "encoding": {
-        "x": {
-          "field": "v",
-          "type": "quantitative"
-        }
-      }
-    },
-    {
-      "data": {
-        "values": [
-          {
-            "x": -37.4,
-            "y": 33.6,
-            "t": "Foreigners left, and the central bank filled the gap"
-          }
-        ]
-      },
-      "transform": [],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "top",
-        "dy": 2,
-        "color": "#96402b",
-        "fontWeight": "bold",
-        "fontSize": 12.5
-      },
-      "encoding": {
-        "x": {
-          "field": "x",
-          "type": "quantitative"
-        },
-        "y": {
-          "field": "y",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "t"
-        }
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "!(region == 'All regions' || datum.region == region || datum.country == 'Indonesia')"
-        }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 10,
+    "dy": 0,
+    "fontSize": 14.5,
+    "color": "#2e2f24"
+   },
+   "encoding": {
+    "x": {
+     "field": "f",
+     "type": "quantitative",
+     "title": "← Foreign share fell  |  Foreign share rose →",
+     "scale": {
+      "domain": [
+       -40,
+       60
       ],
-      "mark": {
-        "type": "circle",
-        "color": "#cfcab8",
-        "opacity": 0.3,
-        "stroke": "#fdfaf4",
-        "strokeWidth": 0.6
-      },
-      "encoding": {
-        "x": {
-          "field": "foreign_change",
-          "type": "quantitative",
-          "title": "Change in foreign investors’ share (points)",
-          "scale": {
-            "domain": [
-              -38,
-              60
-            ],
-            "nice": false
-          },
-          "axis": {
-            "gridColor": "#ece5d6",
-            "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value",
-            "values": [
-              -30,
-              -20,
-              -10,
-              0,
-              10,
-              20,
-              30,
-              40,
-              50,
-              60
-            ]
-          }
-        },
-        "y": {
-          "field": "cb_change",
-          "type": "quantitative",
-          "title": "Change in central bank’s share (points)",
-          "scale": {
-            "domain": [
-              -27,
-              34
-            ],
-            "nice": false
-          },
-          "axis": {
-            "gridColor": "#ece5d6",
-            "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value",
-            "values": [
-              -20,
-              -10,
-              0,
-              10,
-              20,
-              30
-            ]
-          }
-        },
-        "size": {
-          "field": "debt_size",
-          "type": "ordinal",
-          "title": "Government debt, 2025",
-          "scale": {
-            "type": "ordinal",
-            "domain": [
-              "Under US$100bn",
-              "US$100–500bn",
-              "Over US$500bn"
-            ],
-            "range": [
-              30,
-              170,
-              640
-            ]
-          },
-          "legend": null
-        },
-        "order": {
-          "field": "draw_order",
-          "type": "quantitative"
-        }
-      }
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -40,
+       -20,
+       0,
+       20,
+       40,
+       60
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
     },
-    {
-      "transform": [
-        {
-          "filter": "region == 'All regions' || datum.region == region || datum.country == 'Indonesia'"
-        }
+    "y": {
+     "field": "b",
+     "type": "quantitative",
+     "title": "Central bank’s share rose  →",
+     "scale": {
+      "domain": [
+       -30,
+       44
       ],
-      "params": [
-        {
-          "name": "hover",
-          "select": {
-            "type": "point",
-            "fields": [
-              "country"
-            ],
-            "on": "pointerover",
-            "clear": "pointerout",
-            "nearest": true
-          }
-        },
-        {
-          "name": "picked",
-          "select": {
-            "type": "point",
-            "fields": [
-              "country"
-            ],
-            "on": "click",
-            "clear": "dblclick"
-          },
-          "value": [
-            {
-              "country": "Indonesia"
-            }
-          ]
-        },
-        {
-          "name": "band",
-          "select": {
-            "type": "point",
-            "fields": [
-              "debt_size"
-            ],
-            "toggle": "true"
-          },
-          "bind": "legend"
-        }
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -20,
+       0,
+       20
       ],
-      "mark": {
-        "type": "circle",
-        "opacity": 0.9,
-        "cursor": "pointer"
-      },
-      "encoding": {
-        "x": {
-          "field": "foreign_change",
-          "type": "quantitative",
-          "title": "Change in foreign investors’ share (points)",
-          "scale": {
-            "domain": [
-              -38,
-              60
-            ],
-            "nice": false
-          },
-          "axis": {
-            "gridColor": "#ece5d6",
-            "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value",
-            "values": [
-              -30,
-              -20,
-              -10,
-              0,
-              10,
-              20,
-              30,
-              40,
-              50,
-              60
-            ]
-          }
-        },
-        "y": {
-          "field": "cb_change",
-          "type": "quantitative",
-          "title": "Change in central bank’s share (points)",
-          "scale": {
-            "domain": [
-              -27,
-              34
-            ],
-            "nice": false
-          },
-          "axis": {
-            "gridColor": "#ece5d6",
-            "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value",
-            "values": [
-              -20,
-              -10,
-              0,
-              10,
-              20,
-              30
-            ]
-          }
-        },
-        "size": {
-          "field": "debt_size",
-          "type": "ordinal",
-          "title": "Government debt, 2025",
-          "scale": {
-            "type": "ordinal",
-            "domain": [
-              "Under US$100bn",
-              "US$100–500bn",
-              "Over US$500bn"
-            ],
-            "range": [
-              30,
-              170,
-              640
-            ]
-          },
-          "legend": {
-            "orient": "bottom",
-            "symbolFillColor": "#a9a693",
-            "symbolStrokeColor": "#a9a693",
-            "titleFontWeight": "normal",
-            "titleFontSize": 12,
-            "labelFontSize": 12,
-            "direction": "horizontal",
-            "symbolStrokeWidth": 0,
-            "title": "Government debt, 2025 (click to highlight, again to reset):",
-            "titleLimit": 320,
-            "titleOrient": "left",
-            "columnPadding": 18,
-            "offset": 14
-          }
-        },
-        "color": {
-          "condition": [
-            {
-              "test": "datum.country == 'Indonesia'",
-              "value": "#56622f"
-            },
-            {
-              "test": "region != 'All regions' && datum.region == region",
-              "value": "#3f6a8a"
-            },
-            {
-              "test": "region == 'All regions' && (datum.country == 'Bolivia' || datum.country == 'Iraq' || datum.country == 'Tunisia')",
-              "value": "#6f6c5c"
-            }
-          ],
-          "value": "#c9c5b2"
-        },
-        "stroke": {
-          "condition": {
-            "param": "picked",
-            "value": "#96402b",
-            "empty": false
-          },
-          "value": "#fdfaf4"
-        },
-        "strokeWidth": {
-          "condition": {
-            "param": "picked",
-            "value": 2.5,
-            "empty": false
-          },
-          "value": 0.8
-        },
-        "order": {
-          "field": "draw_order",
-          "type": "quantitative"
-        },
-        "tooltip": [
-          {
-            "field": "country",
-            "title": "Country"
-          },
-          {
-            "field": "region",
-            "title": "Region"
-          },
-          {
-            "field": "foreign_2019",
-            "title": "Foreign share, 2019 (%)",
-            "format": ".1f"
-          },
-          {
-            "field": "foreign_2025",
-            "title": "Foreign share, 2025 (%)",
-            "format": ".1f"
-          },
-          {
-            "field": "cb_2019",
-            "title": "Central bank share, 2019 (%)",
-            "format": ".1f"
-          },
-          {
-            "field": "cb_2025",
-            "title": "Central bank share, 2025 (%)",
-            "format": ".1f"
-          },
-          {
-            "field": "debt_usd_bn_2025",
-            "title": "Government debt, 2025 (US$ bn)",
-            "format": ",.0f"
-          }
-        ],
-        "opacity": {
-          "condition": {
-            "param": "band",
-            "value": 0.92
-          },
-          "value": 0.12
-        }
-      }
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
     },
-    {
-      "transform": [
-        {
-          "filter": "region == 'All regions' && (datum.country == 'Bolivia' || datum.country == 'Iraq')"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "dx": 10,
-        "fontSize": 12.5,
-        "fontWeight": "bold",
-        "color": "#4b4b3c"
-      },
-      "encoding": {
-        "x": {
-          "field": "foreign_change",
-          "type": "quantitative"
-        },
-        "y": {
-          "field": "cb_change",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "country"
-        }
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "region == 'All regions' && datum.country == 'Tunisia'"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "center",
-        "dy": 17,
-        "fontSize": 12.5,
-        "fontWeight": "bold",
-        "color": "#4b4b3c"
-      },
-      "encoding": {
-        "x": {
-          "field": "foreign_change",
-          "type": "quantitative"
-        },
-        "y": {
-          "field": "cb_change",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "country"
-        }
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "datum.country == 'Indonesia'"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "dx": 24,
-        "dy": -2,
-        "fontSize": 14,
-        "fontWeight": "bold",
-        "color": "#56622f"
-      },
-      "encoding": {
-        "x": {
-          "field": "foreign_change",
-          "type": "quantitative"
-        },
-        "y": {
-          "field": "cb_change",
-          "type": "quantitative"
-        },
-        "text": {
-          "value": "Indonesia"
-        }
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": {
-            "param": "hover",
-            "empty": false
-          }
-        },
-        {
-          "filter": "datum.country != 'Indonesia'"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "center",
-        "dy": -14,
-        "fontSize": 11.5,
-        "fontWeight": "bold",
-        "color": "#2e2f24"
-      },
-      "encoding": {
-        "x": {
-          "field": "foreign_change",
-          "type": "quantitative"
-        },
-        "y": {
-          "field": "cb_change",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "country"
-        }
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": {
-            "param": "picked",
-            "empty": false
-          }
-        },
-        {
-          "calculate": "datum.country + ': foreign share ' + format(datum.foreign_2019, '.0f') + '% → ' + format(datum.foreign_2025, '.0f') + '%, central bank ' + format(datum.cb_2019, '.0f') + '% → ' + format(datum.cb_2025, '.0f') + '% (2019 → 2025); debt US$' + format(datum.debt_usd_bn_2025, ',.0f') + 'bn'",
-          "as": "t"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "bottom",
-        "fontSize": 13.5,
-        "fontWeight": "bold",
-        "color": "#96402b"
-      },
-      "encoding": {
-        "x": {
-          "value": 0
-        },
-        "y": {
-          "value": -8
-        },
-        "text": {
-          "field": "t"
-        }
-      }
+    "text": {
+     "field": "country"
     }
-  ],
-  "config": {
-    "font": "'Source Sans 3', 'Segoe UI', Arial, sans-serif",
-    "view": {
-      "stroke": null
-    },
-    "axis": {
-      "labelColor": "#4b4b3c",
-      "labelFontSize": 12,
-      "domainColor": "#b5b09a",
-      "tickColor": "#b5b09a",
-      "titleColor": "#4b4b3c",
-      "titleFontWeight": "normal",
-      "titleFontSize": 12.5
-    }
+   }
   },
-  "resolve": {
-    "legend": {
-      "size": "independent"
+  {
+   "transform": [
+    {
+     "filter": "datum.country=='Iraq'"
     }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 10,
+    "dy": 0,
+    "fontSize": 14.5,
+    "color": "#2e2f24"
+   },
+   "encoding": {
+    "x": {
+     "field": "f",
+     "type": "quantitative",
+     "title": "← Foreign share fell  |  Foreign share rose →",
+     "scale": {
+      "domain": [
+       -40,
+       60
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -40,
+       -20,
+       0,
+       20,
+       40,
+       60
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    },
+    "y": {
+     "field": "b",
+     "type": "quantitative",
+     "title": "Central bank’s share rose  →",
+     "scale": {
+      "domain": [
+       -30,
+       44
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -20,
+       0,
+       20
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    },
+    "text": {
+     "field": "country"
+    }
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum.country=='Indonesia'"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 15,
+    "dy": 13,
+    "fontSize": 18,
+    "fontWeight": "bold",
+    "color": "#56622f",
+    "text": "Indonesia"
+   },
+   "encoding": {
+    "x": {
+     "field": "f",
+     "type": "quantitative",
+     "title": "← Foreign share fell  |  Foreign share rose →",
+     "scale": {
+      "domain": [
+       -40,
+       60
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -40,
+       -20,
+       0,
+       20,
+       40,
+       60
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    },
+    "y": {
+     "field": "b",
+     "type": "quantitative",
+     "title": "Central bank’s share rose  →",
+     "scale": {
+      "domain": [
+       -30,
+       44
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       -20,
+       0,
+       20
+      ],
+      "grid": false,
+      "labelExpr": "(datum.value>0?'+':'')+datum.value"
+     }
+    }
+   }
   }
+ ],
+ "config": {
+  "font": "\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif",
+  "background": "transparent",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelFontSize": 14,
+   "titleFontSize": 14,
+   "titleFontWeight": "normal",
+   "labelColor": "#6f6c5c",
+   "titleColor": "#6f6c5c",
+   "gridColor": "#ece5d6",
+   "domainColor": "#bdb79f",
+   "tickColor": "#bdb79f"
+  }
+ },
+ "params": [
+  {
+   "name": "region",
+   "value": "All regions",
+   "bind": {
+    "input": "select",
+    "options": [
+     "All regions",
+     "Asia and Pacific",
+     "Europe",
+     "Latin America and Caribbean",
+     "Middle East and Africa"
+    ],
+    "name": "Highlight a region: "
+   }
+  }
+ ]
 }
