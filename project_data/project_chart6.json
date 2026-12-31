@@ -1,1947 +1,595 @@
 {
- "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
- "width": "container",
- "autosize": {
-  "type": "fit-x",
-  "contains": "padding"
- },
- "title": {
-  "text": "Taxes as a share of the economy. Each dot is a country",
-  "anchor": "start",
-  "fontSize": 16,
-  "fontWeight": "normal",
-  "color": "#6f6c5c",
-  "offset": 14,
-  "frame": "group"
- },
- "height": 330,
- "data": {
-  "values": [
-   {
-    "country": "Libya",
-    "group": "Oil and gas exporters",
-    "tax": 1.2,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Kuwait",
-    "group": "Oil and gas exporters",
-    "tax": 1.4,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Iraq",
-    "group": "Oil and gas exporters",
-    "tax": 1.7,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Sudan",
-    "group": "Emerging and developing economies",
-    "tax": 2.0,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Yemen",
-    "group": "Oil and gas exporters",
-    "tax": 2.0,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Somalia",
-    "group": "Emerging and developing economies",
-    "tax": 2.2,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Nigeria",
-    "group": "Oil and gas exporters",
-    "tax": 3.4,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Qatar",
-    "group": "Oil and gas exporters",
-    "tax": 3.8,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Bahrain",
-    "group": "Oil and gas exporters",
-    "tax": 4.4,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Oman",
-    "group": "Oil and gas exporters",
-    "tax": 4.4,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "South Sudan",
-    "group": "Oil and gas exporters",
-    "tax": 4.8,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Haiti",
-    "group": "Emerging and developing economies",
-    "tax": 5.0,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Iran",
-    "group": "Oil and gas exporters",
-    "tax": 5.2,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Equatorial Guinea",
-    "group": "Oil and gas exporters",
-    "tax": 5.5,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Myanmar",
-    "group": "Emerging and developing economies",
-    "tax": 5.6,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Southeast Asia"
-   },
-   {
-    "country": "Angola",
-    "group": "Oil and gas exporters",
-    "tax": 5.6,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Brunei Darussalam",
-    "group": "Oil and gas exporters",
-    "tax": 6.1,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Southeast Asia"
-   },
-   {
-    "country": "Ethiopia",
-    "group": "Emerging and developing economies",
-    "tax": 6.2,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Sierra Leone",
-    "group": "Emerging and developing economies",
-    "tax": 6.4,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Panama",
-    "group": "Emerging and developing economies",
-    "tax": 6.7,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Niger",
-    "group": "Emerging and developing economies",
-    "tax": 6.9,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Saudi Arabia",
-    "group": "Oil and gas exporters",
-    "tax": 7.2,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Chad",
-    "group": "Oil and gas exporters",
-    "tax": 7.4,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Bangladesh",
-    "group": "Emerging and developing economies",
-    "tax": 7.4,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Central African Republic",
-    "group": "Emerging and developing economies",
-    "tax": 7.8,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Guyana",
-    "group": "Emerging and developing economies",
-    "tax": 8.2,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Guinea-Bissau",
-    "group": "Emerging and developing economies",
-    "tax": 8.8,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Comoros",
-    "group": "Emerging and developing economies",
-    "tax": 8.9,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Timor-Leste",
-    "group": "Oil and gas exporters",
-    "tax": 9.1,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Southeast Asia"
-   },
-   {
-    "country": "Algeria",
-    "group": "Oil and gas exporters",
-    "tax": 9.4,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "DR Congo",
-    "group": "Emerging and developing economies",
-    "tax": 9.8,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Pakistan",
-    "group": "Emerging and developing economies",
-    "tax": 9.9,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Indonesia",
-    "group": "Emerging and developing economies",
-    "tax": 10.1,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Southeast Asia"
-   },
-   {
-    "country": "Lebanon",
-    "group": "Emerging and developing economies",
-    "tax": 10.3,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Congo",
-    "group": "Oil and gas exporters",
-    "tax": 10.6,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "São Tomé and Príncipe",
-    "group": "Emerging and developing economies",
-    "tax": 10.8,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Bhutan",
-    "group": "Emerging and developing economies",
-    "tax": 10.8,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Afghanistan",
-    "group": "Emerging and developing economies",
-    "tax": 10.9,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Djibouti",
-    "group": "Emerging and developing economies",
-    "tax": 11.0,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Gambia",
-    "group": "Emerging and developing economies",
-    "tax": 11.1,
-    "offset": -2.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Madagascar",
-    "group": "Emerging and developing economies",
-    "tax": 11.3,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Paraguay",
-    "group": "Emerging and developing economies",
-    "tax": 11.4,
-    "offset": 3.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Zimbabwe",
-    "group": "Emerging and developing economies",
-    "tax": 11.6,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Liberia",
-    "group": "Emerging and developing economies",
-    "tax": 11.6,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Egypt",
-    "group": "Emerging and developing economies",
-    "tax": 11.7,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Guatemala",
-    "group": "Emerging and developing economies",
-    "tax": 11.8,
-    "offset": -2.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Turkmenistan",
-    "group": "Oil and gas exporters",
-    "tax": 11.9,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Tanzania",
-    "group": "Emerging and developing economies",
-    "tax": 11.9,
-    "offset": -3.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Papua New Guinea",
-    "group": "Emerging and developing economies",
-    "tax": 12.1,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Pacific"
-   },
-   {
-    "country": "Burundi",
-    "group": "Emerging and developing economies",
-    "tax": 12.1,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Guinea",
-    "group": "Emerging and developing economies",
-    "tax": 12.3,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Laos",
-    "group": "Emerging and developing economies",
-    "tax": 12.4,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Southeast Asia"
-   },
-   {
-    "country": "Sri Lanka",
-    "group": "Emerging and developing economies",
-    "tax": 12.4,
-    "offset": -2.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Malaysia",
-    "group": "Emerging and developing economies",
-    "tax": 12.5,
-    "offset": 3.0,
-    "year": 2024,
-    "region": "Southeast Asia"
-   },
-   {
-    "country": "Cambodia",
-    "group": "Emerging and developing economies",
-    "tax": 12.5,
-    "offset": -3.0,
-    "year": 2024,
-    "region": "Southeast Asia"
-   },
-   {
-    "country": "Cameroon",
-    "group": "Emerging and developing economies",
-    "tax": 12.7,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Uganda",
-    "group": "Emerging and developing economies",
-    "tax": 12.9,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Kenya",
-    "group": "Emerging and developing economies",
-    "tax": 12.9,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Vietnam",
-    "group": "Emerging and developing economies",
-    "tax": 13.0,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Southeast Asia"
-   },
-   {
-    "country": "China",
-    "group": "Emerging and developing economies",
-    "tax": 13.0,
-    "offset": -2.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Costa Rica",
-    "group": "Emerging and developing economies",
-    "tax": 13.2,
-    "offset": 3.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Korea",
-    "group": "Advanced economies",
-    "tax": 13.2,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Benin",
-    "group": "Emerging and developing economies",
-    "tax": 13.2,
-    "offset": -3.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Gabon",
-    "group": "Oil and gas exporters",
-    "tax": 13.3,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Ghana",
-    "group": "Emerging and developing economies",
-    "tax": 13.3,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Côte d'Ivoire",
-    "group": "Emerging and developing economies",
-    "tax": 13.6,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Uzbekistan",
-    "group": "Emerging and developing economies",
-    "tax": 13.6,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Ecuador",
-    "group": "Emerging and developing economies",
-    "tax": 13.6,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Rwanda",
-    "group": "Emerging and developing economies",
-    "tax": 13.8,
-    "offset": -2.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Vanuatu",
-    "group": "Emerging and developing economies",
-    "tax": 13.9,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Pacific"
-   },
-   {
-    "country": "Marshall Islands",
-    "group": "Emerging and developing economies",
-    "tax": 13.9,
-    "offset": 3.0,
-    "year": 2024,
-    "region": "Pacific"
-   },
-   {
-    "country": "Malawi",
-    "group": "Emerging and developing economies",
-    "tax": 14.1,
-    "offset": -3.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Hong Kong",
-    "group": "Advanced economies",
-    "tax": 14.2,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Peru",
-    "group": "Emerging and developing economies",
-    "tax": 14.3,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Singapore",
-    "group": "Advanced economies",
-    "tax": 14.3,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Southeast Asia"
-   },
-   {
-    "country": "Dominican Republic",
-    "group": "Emerging and developing economies",
-    "tax": 14.5,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Liechtenstein",
-    "group": "Advanced economies",
-    "tax": 14.5,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Togo",
-    "group": "Emerging and developing economies",
-    "tax": 14.9,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "St. Kitts and Nevis",
-    "group": "Emerging and developing economies",
-    "tax": 15.2,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Mauritania",
-    "group": "Emerging and developing economies",
-    "tax": 15.3,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Philippines",
-    "group": "Emerging and developing economies",
-    "tax": 15.4,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Southeast Asia"
-   },
-   {
-    "country": "Jordan",
-    "group": "Emerging and developing economies",
-    "tax": 15.4,
-    "offset": -2.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Antigua and Barbuda",
-    "group": "Emerging and developing economies",
-    "tax": 15.6,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Mexico",
-    "group": "Emerging and developing economies",
-    "tax": 15.7,
-    "offset": 3.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Mali",
-    "group": "Emerging and developing economies",
-    "tax": 15.8,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Andorra",
-    "group": "Advanced economies",
-    "tax": 15.8,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Thailand",
-    "group": "Emerging and developing economies",
-    "tax": 15.9,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Southeast Asia"
-   },
-   {
-    "country": "Kazakhstan",
-    "group": "Emerging and developing economies",
-    "tax": 16.0,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Romania",
-    "group": "Emerging and developing economies",
-    "tax": 16.4,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Nepal",
-    "group": "Emerging and developing economies",
-    "tax": 16.4,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Micronesia",
-    "group": "Emerging and developing economies",
-    "tax": 16.5,
-    "offset": -2.0,
-    "year": 2024,
-    "region": "Pacific"
-   },
-   {
-    "country": "Türkiye",
-    "group": "Emerging and developing economies",
-    "tax": 16.6,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Tuvalu",
-    "group": "Emerging and developing economies",
-    "tax": 17.0,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Pacific"
-   },
-   {
-    "country": "Tajikistan",
-    "group": "Emerging and developing economies",
-    "tax": 17.1,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Zambia",
-    "group": "Emerging and developing economies",
-    "tax": 17.2,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Bahamas",
-    "group": "Emerging and developing economies",
-    "tax": 17.3,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Kiribati",
-    "group": "Emerging and developing economies",
-    "tax": 17.5,
-    "offset": -2.0,
-    "year": 2024,
-    "region": "Pacific"
-   },
-   {
-    "country": "Honduras",
-    "group": "Emerging and developing economies",
-    "tax": 17.5,
-    "offset": 3.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "San Marino",
-    "group": "Advanced economies",
-    "tax": 17.6,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Azerbaijan",
-    "group": "Oil and gas exporters",
-    "tax": 17.8,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Bolivia",
-    "group": "Emerging and developing economies",
-    "tax": 17.8,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "India",
-    "group": "Emerging and developing economies",
-    "tax": 18.1,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Uruguay",
-    "group": "Emerging and developing economies",
-    "tax": 18.2,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Senegal",
-    "group": "Emerging and developing economies",
-    "tax": 18.2,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "United Arab Emirates",
-    "group": "Oil and gas exporters",
-    "tax": 18.2,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Burkina Faso",
-    "group": "Emerging and developing economies",
-    "tax": 18.8,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Czech Republic",
-    "group": "Advanced economies",
-    "tax": 18.9,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "North Macedonia",
-    "group": "Emerging and developing economies",
-    "tax": 18.9,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Suriname",
-    "group": "Emerging and developing economies",
-    "tax": 18.9,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Russia",
-    "group": "Emerging and developing economies",
-    "tax": 19.2,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Nauru",
-    "group": "Emerging and developing economies",
-    "tax": 19.4,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Pacific"
-   },
-   {
-    "country": "Cabo Verde",
-    "group": "Emerging and developing economies",
-    "tax": 19.4,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "United States",
-    "group": "Advanced economies",
-    "tax": 19.5,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "North America"
-   },
-   {
-    "country": "Slovak Republic",
-    "group": "Advanced economies",
-    "tax": 19.6,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Chile",
-    "group": "Emerging and developing economies",
-    "tax": 19.6,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "St. Lucia",
-    "group": "Emerging and developing economies",
-    "tax": 19.7,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Albania",
-    "group": "Emerging and developing economies",
-    "tax": 19.8,
-    "offset": -2.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Switzerland",
-    "group": "Advanced economies",
-    "tax": 20.0,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Japan",
-    "group": "Advanced economies",
-    "tax": 20.2,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Mozambique",
-    "group": "Emerging and developing economies",
-    "tax": 20.3,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Ireland",
-    "group": "Advanced economies",
-    "tax": 20.5,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Morocco",
-    "group": "Emerging and developing economies",
-    "tax": 20.8,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Nicaragua",
-    "group": "Emerging and developing economies",
-    "tax": 20.9,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Aruba",
-    "group": "Emerging and developing economies",
-    "tax": 21.0,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Moldova",
-    "group": "Emerging and developing economies",
-    "tax": 21.1,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Solomon Islands",
-    "group": "Emerging and developing economies",
-    "tax": 21.4,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Pacific"
-   },
-   {
-    "country": "Slovenia",
-    "group": "Advanced economies",
-    "tax": 21.5,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "El Salvador",
-    "group": "Emerging and developing economies",
-    "tax": 21.6,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Palau",
-    "group": "Emerging and developing economies",
-    "tax": 21.7,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Pacific"
-   },
-   {
-    "country": "Kyrgyz Republic",
-    "group": "Emerging and developing economies",
-    "tax": 21.8,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Trinidad and Tobago",
-    "group": "Emerging and developing economies",
-    "tax": 21.8,
-    "offset": -2.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Tonga",
-    "group": "Emerging and developing economies",
-    "tax": 22.0,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Pacific"
-   },
-   {
-    "country": "Poland",
-    "group": "Emerging and developing economies",
-    "tax": 22.2,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Dominica",
-    "group": "Emerging and developing economies",
-    "tax": 22.3,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Fiji",
-    "group": "Emerging and developing economies",
-    "tax": 22.3,
-    "offset": 3.0,
-    "year": 2024,
-    "region": "Pacific"
-   },
-   {
-    "country": "Lithuania",
-    "group": "Advanced economies",
-    "tax": 22.3,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Botswana",
-    "group": "Emerging and developing economies",
-    "tax": 22.4,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Armenia",
-    "group": "Emerging and developing economies",
-    "tax": 22.4,
-    "offset": -2.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Bosnia and Herzegovina",
-    "group": "Emerging and developing economies",
-    "tax": 22.6,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Latvia",
-    "group": "Advanced economies",
-    "tax": 22.8,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Argentina",
-    "group": "Emerging and developing economies",
-    "tax": 22.8,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Estonia",
-    "group": "Advanced economies",
-    "tax": 22.9,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Germany",
-    "group": "Advanced economies",
-    "tax": 23.0,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Colombia",
-    "group": "Emerging and developing economies",
-    "tax": 23.0,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Malta",
-    "group": "Advanced economies",
-    "tax": 23.1,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Mauritius",
-    "group": "Emerging and developing economies",
-    "tax": 23.1,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Belize",
-    "group": "Emerging and developing economies",
-    "tax": 23.2,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Serbia",
-    "group": "Emerging and developing economies",
-    "tax": 23.5,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Lesotho",
-    "group": "Emerging and developing economies",
-    "tax": 23.5,
-    "offset": -2.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "St. Vincent and the Grenadines",
-    "group": "Emerging and developing economies",
-    "tax": 23.6,
-    "offset": 3.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Grenada",
-    "group": "Emerging and developing economies",
-    "tax": 23.6,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Mongolia",
-    "group": "Emerging and developing economies",
-    "tax": 23.9,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Spain",
-    "group": "Advanced economies",
-    "tax": 23.9,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Samoa",
-    "group": "Emerging and developing economies",
-    "tax": 24.1,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Pacific"
-   },
-   {
-    "country": "Maldives",
-    "group": "Emerging and developing economies",
-    "tax": 24.3,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Hungary",
-    "group": "Emerging and developing economies",
-    "tax": 24.7,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Georgia",
-    "group": "Emerging and developing economies",
-    "tax": 24.9,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Portugal",
-    "group": "Advanced economies",
-    "tax": 24.9,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Israel",
-    "group": "Advanced economies",
-    "tax": 24.9,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "South Africa",
-    "group": "Emerging and developing economies",
-    "tax": 25.2,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Tunisia",
-    "group": "Emerging and developing economies",
-    "tax": 25.3,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Cyprus",
-    "group": "Advanced economies",
-    "tax": 25.3,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Brazil",
-    "group": "Emerging and developing economies",
-    "tax": 25.6,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "West Bank and Gaza",
-    "group": "Emerging and developing economies",
-    "tax": 25.6,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Middle East and North Africa"
-   },
-   {
-    "country": "Jamaica",
-    "group": "Emerging and developing economies",
-    "tax": 25.6,
-    "offset": -2.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Macao",
-    "group": "Advanced economies",
-    "tax": 25.9,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Rest of Asia"
-   },
-   {
-    "country": "Netherlands",
-    "group": "Advanced economies",
-    "tax": 26.5,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Kosovo",
-    "group": "Emerging and developing economies",
-    "tax": 27.1,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Croatia",
-    "group": "Advanced economies",
-    "tax": 27.2,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Belarus",
-    "group": "Emerging and developing economies",
-    "tax": 27.2,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Seychelles",
-    "group": "Emerging and developing economies",
-    "tax": 27.4,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Ukraine",
-    "group": "Emerging and developing economies",
-    "tax": 27.4,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Barbados",
-    "group": "Emerging and developing economies",
-    "tax": 27.7,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Latin America and Caribbean"
-   },
-   {
-    "country": "Greece",
-    "group": "Advanced economies",
-    "tax": 27.8,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Austria",
-    "group": "Advanced economies",
-    "tax": 28.3,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "United Kingdom",
-    "group": "Advanced economies",
-    "tax": 28.5,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "France",
-    "group": "Advanced economies",
-    "tax": 28.7,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Montenegro",
-    "group": "Emerging and developing economies",
-    "tax": 29.0,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Australia",
-    "group": "Advanced economies",
-    "tax": 29.4,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Pacific"
-   },
-   {
-    "country": "Canada",
-    "group": "Advanced economies",
-    "tax": 29.5,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "North America"
-   },
-   {
-    "country": "Belgium",
-    "group": "Advanced economies",
-    "tax": 29.6,
-    "offset": -1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Italy",
-    "group": "Advanced economies",
-    "tax": 29.6,
-    "offset": 2.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Finland",
-    "group": "Advanced economies",
-    "tax": 30.4,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Luxembourg",
-    "group": "Advanced economies",
-    "tax": 30.6,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Eswatini",
-    "group": "Emerging and developing economies",
-    "tax": 30.7,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Norway",
-    "group": "Advanced economies",
-    "tax": 31.3,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "New Zealand",
-    "group": "Advanced economies",
-    "tax": 32.6,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Pacific"
-   },
-   {
-    "country": "Iceland",
-    "group": "Advanced economies",
-    "tax": 33.4,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Namibia",
-    "group": "Emerging and developing economies",
-    "tax": 35.3,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Sub-Saharan Africa"
-   },
-   {
-    "country": "Sweden",
-    "group": "Advanced economies",
-    "tax": 38.7,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Bulgaria",
-    "group": "Advanced economies",
-    "tax": 38.8,
-    "offset": 1.0,
-    "year": 2024,
-    "region": "Europe"
-   },
-   {
-    "country": "Denmark",
-    "group": "Advanced economies",
-    "tax": 45.3,
-    "offset": 0.0,
-    "year": 2024,
-    "region": "Europe"
-   }
-  ]
- },
- "layer": [
-  {
-   "data": {
-    "values": [
-     {
-      "group": "Advanced economies",
-      "tax": 25.0
-     },
-     {
-      "group": "Emerging and developing economies",
-      "tax": 16.0
-     },
-     {
-      "group": "Oil and gas exporters",
-      "tax": 6.0
-     }
-    ]
-   },
-   "layer": [
-    {
-     "mark": {
-      "type": "tick",
-      "color": "#2e2f24",
-      "thickness": 3,
-      "bandSize": 86,
-      "opacity": 1
-     },
-     "encoding": {
-      "x": {
-       "field": "tax",
-       "type": "quantitative",
-       "title": "Taxes, % of GDP",
-       "scale": {
-        "domain": [
-         0,
-         48
-        ]
-       },
-       "axis": {
-        "values": [
-         0,
-         10,
-         20,
-         30,
-         40
-        ],
-        "labelExpr": "datum.value+'%'"
-       }
-      },
-      "y": {
-       "field": "group",
-       "type": "nominal",
-       "title": null,
-       "sort": [
-        "Advanced economies",
-        "Emerging and developing economies",
-        "Oil and gas exporters"
-       ],
-       "axis": {
-        "domain": false,
-        "ticks": false,
-        "labelLimit": 190,
-        "labelPadding": 10,
-        "labelExpr": "datum.value=='Emerging and developing economies' ? ['Emerging and','developing'] : datum.value=='Oil and gas exporters' ? ['Oil and gas','exporters'] : ['Advanced','economies']"
-       }
-      }
-     }
-    },
-    {
-     "mark": {
-      "type": "text",
-      "align": "left",
-      "dx": 7,
-      "dy": -38,
-      "fontSize": 14.5,
-      "color": "#2e2f24"
-     },
-     "encoding": {
-      "x": {
-       "field": "tax",
-       "type": "quantitative",
-       "title": "Taxes, % of GDP",
-       "scale": {
-        "domain": [
-         0,
-         48
-        ]
-       },
-       "axis": {
-        "values": [
-         0,
-         10,
-         20,
-         30,
-         40
-        ],
-        "labelExpr": "datum.value+'%'"
-       }
-      },
-      "y": {
-       "field": "group",
-       "type": "nominal",
-       "title": null,
-       "sort": [
-        "Advanced economies",
-        "Emerging and developing economies",
-        "Oil and gas exporters"
-       ],
-       "axis": {
-        "domain": false,
-        "ticks": false,
-        "labelLimit": 190,
-        "labelPadding": 10,
-        "labelExpr": "datum.value=='Emerging and developing economies' ? ['Emerging and','developing'] : datum.value=='Oil and gas exporters' ? ['Oil and gas','exporters'] : ['Advanced','economies']"
-       }
-      },
-      "text": {
-       "field": "l"
-      }
-     },
-     "transform": [
-      {
-       "calculate": "'Middle country: '+datum.tax+'%'",
-       "as": "l"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "transform": [
-    {
-     "filter": "datum.country!='Indonesia'"
-    }
-   ],
-   "mark": {
-    "type": "point",
-    "filled": true,
-    "size": 52
-   },
-   "encoding": {
-    "x": {
-     "field": "tax",
-     "type": "quantitative",
-     "title": "Taxes, % of GDP",
-     "scale": {
-      "domain": [
-       0,
-       48
-      ]
-     },
-     "axis": {
-      "values": [
-       0,
-       10,
-       20,
-       30,
-       40
-      ],
-      "labelExpr": "datum.value+'%'"
-     }
-    },
-    "y": {
-     "field": "group",
-     "type": "nominal",
-     "title": null,
-     "sort": [
-      "Advanced economies",
-      "Emerging and developing economies",
-      "Oil and gas exporters"
-     ],
-     "axis": {
-      "domain": false,
-      "ticks": false,
-      "labelLimit": 190,
-      "labelPadding": 10,
-      "labelExpr": "datum.value=='Emerging and developing economies' ? ['Emerging and','developing'] : datum.value=='Oil and gas exporters' ? ['Oil and gas','exporters'] : ['Advanced','economies']"
-     }
-    },
-    "yOffset": {
-     "field": "offset",
-     "type": "quantitative",
-     "scale": {
-      "domain": [
-       -3.6,
-       3.6
-      ]
-     }
-    },
-    "tooltip": [
-     {
-      "field": "country",
-      "title": "Country"
-     },
-     {
-      "field": "tax",
-      "title": "Taxes (% of GDP)"
-     },
-     {
-      "field": "year",
-      "title": "Year"
-     }
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Interactive dot chart of 192 countries' taxes as % of GDP in the latest year, in three rows: advanced economies (median 25%), emerging and developing economies (median 16%), and oil and gas exporters (median 6%). Indonesia collects 10%; only 32 countries collect less. Clicking a dot shows its details; a menu highlights one region.",
+  "title": {
+    "text": "Tax collection around the world, by type of economy",
+    "subtitle": [
+      "Taxes as % of GDP, latest year (2022–24). Each dot is a country; dark lines mark each group’s median",
+      "Excludes social security contributions. Click a dot for details, or use the menu below to highlight a region",
+      "Source: IMF World Revenue Longitudinal Data"
     ],
-    "color": {
-     "condition": {
-      "test": "region != 'All regions' && datum.region == region",
-      "value": "#96402b"
-     },
-     "value": "#c2bda6"
-    },
-    "opacity": {
-     "condition": {
-      "test": "region == 'All regions' || datum.region == region",
-      "value": 0.9
-     },
-     "value": 0.35
-    }
-   }
-  },
-  {
-   "transform": [
-    {
-     "filter": "datum.country=='Indonesia'"
-    }
-   ],
-   "mark": {
-    "type": "point",
-    "filled": true,
-    "size": 260,
-    "color": "#56622f",
-    "opacity": 1
-   },
-   "encoding": {
-    "x": {
-     "field": "tax",
-     "type": "quantitative",
-     "title": "Taxes, % of GDP",
-     "scale": {
-      "domain": [
-       0,
-       48
-      ]
-     },
-     "axis": {
-      "values": [
-       0,
-       10,
-       20,
-       30,
-       40
-      ],
-      "labelExpr": "datum.value+'%'"
-     }
-    },
-    "y": {
-     "field": "group",
-     "type": "nominal",
-     "title": null,
-     "sort": [
-      "Advanced economies",
-      "Emerging and developing economies",
-      "Oil and gas exporters"
-     ],
-     "axis": {
-      "domain": false,
-      "ticks": false,
-      "labelLimit": 190,
-      "labelPadding": 10,
-      "labelExpr": "datum.value=='Emerging and developing economies' ? ['Emerging and','developing'] : datum.value=='Oil and gas exporters' ? ['Oil and gas','exporters'] : ['Advanced','economies']"
-     }
-    },
-    "yOffset": {
-     "field": "offset",
-     "type": "quantitative",
-     "scale": {
-      "domain": [
-       -3.6,
-       3.6
-      ]
-     }
-    }
-   }
-  },
-  {
-   "transform": [
-    {
-     "filter": "datum.country=='Indonesia'"
-    }
-   ],
-   "mark": {
-    "type": "text",
-    "align": "right",
-    "dx": -13,
-    "dy": -19,
+    "anchor": "start",
     "fontSize": 17,
-    "fontWeight": "bold",
-    "color": "#56622f",
-    "text": "Indonesia 10%"
-   },
-   "encoding": {
-    "x": {
-     "field": "tax",
-     "type": "quantitative",
-     "title": "Taxes, % of GDP",
-     "scale": {
-      "domain": [
-       0,
-       48
-      ]
-     },
-     "axis": {
-      "values": [
-       0,
-       10,
-       20,
-       30,
-       40
-      ],
-      "labelExpr": "datum.value+'%'"
-     }
-    },
-    "y": {
-     "field": "group",
-     "type": "nominal",
-     "title": null,
-     "sort": [
-      "Advanced economies",
-      "Emerging and developing economies",
-      "Oil and gas exporters"
-     ],
-     "axis": {
-      "domain": false,
-      "ticks": false,
-      "labelLimit": 190,
-      "labelPadding": 10,
-      "labelExpr": "datum.value=='Emerging and developing economies' ? ['Emerging and','developing'] : datum.value=='Oil and gas exporters' ? ['Oil and gas','exporters'] : ['Advanced','economies']"
-     }
-    },
-    "yOffset": {
-     "field": "offset",
-     "type": "quantitative",
-     "scale": {
-      "domain": [
-       -3.6,
-       3.6
-      ]
-     }
-    }
-   }
-  }
- ],
- "config": {
-  "font": "\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif",
-  "background": "transparent",
-  "view": {
-   "stroke": null
+    "offset": 14,
+    "color": "#2e2f24",
+    "subtitleColor": "#666",
+    "subtitleFontSize": 13
   },
-  "axis": {
-   "labelFontSize": 14,
-   "titleFontSize": 14,
-   "titleFontWeight": "normal",
-   "labelColor": "#6f6c5c",
-   "titleColor": "#6f6c5c",
-   "gridColor": "#ece5d6",
-   "domainColor": "#bdb79f",
-   "tickColor": "#bdb79f"
+  "width": "container",
+  "height": 300,
+  "padding": {
+    "left": 0,
+    "top": 34,
+    "right": 10,
+    "bottom": 5
+  },
+  "params": [
+    {
+      "name": "region",
+      "value": "All regions",
+      "bind": {
+        "input": "select",
+        "options": [
+          "All regions",
+          "Southeast Asia",
+          "Rest of Asia",
+          "Pacific",
+          "Europe",
+          "Latin America and Caribbean",
+          "Middle East and North Africa",
+          "Sub-Saharan Africa",
+          "North America"
+        ],
+        "name": "Highlight a region: "
+      }
+    }
+  ],
+  "data": {
+    "url": "project_chart6.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "tax": "number",
+        "offset": "number",
+        "year": "number"
+      }
+    }
+  },
+  "encoding": {
+    "y": {
+      "field": "group",
+      "type": "nominal",
+      "sort": [
+        "Advanced economies",
+        "Emerging and developing economies",
+        "Oil and gas exporters"
+      ],
+      "title": null,
+      "axis": {
+        "labelFontSize": 12.5,
+        "labelLimit": 170,
+        "ticks": false,
+        "domain": false,
+        "labelPadding": 10,
+        "labelExpr": "datum.value == 'Emerging and developing economies' ? ['Emerging and', 'developing economies'] : datum.value == 'Oil and gas exporters' ? ['Oil and gas', 'exporters'] : ['Advanced', 'economies']"
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "median",
+              "field": "tax",
+              "as": "med"
+            }
+          ],
+          "groupby": [
+            "group"
+          ]
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "tick",
+            "color": "#4b4b3c",
+            "thickness": 3,
+            "bandSize": 84,
+            "opacity": 1
+          },
+          "encoding": {
+            "x": {
+              "field": "med",
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "calculate": "'Median ' + format(datum.med, '.0f') + '%'",
+              "as": "t"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 4,
+            "dy": -37,
+            "fontSize": 12,
+            "color": "#4b4b3c",
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "field": "med",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "t"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "params": [
+        {
+          "name": "picked",
+          "select": {
+            "type": "point",
+            "fields": [
+              "country"
+            ],
+            "on": "click",
+            "clear": "dblclick"
+          },
+          "value": [
+            {
+              "country": "Indonesia"
+            }
+          ]
+        },
+        {
+          "name": "hover6",
+          "select": {
+            "type": "point",
+            "fields": [
+              "country"
+            ],
+            "on": "pointerover",
+            "clear": "pointerout"
+          }
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "opacity": 1,
+        "stroke": "#fdfaf4",
+        "strokeWidth": 0.8,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x": {
+          "field": "tax",
+          "type": "quantitative",
+          "title": "Taxes, % of GDP",
+          "scale": {
+            "domain": [
+              0,
+              48
+            ]
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "datum.value + '%'",
+            "tickCount": 8
+          }
+        },
+        "yOffset": {
+          "field": "offset",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -3.6,
+              3.6
+            ]
+          }
+        },
+        "color": {
+          "condition": [
+            {
+              "test": "datum.country == 'Indonesia'",
+              "value": "#2e2f24"
+            },
+            {
+              "test": "region != 'All regions' && datum.region == region",
+              "value": "#3f6a8a"
+            }
+          ],
+          "value": "#bdb9a5"
+        },
+        "opacity": {
+          "condition": {
+            "test": "datum.country == 'Indonesia' || region == 'All regions' || region != 'All regions' && datum.region == region",
+            "value": 1
+          },
+          "value": 0.25
+        },
+        "size": {
+          "condition": [
+            {
+              "test": "datum.country == 'Indonesia'",
+              "value": 170
+            },
+            {
+              "param": "picked",
+              "value": 150,
+              "empty": false
+            },
+            {
+              "param": "hover6",
+              "value": 120,
+              "empty": false
+            },
+            {
+              "test": "region != 'All regions' && datum.region == region",
+              "value": 80
+            }
+          ],
+          "value": 45
+        },
+        "strokeWidth": {
+          "condition": {
+            "param": "picked",
+            "value": 2.5,
+            "empty": false
+          },
+          "value": 0.8
+        },
+        "stroke": {
+          "condition": {
+            "param": "picked",
+            "value": "#96402b",
+            "empty": false
+          },
+          "value": "#fdfaf4"
+        },
+        "order": {
+          "condition": [
+            {
+              "test": "datum.country == 'Indonesia'",
+              "value": 2
+            },
+            {
+              "test": "region != 'All regions' && datum.region == region",
+              "value": 1
+            }
+          ],
+          "value": 0
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Country"
+          },
+          {
+            "field": "region",
+            "title": "Region"
+          },
+          {
+            "field": "tax",
+            "title": "Taxes, % of GDP",
+            "format": ".1f"
+          },
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "coverage",
+            "title": "Covers"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'United States' || datum.country == 'United Kingdom' || datum.country == 'Saudi Arabia' || datum.country == 'Brazil' || datum.country == 'China' || datum.country == 'India'"
+        },
+        {
+          "filter": "region == 'All regions'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -9,
+        "fontSize": 11.5,
+        "color": "#6f6c5c"
+      },
+      "encoding": {
+        "x": {
+          "field": "tax",
+          "type": "quantitative",
+          "title": "Taxes, % of GDP",
+          "scale": {
+            "domain": [
+              0,
+              48
+            ]
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "datum.value + '%'",
+            "tickCount": 8
+          }
+        },
+        "yOffset": {
+          "field": "offset",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -3.6,
+              3.6
+            ]
+          }
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "(datum.country == 'Philippines' || datum.country == 'Korea' || datum.country == 'Japan')"
+        },
+        {
+          "filter": "region == 'All regions'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": 11,
+        "fontSize": 11.5,
+        "color": "#6f6c5c"
+      },
+      "encoding": {
+        "x": {
+          "field": "tax",
+          "type": "quantitative",
+          "title": "Taxes, % of GDP",
+          "scale": {
+            "domain": [
+              0,
+              48
+            ]
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "datum.value + '%'",
+            "tickCount": 8
+          }
+        },
+        "yOffset": {
+          "field": "offset",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -3.6,
+              3.6
+            ]
+          }
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "hover6",
+            "empty": false
+          }
+        },
+        {
+          "filter": "datum.country != 'Indonesia'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -12,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#2e2f24",
+        "stroke": "#fdfaf4",
+        "strokeWidth": 4,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "x": {
+          "field": "tax",
+          "type": "quantitative",
+          "title": "Taxes, % of GDP",
+          "scale": {
+            "domain": [
+              0,
+              48
+            ]
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "datum.value + '%'",
+            "tickCount": 8
+          }
+        },
+        "yOffset": {
+          "field": "offset",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -3.6,
+              3.6
+            ]
+          }
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "hover6",
+            "empty": false
+          }
+        },
+        {
+          "filter": "datum.country != 'Indonesia'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -12,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#2e2f24"
+      },
+      "encoding": {
+        "x": {
+          "field": "tax",
+          "type": "quantitative",
+          "title": "Taxes, % of GDP",
+          "scale": {
+            "domain": [
+              0,
+              48
+            ]
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "datum.value + '%'",
+            "tickCount": 8
+          }
+        },
+        "yOffset": {
+          "field": "offset",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -3.6,
+              3.6
+            ]
+          }
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -10,
+        "dy": -18,
+        "fontSize": 13.5,
+        "fontWeight": "bold",
+        "color": "#2e2f24"
+      },
+      "encoding": {
+        "x": {
+          "field": "tax",
+          "type": "quantitative",
+          "title": "Taxes, % of GDP",
+          "scale": {
+            "domain": [
+              0,
+              48
+            ]
+          },
+          "axis": {
+            "gridColor": "#ece5d6",
+            "labelExpr": "datum.value + '%'",
+            "tickCount": 8
+          }
+        },
+        "yOffset": {
+          "field": "offset",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -3.6,
+              3.6
+            ]
+          }
+        },
+        "text": {
+          "value": "Indonesia, 10%"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "picked",
+            "empty": false
+          }
+        },
+        {
+          "calculate": "datum.country + ': taxes ' + format(datum.tax, '.1f') + '% of GDP in ' + datum.year + ' (' + datum.region + '; ' + (datum.coverage == 'General government' ? 'general' : 'central') + ' government)'",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "color": "#96402b"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "value": -10
+        },
+        "yOffset": null,
+        "text": {
+          "field": "t"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "'Source Sans 3', 'Segoe UI', Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#4b4b3c",
+      "labelFontSize": 12,
+      "domainColor": "#b5b09a",
+      "tickColor": "#b5b09a",
+      "titleColor": "#4b4b3c",
+      "titleFontWeight": "normal",
+      "titleFontSize": 12.5
+    }
   }
- },
- "params": [
-  {
-   "name": "region",
-   "value": "All regions",
-   "bind": {
-    "input": "select",
-    "options": [
-     "All regions",
-     "Europe",
-     "Latin America and Caribbean",
-     "Middle East and North Africa",
-     "North America",
-     "Pacific",
-     "Rest of Asia",
-     "Southeast Asia",
-     "Sub-Saharan Africa"
-    ],
-    "name": "Highlight a region: "
-   }
-  }
- ]
 }

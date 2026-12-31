@@ -1,1299 +1,647 @@
 {
- "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
- "width": "container",
- "autosize": {
-  "type": "fit-x",
-  "contains": "padding"
- },
- "title": {
-  "text": "Central bank’s share of government debt, Indonesia and 11 Asian peers",
-  "anchor": "start",
-  "fontSize": 16,
-  "fontWeight": "normal",
-  "color": "#6f6c5c",
-  "offset": 14,
-  "frame": "group"
- },
- "height": 370,
- "padding": {
-  "right": 45,
-  "left": 5,
-  "top": 5,
-  "bottom": 5
- },
- "data": {
-  "values": [
-   {
-    "country": "Indonesia",
-    "year": 2015,
-    "cb_share": 11.6,
-    "last": false
-   },
-   {
-    "country": "Malaysia",
-    "year": 2015,
-    "cb_share": 0.3,
-    "last": false
-   },
-   {
-    "country": "Philippines",
-    "year": 2015,
-    "cb_share": 5.3,
-    "last": false
-   },
-   {
-    "country": "Thailand",
-    "year": 2015,
-    "cb_share": 5.8,
-    "last": false
-   },
-   {
-    "country": "Vietnam",
-    "year": 2015,
-    "cb_share": 3.9,
-    "last": false
-   },
-   {
-    "country": "Cambodia",
-    "year": 2015,
-    "cb_share": 1.2,
-    "last": false
-   },
-   {
-    "country": "Timor-Leste",
-    "year": 2015,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Papua New Guinea",
-    "year": 2015,
-    "cb_share": 9.4,
-    "last": false
-   },
-   {
-    "country": "China",
-    "year": 2015,
-    "cb_share": 5.3,
-    "last": false
-   },
-   {
-    "country": "India",
-    "year": 2015,
-    "cb_share": 6.1,
-    "last": false
-   },
-   {
-    "country": "Bangladesh",
-    "year": 2015,
-    "cb_share": 1.9,
-    "last": false
-   },
-   {
-    "country": "Pakistan",
-    "year": 2015,
-    "cb_share": 12.9,
-    "last": false
-   },
-   {
-    "country": "Indonesia",
-    "year": 2016,
-    "cb_share": 10.4,
-    "last": false
-   },
-   {
-    "country": "Malaysia",
-    "year": 2016,
-    "cb_share": 0.6,
-    "last": false
-   },
-   {
-    "country": "Philippines",
-    "year": 2016,
-    "cb_share": 6.2,
-    "last": false
-   },
-   {
-    "country": "Thailand",
-    "year": 2016,
-    "cb_share": 6.7,
-    "last": false
-   },
-   {
-    "country": "Vietnam",
-    "year": 2016,
-    "cb_share": 1.3,
-    "last": false
-   },
-   {
-    "country": "Cambodia",
-    "year": 2016,
-    "cb_share": 1.1,
-    "last": false
-   },
-   {
-    "country": "Timor-Leste",
-    "year": 2016,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Papua New Guinea",
-    "year": 2016,
-    "cb_share": 16.3,
-    "last": false
-   },
-   {
-    "country": "China",
-    "year": 2016,
-    "cb_share": 4.0,
-    "last": false
-   },
-   {
-    "country": "India",
-    "year": 2016,
-    "cb_share": 7.9,
-    "last": false
-   },
-   {
-    "country": "Bangladesh",
-    "year": 2016,
-    "cb_share": 2.2,
-    "last": false
-   },
-   {
-    "country": "Pakistan",
-    "year": 2016,
-    "cb_share": 14.7,
-    "last": false
-   },
-   {
-    "country": "Indonesia",
-    "year": 2017,
-    "cb_share": 9.8,
-    "last": false
-   },
-   {
-    "country": "Malaysia",
-    "year": 2017,
-    "cb_share": 0.6,
-    "last": false
-   },
-   {
-    "country": "Philippines",
-    "year": 2017,
-    "cb_share": 5.7,
-    "last": false
-   },
-   {
-    "country": "Thailand",
-    "year": 2017,
-    "cb_share": 7.2,
-    "last": false
-   },
-   {
-    "country": "Vietnam",
-    "year": 2017,
-    "cb_share": 0.4,
-    "last": false
-   },
-   {
-    "country": "Cambodia",
-    "year": 2017,
-    "cb_share": 1.0,
-    "last": false
-   },
-   {
-    "country": "Timor-Leste",
-    "year": 2017,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Papua New Guinea",
-    "year": 2017,
-    "cb_share": 12.1,
-    "last": false
-   },
-   {
-    "country": "China",
-    "year": 2017,
-    "cb_share": 3.4,
-    "last": false
-   },
-   {
-    "country": "India",
-    "year": 2017,
-    "cb_share": 6.0,
-    "last": false
-   },
-   {
-    "country": "Bangladesh",
-    "year": 2017,
-    "cb_share": 1.8,
-    "last": false
-   },
-   {
-    "country": "Pakistan",
-    "year": 2017,
-    "cb_share": 12.5,
-    "last": false
-   },
-   {
-    "country": "Indonesia",
-    "year": 2018,
-    "cb_share": 8.9,
-    "last": false
-   },
-   {
-    "country": "Malaysia",
-    "year": 2018,
-    "cb_share": 0.4,
-    "last": false
-   },
-   {
-    "country": "Philippines",
-    "year": 2018,
-    "cb_share": 5.2,
-    "last": false
-   },
-   {
-    "country": "Thailand",
-    "year": 2018,
-    "cb_share": 7.4,
-    "last": false
-   },
-   {
-    "country": "Vietnam",
-    "year": 2018,
-    "cb_share": 2.5,
-    "last": false
-   },
-   {
-    "country": "Cambodia",
-    "year": 2018,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Timor-Leste",
-    "year": 2018,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Papua New Guinea",
-    "year": 2018,
-    "cb_share": 9.1,
-    "last": false
-   },
-   {
-    "country": "China",
-    "year": 2018,
-    "cb_share": 2.9,
-    "last": false
-   },
-   {
-    "country": "India",
-    "year": 2018,
-    "cb_share": 6.3,
-    "last": false
-   },
-   {
-    "country": "Bangladesh",
-    "year": 2018,
-    "cb_share": 3.0,
-    "last": false
-   },
-   {
-    "country": "Pakistan",
-    "year": 2018,
-    "cb_share": 20.0,
-    "last": false
-   },
-   {
-    "country": "Indonesia",
-    "year": 2019,
-    "cb_share": 9.0,
-    "last": false
-   },
-   {
-    "country": "Malaysia",
-    "year": 2019,
-    "cb_share": 0.2,
-    "last": false
-   },
-   {
-    "country": "Philippines",
-    "year": 2019,
-    "cb_share": 5.0,
-    "last": false
-   },
-   {
-    "country": "Thailand",
-    "year": 2019,
-    "cb_share": 6.5,
-    "last": false
-   },
-   {
-    "country": "Vietnam",
-    "year": 2019,
-    "cb_share": 0.4,
-    "last": false
-   },
-   {
-    "country": "Cambodia",
-    "year": 2019,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Timor-Leste",
-    "year": 2019,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Papua New Guinea",
-    "year": 2019,
-    "cb_share": 7.2,
-    "last": false
-   },
-   {
-    "country": "China",
-    "year": 2019,
-    "cb_share": 2.5,
-    "last": false
-   },
-   {
-    "country": "India",
-    "year": 2019,
-    "cb_share": 7.0,
-    "last": false
-   },
-   {
-    "country": "Bangladesh",
-    "year": 2019,
-    "cb_share": 4.5,
-    "last": false
-   },
-   {
-    "country": "Pakistan",
-    "year": 2019,
-    "cb_share": 23.4,
-    "last": false
-   },
-   {
-    "country": "Indonesia",
-    "year": 2020,
-    "cb_share": 17.1,
-    "last": false
-   },
-   {
-    "country": "Malaysia",
-    "year": 2020,
-    "cb_share": 1.2,
-    "last": false
-   },
-   {
-    "country": "Philippines",
-    "year": 2020,
-    "cb_share": 15.6,
-    "last": false
-   },
-   {
-    "country": "Thailand",
-    "year": 2020,
-    "cb_share": 6.2,
-    "last": false
-   },
-   {
-    "country": "Vietnam",
-    "year": 2020,
-    "cb_share": 0.2,
-    "last": false
-   },
-   {
-    "country": "Cambodia",
-    "year": 2020,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Timor-Leste",
-    "year": 2020,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Papua New Guinea",
-    "year": 2020,
-    "cb_share": 7.0,
-    "last": false
-   },
-   {
-    "country": "China",
-    "year": 2020,
-    "cb_share": 2.1,
-    "last": false
-   },
-   {
-    "country": "India",
-    "year": 2020,
-    "cb_share": 7.7,
-    "last": false
-   },
-   {
-    "country": "Bangladesh",
-    "year": 2020,
-    "cb_share": 2.9,
-    "last": false
-   },
-   {
-    "country": "Pakistan",
-    "year": 2020,
-    "cb_share": 18.8,
-    "last": false
-   },
-   {
-    "country": "Indonesia",
-    "year": 2021,
-    "cb_share": 19.8,
-    "last": false
-   },
-   {
-    "country": "Malaysia",
-    "year": 2021,
-    "cb_share": 1.1,
-    "last": false
-   },
-   {
-    "country": "Philippines",
-    "year": 2021,
-    "cb_share": 13.7,
-    "last": false
-   },
-   {
-    "country": "Thailand",
-    "year": 2021,
-    "cb_share": 5.2,
-    "last": false
-   },
-   {
-    "country": "Vietnam",
-    "year": 2021,
-    "cb_share": 0.5,
-    "last": false
-   },
-   {
-    "country": "Cambodia",
-    "year": 2021,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Timor-Leste",
-    "year": 2021,
-    "cb_share": 0.4,
-    "last": false
-   },
-   {
-    "country": "Papua New Guinea",
-    "year": 2021,
-    "cb_share": 4.8,
-    "last": false
-   },
-   {
-    "country": "China",
-    "year": 2021,
-    "cb_share": 1.8,
-    "last": false
-   },
-   {
-    "country": "India",
-    "year": 2021,
-    "cb_share": 8.0,
-    "last": false
-   },
-   {
-    "country": "Bangladesh",
-    "year": 2021,
-    "cb_share": 2.6,
-    "last": false
-   },
-   {
-    "country": "Pakistan",
-    "year": 2021,
-    "cb_share": 16.6,
-    "last": false
-   },
-   {
-    "country": "Indonesia",
-    "year": 2022,
-    "cb_share": 20.2,
-    "last": false
-   },
-   {
-    "country": "Malaysia",
-    "year": 2022,
-    "cb_share": 1.1,
-    "last": false
-   },
-   {
-    "country": "Philippines",
-    "year": 2022,
-    "cb_share": 10.9,
-    "last": false
-   },
-   {
-    "country": "Thailand",
-    "year": 2022,
-    "cb_share": 4.7,
-    "last": false
-   },
-   {
-    "country": "Vietnam",
-    "year": 2022,
-    "cb_share": 3.1,
-    "last": false
-   },
-   {
-    "country": "Cambodia",
-    "year": 2022,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Timor-Leste",
-    "year": 2022,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Papua New Guinea",
-    "year": 2022,
-    "cb_share": 3.8,
-    "last": false
-   },
-   {
-    "country": "China",
-    "year": 2022,
-    "cb_share": 1.6,
-    "last": false
-   },
-   {
-    "country": "India",
-    "year": 2022,
-    "cb_share": 6.7,
-    "last": false
-   },
-   {
-    "country": "Bangladesh",
-    "year": 2022,
-    "cb_share": 6.9,
-    "last": false
-   },
-   {
-    "country": "Pakistan",
-    "year": 2022,
-    "cb_share": 12.7,
-    "last": false
-   },
-   {
-    "country": "Indonesia",
-    "year": 2023,
-    "cb_share": 18.0,
-    "last": false
-   },
-   {
-    "country": "Malaysia",
-    "year": 2023,
-    "cb_share": 1.0,
-    "last": false
-   },
-   {
-    "country": "Philippines",
-    "year": 2023,
-    "cb_share": 9.5,
-    "last": false
-   },
-   {
-    "country": "Thailand",
-    "year": 2023,
-    "cb_share": 4.4,
-    "last": false
-   },
-   {
-    "country": "Cambodia",
-    "year": 2023,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Timor-Leste",
-    "year": 2023,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Papua New Guinea",
-    "year": 2023,
-    "cb_share": 3.2,
-    "last": false
-   },
-   {
-    "country": "China",
-    "year": 2023,
-    "cb_share": 1.4,
-    "last": false
-   },
-   {
-    "country": "India",
-    "year": 2023,
-    "cb_share": 6.0,
-    "last": false
-   },
-   {
-    "country": "Bangladesh",
-    "year": 2023,
-    "cb_share": 7.1,
-    "last": false
-   },
-   {
-    "country": "Pakistan",
-    "year": 2023,
-    "cb_share": 9.6,
-    "last": false
-   },
-   {
-    "country": "Indonesia",
-    "year": 2024,
-    "cb_share": 17.7,
-    "last": false
-   },
-   {
-    "country": "Malaysia",
-    "year": 2024,
-    "cb_share": 0.9,
-    "last": false
-   },
-   {
-    "country": "Philippines",
-    "year": 2024,
-    "cb_share": 7.9,
-    "last": false
-   },
-   {
-    "country": "Thailand",
-    "year": 2024,
-    "cb_share": 4.3,
-    "last": false
-   },
-   {
-    "country": "Cambodia",
-    "year": 2024,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Timor-Leste",
-    "year": 2024,
-    "cb_share": 0.0,
-    "last": false
-   },
-   {
-    "country": "Papua New Guinea",
-    "year": 2024,
-    "cb_share": 3.3,
-    "last": false
-   },
-   {
-    "country": "China",
-    "year": 2024,
-    "cb_share": 2.4,
-    "last": false
-   },
-   {
-    "country": "India",
-    "year": 2024,
-    "cb_share": 5.5,
-    "last": false
-   },
-   {
-    "country": "Bangladesh",
-    "year": 2024,
-    "cb_share": 4.5,
-    "last": false
-   },
-   {
-    "country": "Pakistan",
-    "year": 2024,
-    "cb_share": 8.5,
-    "last": false
-   },
-   {
-    "country": "Indonesia",
-    "year": 2025,
-    "cb_share": 18.1,
-    "last": true
-   },
-   {
-    "country": "Malaysia",
-    "year": 2025,
-    "cb_share": 0.9,
-    "last": true
-   },
-   {
-    "country": "Philippines",
-    "year": 2025,
-    "cb_share": 6.1,
-    "last": true
-   },
-   {
-    "country": "Thailand",
-    "year": 2025,
-    "cb_share": 4.0,
-    "last": true
-   },
-   {
-    "country": "Cambodia",
-    "year": 2025,
-    "cb_share": 0.0,
-    "last": true
-   },
-   {
-    "country": "Timor-Leste",
-    "year": 2025,
-    "cb_share": 0.0,
-    "last": true
-   },
-   {
-    "country": "Papua New Guinea",
-    "year": 2025,
-    "cb_share": 2.8,
-    "last": true
-   },
-   {
-    "country": "China",
-    "year": 2025,
-    "cb_share": 2.1,
-    "last": true
-   },
-   {
-    "country": "India",
-    "year": 2025,
-    "cb_share": 5.1,
-    "last": true
-   },
-   {
-    "country": "Bangladesh",
-    "year": 2025,
-    "cb_share": 4.5,
-    "last": true
-   },
-   {
-    "country": "Pakistan",
-    "year": 2025,
-    "cb_share": 5.1,
-    "last": true
-   }
-  ]
- },
- "layer": [
-  {
-   "data": {
-    "values": [
-     {
-      "v": 2020
-     }
-    ]
-   },
-   "mark": {
-    "type": "rule",
-    "color": "#8d8a75",
-    "strokeDash": [
-     4,
-     4
-    ]
-   },
-   "encoding": {
-    "x": {
-     "field": "v",
-     "type": "quantitative",
-     "title": null,
-     "scale": {
-      "domain": [
-       2015,
-       2025
-      ]
-     },
-     "axis": {
-      "format": "d",
-      "grid": false,
-      "tickCount": 10
-     }
-    }
-   }
-  },
-  {
-   "data": {
-    "values": [
-     {
-      "v": 2020
-     }
-    ]
-   },
-   "mark": {
-    "type": "text",
-    "align": "left",
-    "dx": 7,
-    "baseline": "top",
-    "fontSize": 14,
-    "color": "#6f6c5c",
-    "text": "Covid-19 pandemic"
-   },
-   "encoding": {
-    "x": {
-     "field": "v",
-     "type": "quantitative",
-     "title": null,
-     "scale": {
-      "domain": [
-       2015,
-       2025
-      ]
-     },
-     "axis": {
-      "format": "d",
-      "grid": false,
-      "tickCount": 10
-     }
-    },
-    "y": {
-     "value": 2
-    }
-   }
-  },
-  {
-   "transform": [
-    {
-     "filter": "datum.country!='Indonesia' && datum.country!='Philippines'"
-    }
-   ],
-   "mark": {
-    "type": "line",
-    "strokeWidth": 1.6,
-    "color": "#cdc8b5",
-    "opacity": 1
-   },
-   "encoding": {
-    "x": {
-     "field": "year",
-     "type": "quantitative",
-     "title": null,
-     "scale": {
-      "domain": [
-       2015,
-       2025
-      ]
-     },
-     "axis": {
-      "format": "d",
-      "grid": false,
-      "tickCount": 10
-     }
-    },
-    "y": {
-     "field": "cb_share",
-     "type": "quantitative",
-     "title": null,
-     "scale": {
-      "domain": [
-       0,
-       25
-      ]
-     },
-     "axis": {
-      "values": [
-       0,
-       5,
-       10,
-       15,
-       20,
-       25
-      ],
-      "labelExpr": "datum.value+'%'",
-      "domain": false,
-      "ticks": false
-     }
-    },
-    "detail": {
-     "field": "country"
-    },
-    "tooltip": [
-     {
-      "field": "country",
-      "title": "Country"
-     },
-     {
-      "field": "year",
-      "title": "Year"
-     },
-     {
-      "field": "cb_share",
-      "title": "Share (%)"
-     }
-    ]
-   }
-  },
-  {
-   "transform": [
-    {
-     "filter": "datum.country=='Philippines'"
-    }
-   ],
-   "mark": {
-    "type": "line",
-    "strokeWidth": 3,
-    "color": "#6f6c5c",
-    "opacity": 1
-   },
-   "encoding": {
-    "x": {
-     "field": "year",
-     "type": "quantitative",
-     "title": null,
-     "scale": {
-      "domain": [
-       2015,
-       2025
-      ]
-     },
-     "axis": {
-      "format": "d",
-      "grid": false,
-      "tickCount": 10
-     }
-    },
-    "y": {
-     "field": "cb_share",
-     "type": "quantitative",
-     "title": null,
-     "scale": {
-      "domain": [
-       0,
-       25
-      ]
-     },
-     "axis": {
-      "values": [
-       0,
-       5,
-       10,
-       15,
-       20,
-       25
-      ],
-      "labelExpr": "datum.value+'%'",
-      "domain": false,
-      "ticks": false
-     }
-    },
-    "detail": {
-     "field": "country"
-    },
-    "tooltip": [
-     {
-      "field": "country",
-      "title": "Country"
-     },
-     {
-      "field": "year",
-      "title": "Year"
-     },
-     {
-      "field": "cb_share",
-      "title": "Share (%)"
-     }
-    ]
-   }
-  },
-  {
-   "transform": [
-    {
-     "filter": "datum.country=='Indonesia'"
-    }
-   ],
-   "mark": {
-    "type": "line",
-    "strokeWidth": 4.5,
-    "color": "#56622f",
-    "opacity": 1
-   },
-   "encoding": {
-    "x": {
-     "field": "year",
-     "type": "quantitative",
-     "title": null,
-     "scale": {
-      "domain": [
-       2015,
-       2025
-      ]
-     },
-     "axis": {
-      "format": "d",
-      "grid": false,
-      "tickCount": 10
-     }
-    },
-    "y": {
-     "field": "cb_share",
-     "type": "quantitative",
-     "title": null,
-     "scale": {
-      "domain": [
-       0,
-       25
-      ]
-     },
-     "axis": {
-      "values": [
-       0,
-       5,
-       10,
-       15,
-       20,
-       25
-      ],
-      "labelExpr": "datum.value+'%'",
-      "domain": false,
-      "ticks": false
-     }
-    },
-    "detail": {
-     "field": "country"
-    },
-    "tooltip": [
-     {
-      "field": "country",
-      "title": "Country"
-     },
-     {
-      "field": "year",
-      "title": "Year"
-     },
-     {
-      "field": "cb_share",
-      "title": "Share (%)"
-     }
-    ]
-   }
-  },
-  {
-   "transform": [
-    {
-     "filter": "datum.country=='Pakistan' && datum.year==2019"
-    }
-   ],
-   "mark": {
-    "type": "text",
-    "dy": -9,
-    "fontSize": 14,
-    "color": "#8d8a75",
-    "text": "Pakistan"
-   },
-   "encoding": {
-    "x": {
-     "field": "year",
-     "type": "quantitative",
-     "title": null,
-     "scale": {
-      "domain": [
-       2015,
-       2025
-      ]
-     },
-     "axis": {
-      "format": "d",
-      "grid": false,
-      "tickCount": 10
-     }
-    },
-    "y": {
-     "field": "cb_share",
-     "type": "quantitative",
-     "title": null,
-     "scale": {
-      "domain": [
-       0,
-       25
-      ]
-     },
-     "axis": {
-      "values": [
-       0,
-       5,
-       10,
-       15,
-       20,
-       25
-      ],
-      "labelExpr": "datum.value+'%'",
-      "domain": false,
-      "ticks": false
-     }
-    }
-   }
-  },
-  {
-   "transform": [
-    {
-     "filter": "datum.country=='Philippines' && datum.last"
-    },
-    {
-     "calculate": "[datum.country, format(datum.cb_share,'.0f')+'%']",
-     "as": "t"
-    }
-   ],
-   "mark": {
-    "type": "text",
-    "align": "left",
-    "dx": 10,
-    "dy": -6,
-    "fontSize": 15,
-    "lineHeight": 18,
-    "fontWeight": "bold",
-    "color": "#6f6c5c"
-   },
-   "encoding": {
-    "x": {
-     "field": "year",
-     "type": "quantitative",
-     "title": null,
-     "scale": {
-      "domain": [
-       2015,
-       2025
-      ]
-     },
-     "axis": {
-      "format": "d",
-      "grid": false,
-      "tickCount": 10
-     }
-    },
-    "y": {
-     "field": "cb_share",
-     "type": "quantitative",
-     "title": null,
-     "scale": {
-      "domain": [
-       0,
-       25
-      ]
-     },
-     "axis": {
-      "values": [
-       0,
-       5,
-       10,
-       15,
-       20,
-       25
-      ],
-      "labelExpr": "datum.value+'%'",
-      "domain": false,
-      "ticks": false
-     }
-    },
-    "text": {
-     "field": "t"
-    }
-   }
-  },
-  {
-   "transform": [
-    {
-     "filter": "datum.country=='Indonesia' && datum.last"
-    },
-    {
-     "calculate": "[datum.country, format(datum.cb_share,'.0f')+'%']",
-     "as": "t"
-    }
-   ],
-   "mark": {
-    "type": "text",
-    "align": "left",
-    "dx": 10,
-    "dy": -6,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Interactive line chart, 2015 to 2025, of the central bank's share of government debt in Indonesia and 11 Asian neighbours and peers. Pakistan's central bank held 23% in 2019 and 5% in 2025, after a 2022 law banned lending to the government. Indonesia's rose from 9% in 2019 to 20% in 2022 and 18% in 2025, three times the next highest. The Philippines rose to 16% in 2020 and fell back to 6%. The others stayed below 8%: India 5%, Thailand 4%, Papua New Guinea 3%, China 2%, Malaysia 1%, Cambodia and Timor-Leste 0%; Vietnam 3% in 2022, its latest year.",
+  "title": {
+    "text": "Central bank’s share of government debt: Indonesia and its Asian peers",
+    "subtitle": [
+      "%, 2015–2025. Indonesia, its neighbours and the other large emerging Asian economies",
+      "Hover over a line, or click a name on the right, to compare it with Indonesia",
+      "No usable IMF data for Singapore, Brunei, Laos or Myanmar",
+      "Source: IMF, Sovereign Debt Investor Base for Emerging Markets (Arslanalp and Tsuda), December 2026"
+    ],
+    "anchor": "start",
     "fontSize": 17,
-    "lineHeight": 18,
-    "fontWeight": "bold",
-    "color": "#56622f"
-   },
-   "encoding": {
+    "offset": 14,
+    "color": "#2e2f24",
+    "subtitleColor": "#666",
+    "subtitleFontSize": 13
+  },
+  "width": "container",
+  "height": 380,
+  "padding": {
+    "left": 0,
+    "top": 5,
+    "right": 2,
+    "bottom": 5
+  },
+  "data": {
+    "url": "project_chart3.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "cb_share": "number",
+        "rank": "number",
+        "n": "number",
+        "debt_usd_bn": "number",
+        "label_y": "number"
+      }
+    }
+  },
+  "encoding": {
     "x": {
-     "field": "year",
-     "type": "quantitative",
-     "title": null,
-     "scale": {
-      "domain": [
-       2015,
-       2025
-      ]
-     },
-     "axis": {
-      "format": "d",
-      "grid": false,
-      "tickCount": 10
-     }
+      "field": "year",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domain": [
+          2015,
+          2025
+        ],
+        "zero": false,
+        "nice": false
+      },
+      "axis": {
+        "values": [
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "format": "d",
+        "grid": false,
+        "domain": true,
+        "ticks": true
+      }
     },
     "y": {
-     "field": "cb_share",
-     "type": "quantitative",
-     "title": null,
-     "scale": {
-      "domain": [
-       0,
-       25
-      ]
-     },
-     "axis": {
-      "values": [
-       0,
-       5,
-       10,
-       15,
-       20,
-       25
-      ],
-      "labelExpr": "datum.value+'%'",
-      "domain": false,
-      "ticks": false
-     }
+      "field": "cb_share",
+      "type": "quantitative",
+      "title": "Central bank’s share of government debt (%)",
+      "scale": {
+        "domain": [
+          0,
+          25
+        ],
+        "nice": false
+      },
+      "axis": {
+        "values": [
+          0,
+          5,
+          10,
+          15,
+          20
+        ],
+        "labelExpr": "datum.value + '%'",
+        "gridColor": "#ece5d6",
+        "domain": true,
+        "ticks": true,
+        "minExtent": 36,
+        "maxExtent": 36
+      }
     },
-    "text": {
-     "field": "t"
+    "detail": {
+      "field": "country",
+      "type": "nominal"
     }
-   }
-  }
- ],
- "config": {
-  "font": "\"Source Sans 3\", \"Segoe UI\", Arial, sans-serif",
-  "background": "transparent",
-  "view": {
-   "stroke": null
   },
-  "axis": {
-   "labelFontSize": 14,
-   "titleFontSize": 14,
-   "titleFontWeight": "normal",
-   "labelColor": "#6f6c5c",
-   "titleColor": "#6f6c5c",
-   "gridColor": "#ece5d6",
-   "domainColor": "#bdb79f",
-   "tickColor": "#bdb79f"
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia' && datum.year == 2015"
+        }
+      ],
+      "mark": {
+        "type": "rect",
+        "color": "#f3ecdd"
+      },
+      "encoding": {
+        "x": {
+          "datum": 2020,
+          "type": "quantitative"
+        },
+        "x2": {
+          "datum": 2022
+        },
+        "y": {
+          "value": 0
+        },
+        "y2": {
+          "value": "height"
+        },
+        "detail": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia' && datum.year == 2015"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "dx": 4,
+        "fontSize": 11,
+        "color": "#8a7a55",
+        "text": "Covid-19"
+      },
+      "encoding": {
+        "x": {
+          "datum": 2020,
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 4
+        },
+        "detail": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country != 'Indonesia'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#c9c4b2",
+        "strokeWidth": 1.6
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country != 'Indonesia' && datum.label_y != null"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 11,
+        "color": "#8d8a75",
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "y": {
+          "field": "label_y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "country"
+        },
+        "opacity": {
+          "condition": {
+            "test": {
+              "or": [
+                {
+                  "param": "hov",
+                  "empty": false
+                },
+                {
+                  "and": [
+                    {
+                      "param": "clk",
+                      "empty": false
+                    },
+                    "length(data('hov_store')) == 0"
+                  ]
+                }
+              ]
+            },
+            "value": 0
+          },
+          "value": 1
+        }
+      },
+      "params": [
+        {
+          "name": "clk",
+          "select": {
+            "type": "point",
+            "fields": [
+              "country"
+            ],
+            "on": "click",
+            "clear": "dblclick"
+          },
+          "value": [
+            {
+              "country": "Philippines"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Pakistan' && datum.year == 2019"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "dy": -2,
+        "fontSize": 11,
+        "color": "#8d8a75",
+        "text": "Pakistan"
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "or": [
+              {
+                "param": "hov",
+                "empty": false
+              },
+              {
+                "and": [
+                  {
+                    "param": "clk",
+                    "empty": false
+                  },
+                  "length(data('hov_store')) == 0"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "filter": "datum.country != 'Indonesia'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#3f6a8a",
+        "strokeWidth": 3
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "or": [
+              {
+                "param": "hov",
+                "empty": false
+              },
+              {
+                "and": [
+                  {
+                    "param": "clk",
+                    "empty": false
+                  },
+                  "length(data('hov_store')) == 0"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "filter": "datum.country != 'Indonesia' && datum.label_y != null"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#3f6a8a"
+      },
+      "encoding": {
+        "y": {
+          "field": "label_y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia' && datum.year >= 2019"
+        }
+      ],
+      "mark": {
+        "type": "area",
+        "color": "#56622f",
+        "opacity": 0.18
+      },
+      "encoding": {
+        "y": {
+          "field": "cb_share",
+          "type": "quantitative"
+        },
+        "y2": {
+          "datum": 9.0
+        },
+        "detail": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia' && datum.year == 2019"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#56622f",
+        "strokeDash": [
+          3,
+          3
+        ],
+        "strokeWidth": 1.2
+      },
+      "encoding": {
+        "x2": {
+          "datum": 2025
+        },
+        "y": {
+          "datum": 9.0
+        },
+        "detail": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia' && datum.year == 2024"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "color": "#56622f",
+        "text": "+9 points since 2019"
+      },
+      "encoding": {
+        "y": {
+          "datum": 12.950000000000001
+        },
+        "detail": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#56622f",
+        "strokeWidth": 4
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia'"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "last"
+            }
+          ],
+          "groupby": [
+            "country"
+          ]
+        },
+        {
+          "filter": "datum.year == datum.last"
+        },
+        {
+          "calculate": "'Indonesia, ' + format(datum.cb_share, '.0f') + '%'",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "color": "#56622f"
+      },
+      "encoding": {
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "or": [
+              {
+                "param": "hov",
+                "empty": false
+              },
+              {
+                "and": [
+                  {
+                    "param": "clk",
+                    "empty": false
+                  },
+                  "length(data('hov_store')) == 0"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "filter": "datum.country != 'Indonesia'"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "last"
+            }
+          ],
+          "groupby": [
+            "country"
+          ]
+        },
+        {
+          "filter": "datum.year == datum.last"
+        },
+        {
+          "calculate": "datum.country + ': ' + format(datum.cb_share, '.1f') + '% in ' + datum.year + ', ' + (datum.rank == 1 ? 'highest' : datum.rank + (datum.rank == 2 ? 'nd' : datum.rank == 3 ? 'rd' : 'th') + ' of ' + datum.n)",
+          "as": "readout"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "top",
+        "fontSize": 14.5,
+        "fontWeight": "bold",
+        "color": "#3f6a8a"
+      },
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width - 4"
+          }
+        },
+        "y": {
+          "value": 6
+        },
+        "text": {
+          "field": "readout"
+        },
+        "detail": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Indonesia'"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "last"
+            }
+          ],
+          "groupby": [
+            "country"
+          ]
+        },
+        {
+          "filter": "datum.year == datum.last"
+        },
+        {
+          "calculate": "'Indonesia: ' + format(datum.cb_share, '.1f') + '% in ' + datum.year + ', ' + (datum.rank == 1 ? 'highest' : datum.rank + (datum.rank == 2 ? 'nd' : datum.rank == 3 ? 'rd' : 'th') + ' of ' + datum.n)",
+          "as": "readout"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "top",
+        "fontSize": 14.5,
+        "fontWeight": "bold",
+        "color": "#56622f"
+      },
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width - 4"
+          }
+        },
+        "y": {
+          "value": 27
+        },
+        "text": {
+          "field": "readout"
+        },
+        "detail": null
+      }
+    },
+    {
+      "params": [
+        {
+          "name": "hov",
+          "select": {
+            "type": "point",
+            "fields": [
+              "country"
+            ],
+            "on": "pointerover",
+            "nearest": true,
+            "clear": "pointerout"
+          }
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "size": 70,
+        "opacity": 0
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Country"
+          },
+          {
+            "field": "year",
+            "title": "Year",
+            "format": "d"
+          },
+          {
+            "field": "cb_share",
+            "title": "Central bank share of debt (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "debt_usd_bn",
+            "title": "Government debt (US$ bn)",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "opacity": 0,
+        "strokeWidth": 0
+      },
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width + 136"
+          }
+        },
+        "y": {
+          "value": 0
+        },
+        "y2": {
+          "value": 1
+        },
+        "detail": null
+      }
+    }
+  ],
+  "config": {
+    "font": "'Source Sans 3', 'Segoe UI', Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#4b4b3c",
+      "labelFontSize": 11,
+      "domainColor": "#c9c4ad",
+      "tickColor": "#c9c4ad",
+      "titleColor": "#4b4b3c",
+      "titleFontWeight": "normal",
+      "titleFontSize": 12
+    }
   }
- }
 }
